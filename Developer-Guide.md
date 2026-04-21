@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Developer-Guide-fr)
+
 # Developer Guide
 
 Everything you need to build, test, and contribute to dictee. The project combines **Rust** (ASR engine via ONNX Runtime), **Python / PyQt6** (setup wizard + tray), **QML** (KDE plasmoid), and **Bash** (main orchestration script).

@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Changelog-fr)
+
 # Changelog
 
 This page mirrors the [GitHub release notes](https://github.com/rcspam/dictee/releases) with additional context and cross-links into the wiki for features introduced in each version.

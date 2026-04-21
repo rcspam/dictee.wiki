@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](CLI-Reference-fr)
+
 # CLI Reference
 
 Complete reference for every command shipped by dictee. All commands are installed under `/usr/bin/` (system) or `~/.local/bin/` (user install).

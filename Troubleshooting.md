@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Troubleshooting-fr)
+
 # Troubleshooting
 
 Common issues, their symptoms, and fixes — organized by category. If your problem isn't listed here, check [FAQ](FAQ) or open an issue at https://github.com/rcspam/dictee/issues with the log snippets listed at the bottom.

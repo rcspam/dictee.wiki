@@ -1,0 +1,354 @@
+🌐 Langue : [English](Troubleshooting) | **Français**
+
+# Dépannage
+
+Problèmes courants, leurs symptômes et fixes — organisés par catégorie. Si votre problème n'est pas listé, voir [FAQ](FAQ-fr) ou ouvrir une issue sur https://github.com/rcspam/dictee/issues avec les extraits de logs listés au fond.
+
+Pour chaque problème : **symptôme** (ce que vous voyez), **cause** (pourquoi ça arrive), **fix** (comment résoudre).
+
+## Table des matières
+- [Problèmes d'installation](#problèmes-dinstallation)
+- [Problèmes GPU](#problèmes-gpu)
+- [Problèmes audio](#problèmes-audio)
+- [Problèmes daemon](#problèmes-daemon)
+- [Problèmes post-traitement](#problèmes-post-traitement)
+- [Problèmes UI](#problèmes-ui)
+- [Collecte de logs](#collecte-de-logs)
+
+---
+
+## Problèmes d'installation
+
+### Conflits de paquets entre variantes CPU et CUDA
+
+**Symptôme :** `apt install ./dictee-cuda_1.3.0_amd64.deb` échoue avec "paquet en conflit `dictee-cpu`".
+
+**Cause :** Les deux variantes sont mutuellement exclusives — toutes deux fournissent `dictee`.
+
+**Fix :**
+```bash
+sudo apt remove dictee-cpu
+sudo apt install ./dictee-cuda_1.3.0_amd64.deb
+```
+
+### Dépendances manquantes sur vieilles distros
+
+**Symptôme :** `dpkg: dependency problems prevent configuration of dictee-cpu: pyqt6-pyside6 >= 6.5 is not installable`.
+
+**Cause :** Ubuntu 22.04 livre PyQt6 5.15, mais dictée a besoin de 6.5+.
+
+**Fix :** Soit upgrade vers Ubuntu 24.04, soit installer PyQt6 depuis `pip` :
+```bash
+pip install --user 'PyQt6>=6.5'
+```
+
+### `libcudnn9-cuda-12` introuvable
+
+**Symptôme :** `Unable to locate package libcudnn9-cuda-12` pendant l'install CUDA.
+
+**Cause :** Dépôt CUDA NVIDIA non ajouté.
+
+**Fix :** Suivre la configuration par distro dans [GPU-Setup](GPU-Setup-fr#configuration-par-distribution).
+
+---
+
+## Problèmes GPU
+
+### GPU non détecté — fallback CPU silencieux
+
+**Symptôme :** La transcription marche mais est lente (~1 s latence chaude au lieu de ~0,16 s sur GPU).
+
+**Vérification :**
+```bash
+nvidia-smi                                         # pilote présent ?
+journalctl --user -u dictee | grep -iE "cuda|gpu"  # daemon a vu le GPU ?
+```
+
+**Sortie attendue si GPU fonctionne :**
+```
+dictee[12345]: Loading Parakeet-TDT on CUDA execution provider
+dictee[12345]: GPU: NVIDIA GeForce RTX 4070 Laptop GPU (8 GB)
+```
+
+**Si le daemon est tombé sur CPU :**
+```
+dictee[12345]: CUDA init failed: libcudnn.so.9: cannot open shared object file
+```
+→ Installer `libcudnn9-cuda-12` (Debian/Ubuntu) ou `libcudnn9` (Fedora).
+
+### CUDA OOM sur audio long
+
+**Symptôme :**
+```
+Failed to allocate memory for requested buffer of size 1073741824
+ on /pre_encode/conv/conv.0/Conv
+```
+
+**Cause :** Parakeet-TDT charge le mel-spectrogramme complet en une passe. Sur 8 Go VRAM, plafond pratique ~15 minutes.
+
+**Fix :**
+- **Court terme :** découper le fichier en chunks ≤ 10 min avec `sox` ou `ffmpeg`
+- **Alternative :** utiliser backend CPU : `DICTEE_FORCE_CPU=1 dictee-switch-backend asr parakeet`
+- **Pour les meetings :** attendre le pipeline chunked v1.3 finale (`transcribe-diarize-batch`)
+
+Voir [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](Parakeet-TDT-Deep-Dive-fr#utilisation-vram--limites-durée) pour la matrice complète.
+
+### Mismatch version cuBLAS / cuDNN
+
+**Symptôme :**
+```
+libcublasLt.so.12: version `libcublasLt.so.12` not found
+```
+
+**Cause :** cuBLAS système plus ancien que ce avec quoi dictée a été buildé.
+
+**Fix :** Le paquet CUDA intègre cuBLAS en interne (via venv pip à `/usr/lib/dictee/venv-cuda/`) depuis v1.3. Vérifiez que vous n'avez pas supprimé ce répertoire et que `transcribe-daemon` positionne `LD_LIBRARY_PATH` correctement. Réinstaller le paquet en cas de doute :
+```bash
+sudo apt reinstall dictee-cuda
+```
+
+### Pilote trop ancien
+
+**Symptôme :** `CUDA error: forward compatibility was attempted on non supported HW`.
+
+**Fix :** Le pilote NVIDIA < 535 n'est pas supporté. Upgrade :
+```bash
+# Ubuntu
+sudo ubuntu-drivers install nvidia-driver-550
+
+# Fedora
+sudo dnf install --refresh akmod-nvidia
+sudo reboot
+```
+
+---
+
+## Problèmes audio
+
+### Pas de son capturé (PipeWire)
+
+**Symptôme :** La dictée démarre, le plasmoid affiche "recording", mais la transcription est vide ou contient du charabia.
+
+**Vérification :**
+```bash
+wpctl status | grep -iE "audio|source"
+```
+
+**Fix :** S'assurer qu'une **source** est configurée par défaut :
+```bash
+wpctl set-default <SOURCE_ID>   # ID depuis wpctl status
+```
+
+### Microphone reste muet après dictée
+
+**Symptôme :** Après une dictée réussie, le micro reste muet dans `pavucontrol`. Les dictées suivantes échouent silencieusement.
+
+**Cause :** dictée mute automatiquement le micro pendant la transcription pour éviter le bleed, et parfois échoue à le remettre sur les chemins d'erreur.
+
+**Fix :** Unmute manuel :
+```bash
+wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0
+```
+
+Ou reset état dictée :
+```bash
+dictee --reset
+```
+
+### PipeWire introuvable, fallback sur ALSA
+
+**Symptôme :** Warning dans les logs : `parecord not found, falling back to arecord`.
+
+**Cause :** PipeWire non installé (setups XFCE/i3 minimaux).
+
+**Fix :** Soit installer `pipewire-pulse`, soit laisser ALSA gérer — les deux marchent, PipeWire est juste préféré pour l'intégration mixer.
+
+---
+
+## Problèmes daemon
+
+### Permission refusée sur socket `transcribe-daemon`
+
+**Symptôme :**
+```
+Connection refused: /run/user/1000/transcribe.sock
+```
+
+**Cause :** Daemon non lancé, ou `$XDG_RUNTIME_DIR` inaccessible.
+
+**Fix :**
+```bash
+systemctl --user status dictee
+systemctl --user restart dictee
+```
+
+### Daemon irréactif après suspend/resume
+
+**Symptôme :** La dictée se bloque après que le portable se réveille de la veille.
+
+**Cause :** Le contexte CUDA meurt parfois à travers les cycles de suspend.
+
+**Fix :**
+```bash
+systemctl --user restart dictee
+```
+
+Ou configurer systemd pour auto-restart au resume :
+```
+# ~/.config/systemd/user/dictee.service.d/override.conf
+[Service]
+Restart=always
+RestartSec=5
+```
+
+### Conflit multi-utilisateur
+
+**Symptôme :** Deux utilisateurs sur la même machine → l'état d'un utilisateur fuit dans les dictées de l'autre.
+
+**Cause :** Corrigé en v1.3-beta1. Les versions pré-beta1 partageaient `/dev/shm/.dictee_state` sans suffixe UID.
+
+**Fix :** Upgrade vers v1.3.0 ou plus récent.
+
+---
+
+## Problèmes post-traitement
+
+### La correction LLM retourne du texte vide
+
+**Symptôme :** Quand le LLM est activé, la sortie finale est vide ou répète le texte ASR brut.
+
+**Vérification :**
+```bash
+# Ollama est joignable ?
+curl http://localhost:11434/api/tags
+
+# Le modèle est pullé ?
+ollama list
+```
+
+**Fix :**
+- Ollama ne tourne pas : `systemctl start ollama`
+- Modèle manquant : `ollama pull gemma3:4b`
+- Mauvais endpoint : `export DICTEE_OLLAMA_HOST=http://localhost:11434`
+- Essayer de contourner le LLM pour la dictée problématique : `DICTEE_PP_LLM=0 dictee`
+
+### Règles non appliquées après édition
+
+**Symptôme :** Vous avez édité `~/.config/dictee/rules.conf` mais les dictées ne reflètent pas les nouvelles règles.
+
+**Cause :** `dictee-postprocess` cache le fichier de règles par invocation. Le cache est frais à chaque dictée, donc pas de redémarrage nécessaire — mais vous pourriez tester une sortie obsolète.
+
+**Fix :** Lancer `dictee-test-rules` pour vérifier que la règle marche. Puis re-dicter.
+
+### Commandes vocales produisant une mauvaise sortie
+
+**Symptôme :** Dire "virgule" produit le mot "virgule" dans la sortie, pas `,`.
+
+**Cause :** Les règles de commandes vocales sont désactivées ou remplacées par une règle utilisateur.
+
+**Fix :**
+```bash
+# Lister toutes les règles actives
+dictee-test-rules --list
+
+# Vérifier si votre règle utilisateur a la priorité
+grep -n "virgule" ~/.config/dictee/rules.conf
+```
+
+Voir [Rules-and-Dictionary#commandes-vocales](Rules-and-Dictionary-fr#commandes-vocales) pour le set FR par défaut.
+
+### Nombres non convertis
+
+**Symptôme :** `"vingt-trois"` reste en texte au lieu de devenir `"23"`.
+
+**Vérification :** la conversion des nombres est activée dans le wizard (**Post-traitement → Nombres**).
+
+**Fix :** Activer, ou vérifier que `text2num` est installé :
+```bash
+pip show text2num
+# ou via paquet système
+dpkg -l python3-text2num
+```
+
+---
+
+## Problèmes UI
+
+### Icône plasmoid non visible
+
+**Symptôme :** Widget ajouté via clic droit → chercher → "Dictée", mais rien n'apparaît dans le panneau.
+
+**Vérification :**
+```bash
+kpackagetool6 -t Plasma/Applet -l | grep dictee
+```
+
+**Fix :**
+- Non installé : `sudo apt install dictee-plasmoid` ou `kpackagetool6 -t Plasma/Applet -i /usr/share/dictee/dictee.plasmoid`
+- Installé mais caché : clic droit panneau → Entrer en mode édition → Ajouter des widgets → Dictée → glisser sur panneau
+
+### Icône tray manquante sur GNOME
+
+**Symptôme :** `dictee-tray` tourne mais aucune icône n'apparaît dans la barre du haut.
+
+**Cause :** GNOME a retiré le system tray natif en 3.26.
+
+**Fix :** Installer l'[extension AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) et recharger GNOME Shell (`Alt+F2`, `r` sur Xorg ; deconnexion/reconnexion sur Wayland).
+
+### Popup plasmoid reste ouvert après clic
+
+**Symptôme :** Clic sur plasmoid → popup s'ouvre → clic sur un bouton → popup devrait se fermer mais reste.
+
+**Cause :** Bug connu avant v1.3-rc1 (commit `130ab95`).
+
+**Fix :** Upgrade vers v1.3.0-rc1 ou plus récent.
+
+---
+
+## Collecte de logs
+
+Quand vous reportez une issue, attachez ces logs :
+
+```bash
+# Daemon principal
+journalctl --user -u dictee -n 100 > dictee.log
+
+# Tray
+journalctl --user -u dictee-tray -n 50 > dictee-tray.log
+
+# Wizard setup (tourne au premier plan, pas de systemd)
+dictee-setup 2>&1 | tee dictee-setup.log
+
+# Daemon détaillé
+DICTEE_DEBUG=1 dictee 2>&1 | tee dictee-debug.log
+
+# État GPU
+nvidia-smi > nvidia-smi.log
+
+# Info paquets
+dpkg -l | grep -E "dictee|cudnn|cuda" > packages.log
+```
+
+Puis ouvrir sur [github.com/rcspam/dictee/issues](https://github.com/rcspam/dictee/issues).
+
+### Résumé emplacements des logs
+
+| Composant | Chemin |
+|-----------|--------|
+| Daemon principal (tous backends ASR) | `journalctl --user -u dictee` |
+| Daemon Canary | `journalctl --user -u dictee-canary` |
+| Daemon Whisper | `journalctl --user -u dictee-whisper` |
+| Daemon Vosk | `journalctl --user -u dictee-vosk` |
+| Tray | `journalctl --user -u dictee-tray` |
+| Push-to-talk | `journalctl --user -u dictee-ptt` |
+| État | `/dev/shm/.dictee_state_<UID>` |
+| Socket | `$XDG_RUNTIME_DIR/transcribe.sock` |
+
+---
+
+## Étapes suivantes
+
+- [FAQ](FAQ-fr) — questions de design, comparaisons
+- [GPU-Setup](GPU-Setup-fr) — détails de configuration GPU
+- [CLI-Reference#codes-de-sortie](CLI-Reference-fr#codes-de-sortie) — signification de chaque code de sortie
+- [Developer-Guide](Developer-Guide-fr) — internes pour debug plus profond

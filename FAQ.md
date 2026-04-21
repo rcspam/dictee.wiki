@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](FAQ-fr)
+
 # Frequently Asked Questions
 
 Design decisions, scope, and comparisons. For step-by-step fixes, see [Troubleshooting](Troubleshooting) instead.
