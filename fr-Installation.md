@@ -83,9 +83,9 @@ Depuis la v1.3, le paquet CUDA intègre les bibliothèques runtime CUDA en inter
 
 ### Benchmark — latence chaude Parakeet-TDT
 
-Même utterance, même modèle, mesurée sur Tuxedo InfinityBook Pro 16 Gen 8 (Intel i7-13800HX vs RTX 4070 Laptop 8 Go) :
+Même utterance, même modèle, mesurée sur TUXEDO InfinityBook Pro Gen8 (MK2) — Intel Core i7-13700H vs RTX 4070 Laptop 8 Go, TUXEDO OS (kernel 6.17, NVIDIA 590.48.01) :
 
-| Durée audio | CPU (i7-13800HX) | CUDA (RTX 4070) | Accélération |
+| Durée audio | CPU (i7-13700H) | CUDA (RTX 4070) | Accélération |
 |-------------|------------------|-----------------|--------------|
 | 3 s | 0,4 s | 0,09 s | **4,4×** |
 | 5 s | 0,8 s | 0,16 s | **5,0×** |

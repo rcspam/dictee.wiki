@@ -165,7 +165,7 @@ ls ~/.cache/dictee/vosk/
 
 ## Benchmarks
 
-Measured on a Tuxedo InfinityBook Pro 16 Gen 8 (Intel i7-13800HX, RTX 4070 Laptop 8 GB, Fedora 41), 5-second utterance in French, warm model:
+Measured on a TUXEDO InfinityBook Pro Gen8 (MK2) — Intel Core i7-13700H, RTX 4070 Laptop 8 GB, TUXEDO OS (kernel 6.17, NVIDIA 590.48.01), 5-second utterance in French, warm model:
 
 | Backend | GPU latency | CPU latency | GPU VRAM | CPU RAM |
 |---------|-------------|-------------|----------|---------|

@@ -255,11 +255,11 @@ Des symlinks vers ces chemins peuvent aussi vivre à `~/.config/dictee/models/td
 
 ## Benchmarks
 
-Mesurés sur Tuxedo InfinityBook Pro 16 Gen 8 (Intel i7-13800HX, RTX 4070 Laptop 8 Go, Fedora 41) :
+Mesurés sur TUXEDO InfinityBook Pro Gen8 (MK2) — Intel Core i7-13700H, RTX 4070 Laptop 8 Go, TUXEDO OS (kernel 6.17, NVIDIA 590.48.01) :
 
 ### Latence chaude par durée d'utterance
 
-| Longueur audio | GPU (RTX 4070) | CPU (i7-13800HX) |
+| Longueur audio | GPU (RTX 4070) | CPU (i7-13700H) |
 |-----------------|----------------|---------------------|
 | 3 s | 90 ms | 0,4 s |
 | 5 s | 160 ms | 0,8 s |

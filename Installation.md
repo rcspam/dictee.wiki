@@ -83,9 +83,9 @@ The CUDA package bundles CUDA runtime libraries internally (via a pip venv since
 
 ### Benchmark — Parakeet-TDT warm latency
 
-Same utterance, same model, measured on a Tuxedo InfinityBook Pro 16 Gen 8 (Intel i7-13800HX vs RTX 4070 Laptop 8 GB):
+Same utterance, same model, measured on a TUXEDO InfinityBook Pro Gen8 (MK2) — Intel Core i7-13700H vs RTX 4070 Laptop 8 GB, TUXEDO OS (kernel 6.17, NVIDIA 590.48.01):
 
-| Audio length | CPU (i7-13800HX) | CUDA (RTX 4070) | Speedup |
+| Audio length | CPU (i7-13700H) | CUDA (RTX 4070) | Speedup |
 |--------------|------------------|-----------------|---------|
 | 3 s | 0.4 s | 0.09 s | **4.4×** |
 | 5 s | 0.8 s | 0.16 s | **5.0×** |
