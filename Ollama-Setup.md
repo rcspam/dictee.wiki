@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Ollama-Setup-fr)
+
 # Ollama Setup
 
 [Ollama](https://ollama.com) is a local LLM runtime. dictee uses it for two independent features:

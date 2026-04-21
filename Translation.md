@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Translation-fr)
+
 # Translation
 
 dictee supports **5 translation backends**, from fully offline (Canary, LibreTranslate, Ollama) to cloud-based (Google, Bing). Translation is optional — dictee first transcribes with your chosen [ASR backend](ASR-Backends), then optionally translates the result before pasting into the active application.

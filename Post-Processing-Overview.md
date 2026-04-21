@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Post-Processing-Overview-fr)
+
 # Post-Processing Overview
 
 Raw ASR output is rarely perfect. dictee runs a **configurable 12-step pipeline** to fix common recognition errors, apply user-defined rules, correct numbers and dates, optionally invoke an LLM for fluency polish, and finally paste the result into the active application.
