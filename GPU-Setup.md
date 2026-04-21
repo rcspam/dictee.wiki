@@ -64,17 +64,9 @@ Before installing dictee-cuda, verify the driver:
 nvidia-smi
 ```
 
-Expected output (excerpt):
-
-```
-+---------------------------------------------------------------------+
-| NVIDIA-SMI 550.xx    Driver Version: 550.xx    CUDA Version: 12.4   |
-+-------------------------------+---------------------+---------------+
-| GPU  Name        Persistence-M| Bus-Id        Disp.A| Volatile Uncorr.|
-|=================================================================|
-|   0  NVIDIA GeForce RTX 4070 Laptop GPU     On | 00000000:01:00.0  On |
-+-------------------------------+---------------------+---------------+
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/nvidia-smi.png" alt="nvidia-smi output on RTX 4070 / driver 590 / CUDA 13.1" width="720">
+</p>
 
 If `nvidia-smi` is missing or reports "no devices found", install the proprietary NVIDIA driver via your distribution's usual tooling (see the per-distro sections below).
 
