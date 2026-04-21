@@ -30,7 +30,7 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 | **Parakeet-TDT 0.6B v3** | 25 | ~2,5 Go | ~0,16 s | ~0,8 s | ✅ Native | ❌ | ⚠ Fichier seul |
 | **Canary-1B v2** | 25 | ~5 Go | ~0,7 s | Impraticable | ✅ Native | ✅ (48 paires ↔ EN, même passe forward) | ❌ |
 | **faster-whisper** | 99 | 500 Mo–3 Go | ~0,3 s | ~0,5 s | ✅ Native | ⚠ EN seul (via task=translate) | ❌ |
-| **Vosk** | 20+ | 50 Mo–1,5 Go | N/A | ~1,5 s | ❌ Modèle optionnel | ❌ | ✅ Natif |
+| **Vosk** | 20+ | 50 Mo–1,5 Go | N/A | ~1,5 s | ❌ Modèle optionnel | ❌ | ⚠ Capacité modèle, non exposée par dictée |
 
 > **« Traduction intégrée » = traduction effectuée par le modèle ASR lui-même en une seule passe forward.** Un ❌ dans cette colonne **ne signifie pas** que dictée ne peut pas traduire la sortie de ce backend — il indique que le backend ne traduit pas nativement. La traduction est toujours disponible pour tous les backends (Parakeet, Vosk, Whisper…) via l'un des **backends de traduction** séparés de dictée (Google, Bing, LibreTranslate, Ollama). Voir [Traduction](fr-Translation).
 
@@ -46,7 +46,7 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 | **Besoin de traduction intégrée à la transcription** | **Canary-1B** (25 langues ↔ anglais) |
 | **Langues exotiques (japonais, arabe, chinois, hindi…)** | **faster-whisper** (99 langues) |
 | **Ressources minimales (sans GPU, 1 Go RAM, Raspberry Pi…)** | **Vosk** |
-| **Streaming / sous-titres en direct** | **Vosk** (seul streaming natif) |
+| **Streaming / sous-titres en direct** | Aucun backend n'expose pour l'instant les sous-titres en direct dans dictée (la capacité streaming de Vosk n'est pas encore exposée — prévue pour v1.4+) |
 | **Précision maximale (en acceptant la latence)** | **Canary-1B** sur GPU |
 | **Latence minimale** | **Parakeet-TDT** sur GPU |
 
@@ -145,7 +145,7 @@ Recommandé pour usage quotidien : `large-v3-turbo` (meilleur compromis qualité
 
 **Points forts :**
 - Modèles tout petits (50 Mo typique, descend à ~40 Mo pour les variantes mobiles)
-- **Streaming natif** — résultats partiels disponibles pendant l'enregistrement
+- **Modèle streaming-capable** — l'API Vosk expose `PartialResult()` pendant l'enregistrement, mais **le daemon de dictée n'appelle actuellement que `FinalResult()`** (`transcribe-daemon-vosk:125`). L'affichage de texte en direct n'est pas encore exposé dans l'UI.
 - Tourne sur CPU sans matériel spécial (Raspberry Pi 4 testé)
 - Strictement offline — pas besoin de réseau, pas de télémétrie
 - 20+ packs langues disponibles sur [alphacephei.com/vosk/models](https://alphacephei.com/vosk/models)

@@ -30,7 +30,7 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 | **Parakeet-TDT 0.6B v3** | 25 | ~2.5 GB | ~0.16 s | ~0.8 s | ✅ Native | ❌ | ⚠ File-only |
 | **Canary-1B v2** | 25 | ~5 GB | ~0.7 s | Impractical | ✅ Native | ✅ (48 pairs ↔ EN, same forward pass) | ❌ |
 | **faster-whisper** | 99 | 500 MB–3 GB | ~0.3 s | ~0.5 s | ✅ Native | ⚠ EN only (via task=translate) | ❌ |
-| **Vosk** | 20+ | 50 MB–1.5 GB | N/A | ~1.5 s | ❌ Optional model | ❌ | ✅ Native |
+| **Vosk** | 20+ | 50 MB–1.5 GB | N/A | ~1.5 s | ❌ Optional model | ❌ | ⚠ Model capability, not exposed in dictee |
 
 > **"Built-in translation" = translation performed by the ASR model itself in a single forward pass.** A ❌ in this column does **not** mean dictee cannot translate that backend's output — it means the backend doesn't translate natively. Translation for any backend (Parakeet, Vosk, Whisper…) is always available through one of dictee's separate **translation backends** (Google, Bing, LibreTranslate, Ollama). See [Translation](Translation) for details.
 
@@ -46,7 +46,7 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 | **Need translation as part of transcription** | **Canary-1B** (25 langs ↔ English) |
 | **Exotic languages (Japanese, Arabic, Chinese, Hindi…)** | **faster-whisper** (99 langs) |
 | **Minimal resources (no GPU, 1 GB RAM, Raspberry Pi…)** | **Vosk** |
-| **Streaming / live subtitles** | **Vosk** (only native streaming) |
+| **Streaming / live subtitles** | None of the backends currently exposes live subtitles in dictee (Vosk's streaming capability is not yet surfaced — planned for v1.4+) |
 | **Highest accuracy (accepting latency)** | **Canary-1B** on GPU |
 | **Lowest latency** | **Parakeet-TDT** on GPU |
 
@@ -145,7 +145,7 @@ Recommended for daily use: `large-v3-turbo` (best quality/speed trade-off) or `d
 
 **Highlights:**
 - Tiny models (50 MB typical, down to ~40 MB for mobile variants)
-- **Native streaming** — partial results available during recording
+- **Streaming-capable model** — Vosk's API exposes `PartialResult()` during recording, but **dictee's daemon currently only calls `FinalResult()`** (`transcribe-daemon-vosk:125`). Live text display is not yet surfaced in the UI.
 - Runs on CPU with no special hardware (Raspberry Pi 4 tested)
 - Strict offline — no network needed, no telemetry
 - 20+ language packs available at [alphacephei.com/vosk/models](https://alphacephei.com/vosk/models)
