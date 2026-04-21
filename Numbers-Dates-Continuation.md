@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Numbers-Dates-Continuation-fr)
+
 # Numbers, Dates & Continuation
 
 This page covers three post-processing features that share a common theme: **contextual interpretation** of ASR output that would otherwise produce spelled-out or awkward text.

@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](LLM-Correction-fr)
+
 # LLM Correction
 
 **LLM correction** uses a local [Ollama](Ollama-Setup) instance to polish the ASR output for fluency, punctuation, and coherence — corrections that pattern-based [Rules-and-Dictionary](Rules-and-Dictionary) cannot easily express. It is **optional** and **off by default**.

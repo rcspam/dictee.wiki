@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Rules-and-Dictionary-fr)
+
 # Rules and Dictionary
 
 The **rules** and **dictionary** are user-editable data files that power four of the 12 post-processing steps. Rules use Python regex for pattern-based transformations (word boundaries, suffixes, ASR variants, voice commands). The dictionary handles literal substitutions (misrecognized words, proper nouns, technical vocabulary).
