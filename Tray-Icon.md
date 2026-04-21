@@ -4,6 +4,10 @@ The **dictee tray icon** (`dictee-tray`) is a PyQt6 background service that prov
 
 On **KDE Plasma** the tray integrates via **StatusNotifierItem (SNI)**. On **GNOME/Ubuntu** it falls back to **AppIndicator3** (auto-detected at startup). Both modes support automatic light/dark theme tracking and match the plasmoid feature-for-feature.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/tray_1.3.png" alt="Tray icon with context menu expanded" width="360">
+</p>
+
 ## Table of Contents
 - [When to use tray vs plasmoid](#when-to-use-tray-vs-plasmoid)
 - [Install](#install)

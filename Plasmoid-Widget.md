@@ -4,6 +4,10 @@ The dictee **KDE Plasma 6 plasmoid** is a native QML widget you add to a panel o
 
 It shares live state with the [Tray-Icon](Tray-Icon) and the `dictee` shell command via a filesystem watcher on `/dev/shm/.dictee_state`, so any change made in the plasmoid is reflected instantly in all interfaces (cross-process sync introduced in v1.3).
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_1.3.png" alt="Plasmoid — panel and popup" width="720">
+</p>
+
 ## Table of Contents
 - [Requirements](#requirements)
 - [Install from package](#install-from-package)

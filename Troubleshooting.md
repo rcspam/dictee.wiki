@@ -1,41 +1,352 @@
 # Troubleshooting
 
-Common issues, their symptoms, and fixes. Organized by category: install, GPU, audio, daemon, post-processing, and UI. If your problem isn't listed here, check [FAQ](FAQ) or open an issue at https://github.com/rcspam/dictee/issues.
+Common issues, their symptoms, and fixes — organized by category. If your problem isn't listed here, check [FAQ](FAQ) or open an issue at https://github.com/rcspam/dictee/issues with the log snippets listed at the bottom.
 
-For each issue, this page gives: **symptom** (what you see), **cause** (why it happens), **fix** (how to resolve). Log locations are listed at the bottom for collecting diagnostics to attach to bug reports.
+For each issue: **symptom** (what you see), **cause** (why it happens), **fix** (how to resolve).
 
 ## Table of Contents
 - [Installation issues](#installation-issues)
-  - [Package conflicts between CPU and CUDA variants](#pkg-conflicts)
-  - [Missing dependencies on older distros](#missing-deps)
 - [GPU issues](#gpu-issues)
-  - [GPU not detected — silent CPU fallback](#gpu-not-detected)
-  - [CUDA OOM on long audio](#cuda-oom)
-  - [cuBLAS / cuDNN version mismatch](#cublas-mismatch)
 - [Audio issues](#audio-issues)
-  - [No sound captured (PipeWire)](#no-sound-pipewire)
-  - [Microphone stays muted after dictation](#mic-stays-muted)
 - [Daemon issues](#daemon-issues)
-  - [`transcribe_daemon` socket permission denied](#daemon-socket)
-  - [Daemon unresponsive after suspend/resume](#daemon-stuck)
-- [Post-processing issues](#pp-issues)
-  - [LLM correction returns empty text](#llm-empty)
-  - [Rules not applied after edit](#rules-not-applied)
+- [Post-processing issues](#post-processing-issues)
 - [UI issues](#ui-issues)
-  - [Plasmoid icon not visible](#plasmoid-hidden)
-  - [Tray icon missing on GNOME](#tray-missing-gnome)
 - [Collecting logs](#collecting-logs)
 
-> **Stub** — full content coming in wave V5.
+---
 
-## Log locations
+## Installation issues
+
+### Package conflicts between CPU and CUDA variants
+
+**Symptom:** `apt install ./dictee-cuda_1.3.0_amd64.deb` fails with "conflicting package `dictee-cpu`".
+
+**Cause:** The two variants are mutually exclusive — both provide `dictee`.
+
+**Fix:**
+```bash
+sudo apt remove dictee-cpu
+sudo apt install ./dictee-cuda_1.3.0_amd64.deb
+```
+
+### Missing dependencies on older distros
+
+**Symptom:** `dpkg: dependency problems prevent configuration of dictee-cpu: pyqt6-pyside6 >= 6.5 is not installable`.
+
+**Cause:** Ubuntu 22.04 ships PyQt6 5.15, but dictee needs 6.5+.
+
+**Fix:** Either upgrade to Ubuntu 24.04, or install PyQt6 from `pip`:
+```bash
+pip install --user 'PyQt6>=6.5'
+```
+
+### `libcudnn9-cuda-12` not found
+
+**Symptom:** `Unable to locate package libcudnn9-cuda-12` during CUDA install.
+
+**Cause:** NVIDIA CUDA repository not added.
+
+**Fix:** Follow the distro-specific setup in [GPU-Setup](GPU-Setup#distribution-specific-setup).
+
+---
+
+## GPU issues
+
+### GPU not detected — silent CPU fallback
+
+**Symptom:** Transcription works but is slow (~1 s warm latency instead of ~0.16 s on GPU).
+
+**Check:**
+```bash
+nvidia-smi                                         # driver present?
+journalctl --user -u dictee | grep -iE "cuda|gpu"  # daemon saw GPU?
+```
+
+**Expected output if GPU works:**
+```
+dictee[12345]: Loading Parakeet-TDT on CUDA execution provider
+dictee[12345]: GPU: NVIDIA GeForce RTX 4070 Laptop GPU (8 GB)
+```
+
+**If daemon fell back to CPU:**
+```
+dictee[12345]: CUDA init failed: libcudnn.so.9: cannot open shared object file
+```
+→ Install `libcudnn9-cuda-12` (Debian/Ubuntu) or `libcudnn9` (Fedora).
+
+### CUDA OOM on long audio
+
+**Symptom:**
+```
+Failed to allocate memory for requested buffer of size 1073741824
+ on /pre_encode/conv/conv.0/Conv
+```
+
+**Cause:** Parakeet-TDT loads the full mel-spectrogram in one pass. On 8 GB VRAM, practical cap is ~15 minutes.
+
+**Fix:**
+- **Short term:** split the file into ≤ 10-min chunks with `sox` or `ffmpeg`
+- **Alternative:** use CPU backend: `DICTEE_FORCE_CPU=1 dictee-switch-backend asr parakeet`
+- **For meetings:** wait for v1.3 final chunked pipeline (`transcribe-diarize-batch`)
+
+See [Parakeet-TDT-Deep-Dive#vram-usage--duration-limits](Parakeet-TDT-Deep-Dive#vram-usage--duration-limits) for the full matrix.
+
+### cuBLAS / cuDNN version mismatch
+
+**Symptom:**
+```
+libcublasLt.so.12: version `libcublasLt.so.12` not found
+```
+
+**Cause:** System cuBLAS is older than what dictee was built against.
+
+**Fix:** The CUDA package bundles cuBLAS internally (via pip venv at `/usr/lib/dictee/venv-cuda/`) since v1.3. Make sure you didn't delete that directory and that `transcribe-daemon` sets `LD_LIBRARY_PATH` correctly. Reinstall the package if in doubt:
+```bash
+sudo apt reinstall dictee-cuda
+```
+
+### Driver too old
+
+**Symptom:** `CUDA error: forward compatibility was attempted on non supported HW`.
+
+**Fix:** NVIDIA driver < 535 is unsupported. Upgrade:
+```bash
+# Ubuntu
+sudo ubuntu-drivers install nvidia-driver-550
+
+# Fedora
+sudo dnf install --refresh akmod-nvidia
+sudo reboot
+```
+
+---
+
+## Audio issues
+
+### No sound captured (PipeWire)
+
+**Symptom:** Dictation starts, plasmoid shows "recording", but transcription is empty or contains garbage.
+
+**Check:**
+```bash
+wpctl status | grep -iE "audio|source"
+```
+
+**Fix:** Make sure a **source** is configured as default:
+```bash
+wpctl set-default <SOURCE_ID>   # ID from wpctl status
+```
+
+### Microphone stays muted after dictation
+
+**Symptom:** After one successful dictation, the microphone stays muted in `pavucontrol`. Subsequent dictations fail silently.
+
+**Cause:** dictee auto-mutes the mic during transcription to avoid bleed, and sometimes fails to re-unmute on error paths.
+
+**Fix:** Manual unmute:
+```bash
+wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0
+```
+
+Or reset dictee state:
+```bash
+dictee --reset
+```
+
+### PipeWire not found, falling back to ALSA
+
+**Symptom:** Warning in logs: `parecord not found, falling back to arecord`.
+
+**Cause:** PipeWire not installed (minimal XFCE/i3 setups).
+
+**Fix:** Either install `pipewire-pulse`, or let ALSA handle it — both work, PipeWire is just preferred for mixer integration.
+
+---
+
+## Daemon issues
+
+### `transcribe-daemon` socket permission denied
+
+**Symptom:**
+```
+Connection refused: /run/user/1000/transcribe.sock
+```
+
+**Cause:** Daemon not running, or `$XDG_RUNTIME_DIR` isn't accessible.
+
+**Fix:**
+```bash
+systemctl --user status dictee
+systemctl --user restart dictee
+```
+
+### Daemon unresponsive after suspend/resume
+
+**Symptom:** Dictation hangs after laptop wakes from sleep.
+
+**Cause:** CUDA context sometimes dies across suspend cycles.
+
+**Fix:**
+```bash
+systemctl --user restart dictee
+```
+
+Or configure systemd to auto-restart on resume:
+```
+# ~/.config/systemd/user/dictee.service.d/override.conf
+[Service]
+Restart=always
+RestartSec=5
+```
+
+### Multi-user conflict
+
+**Symptom:** Two users on the same machine → one user's state leaks into the other's dictations.
+
+**Cause:** Fixed in v1.3-beta1. Pre-beta1 versions shared `/dev/shm/.dictee_state` without UID suffix.
+
+**Fix:** Upgrade to v1.3.0 or later.
+
+---
+
+## Post-processing issues
+
+### LLM correction returns empty text
+
+**Symptom:** When LLM is enabled, final output is blank or repeats the raw ASR text.
+
+**Check:**
+```bash
+# Is Ollama reachable?
+curl http://localhost:11434/api/tags
+
+# Is the model pulled?
+ollama list
+```
+
+**Fix:**
+- Ollama not running: `systemctl start ollama`
+- Model missing: `ollama pull gemma3:4b`
+- Wrong endpoint: `export DICTEE_OLLAMA_HOST=http://localhost:11434`
+- Try bypassing LLM for the problematic dictation: `DICTEE_PP_LLM=0 dictee`
+
+### Rules not applied after edit
+
+**Symptom:** You edited `~/.config/dictee/rules.conf` but dictations don't reflect the new rules.
+
+**Cause:** `dictee-postprocess` caches the rule file per invocation. Cache is fresh on every dictation, so no restart needed — but you may be testing stale output.
+
+**Fix:** Run `dictee-test-rules` to verify the rule works. Then re-dictate.
+
+### Voice commands producing wrong output
+
+**Symptom:** Saying "virgule" produces the word "virgule" in the output, not `,`.
+
+**Cause:** Voice command rules are disabled or overridden by a user rule.
+
+**Fix:**
+```bash
+# List all active rules
+dictee-test-rules --list
+
+# Check if your user rule has priority
+grep -n "virgule" ~/.config/dictee/rules.conf
+```
+
+See [Rules-and-Dictionary#voice-commands](Rules-and-Dictionary#voice-commands) for the default FR rule set.
+
+### Numbers not converted
+
+**Symptom:** `"vingt-trois"` stays as text instead of becoming `"23"`.
+
+**Check:** number conversion is enabled in the wizard (**Post-processing → Numbers**).
+
+**Fix:** Enable it, or check that `text2num` is installed:
+```bash
+pip show text2num
+# or via system package
+dpkg -l python3-text2num
+```
+
+---
+
+## UI issues
+
+### Plasmoid icon not visible
+
+**Symptom:** Added widget via right-click → search → "Dictée", but nothing shows up in the panel.
+
+**Check:**
+```bash
+kpackagetool6 -t Plasma/Applet -l | grep dictee
+```
+
+**Fix:**
+- Not installed: `sudo apt install dictee-plasmoid` or `kpackagetool6 -t Plasma/Applet -i /usr/share/dictee/dictee.plasmoid`
+- Installed but hidden: right-click panel → Enter Edit Mode → Add Widgets → Dictée → drag onto panel
+
+### Tray icon missing on GNOME
+
+**Symptom:** `dictee-tray` is running but no icon appears in the top bar.
+
+**Cause:** GNOME removed native system tray in 3.26.
+
+**Fix:** Install the [AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/) and reload GNOME Shell (`Alt+F2`, `r` on Xorg; logout/login on Wayland).
+
+### Plasmoid popup stays open after click
+
+**Symptom:** Click on plasmoid → popup opens → click a button → popup should close but stays.
+
+**Cause:** Known bug before v1.3-rc1 (commit `130ab95`).
+
+**Fix:** Upgrade to v1.3.0-rc1 or later.
+
+---
+
+## Collecting logs
+
+When reporting an issue, attach these logs:
+
+```bash
+# Main daemon
+journalctl --user -u dictee -n 100 > dictee.log
+
+# Tray
+journalctl --user -u dictee-tray -n 50 > dictee-tray.log
+
+# Setup wizard (runs in foreground, no systemd)
+dictee-setup 2>&1 | tee dictee-setup.log
+
+# Daemon detailed
+DICTEE_DEBUG=1 dictee 2>&1 | tee dictee-debug.log
+
+# GPU state
+nvidia-smi > nvidia-smi.log
+
+# Package info
+dpkg -l | grep -E "dictee|cudnn|cuda" > packages.log
+```
+
+Then file at [github.com/rcspam/dictee/issues](https://github.com/rcspam/dictee/issues).
+
+### Log locations summary
 
 | Component | Path |
 |-----------|------|
-| Main dictation | `journalctl --user -t dictee` |
-| Daemon | `journalctl --user -t transcribe_daemon` |
-| Tray | `~/.cache/dictee/tray.log` |
-| State | `/dev/shm/.dictee_state` |
+| Main daemon (all ASR backends) | `journalctl --user -u dictee` |
+| Canary daemon | `journalctl --user -u dictee-canary` |
+| Whisper daemon | `journalctl --user -u dictee-whisper` |
+| Vosk daemon | `journalctl --user -u dictee-vosk` |
+| Tray | `journalctl --user -u dictee-tray` |
+| Push-to-talk | `journalctl --user -u dictee-ptt` |
+| State | `/dev/shm/.dictee_state_<UID>` |
 | Socket | `$XDG_RUNTIME_DIR/transcribe.sock` |
 
-For GPU-specific issues, see also [GPU-Setup](GPU-Setup).
+---
+
+## Next steps
+
+- [FAQ](FAQ) — design questions, comparisons
+- [GPU-Setup](GPU-Setup) — GPU-specific setup details
+- [CLI-Reference#exit-codes](CLI-Reference#exit-codes) — what each exit code means
+- [Developer-Guide](Developer-Guide) — internals for deeper debugging

@@ -4,6 +4,10 @@ dictee supports **4 speech recognition backends**, each with different trade-off
 
 Switching between backends is instant at runtime via `dictee-switch-backend` or the [Setup Wizard](Installation). All backends share the same audio pipeline (PipeWire → PulseAudio → ALSA fallback) and feed the same 12-step [Post-Processing-Overview](Post-Processing-Overview).
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/dictee-setup_1.3.png" alt="Setup wizard — ASR backend selection" width="720">
+</p>
+
 ## Table of Contents
 - [Comparison table](#comparison-table)
 - [When to choose which](#when-to-choose-which)

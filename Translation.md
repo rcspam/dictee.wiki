@@ -4,6 +4,10 @@ dictee supports **5 translation backends**, from fully offline (Canary, LibreTra
 
 Choosing a translation backend is a trade-off between **privacy** (offline vs cloud), **language coverage** (4 to 130+), **quality** (LLM vs statistical MT), and **hardware cost** (CPU vs GPU vs external API). This page compares the five options and helps you pick the right one.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/dictee-setup_1.3.png" alt="Setup — Translation backend selector" width="720">
+</p>
+
 ## Table of Contents
 - [Backend comparison](#backend-comparison)
 - [Privacy matrix](#privacy-matrix)
