@@ -55,7 +55,7 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 **Parakeet-TDT 0.6B v3** is NVIDIA's Token-and-Duration Transducer model with a FastConformer encoder. It's the default backend since v1.3.
 
 **Highlights:**
-- 25 European languages (French, English, German, Spanish, Italian, Portuguese, Dutch, Ukrainian, Russian, Polish, Czech, Slovak, Slovenian, Croatian, Bulgarian, Romanian, Hungarian, Greek, Estonian, Latvian, Lithuanian, Finnish, Swedish, Danish, Norwegian)
+- 25 European languages (French, English, German, Spanish, Italian, Portuguese, Dutch, Ukrainian, Russian, Polish, Czech, Slovak, Slovenian, Croatian, Bulgarian, Romanian, Hungarian, Greek, Estonian, Latvian, Lithuanian, Finnish, Swedish, Danish, Maltese)
 - Native punctuation and capitalization (no post-processing regex needed for basic output)
 - Excellent accuracy on real-world audio (WER ~5–8% on CommonVoice FR/EN)
 - ~0.16 s warm latency on RTX 4070 for a 5-second utterance
@@ -75,7 +75,7 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 **NVIDIA Canary-1B v2** is an attention-encoder-decoder (AED) model that transcribes **and translates** in a single pass.
 
 **Highlights:**
-- 25 European languages supported (same set as Parakeet: EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, NO)
+- 25 European languages supported (same set as Parakeet: EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, MT)
 - Built-in translation: each of the 25 ↔ English = **48 pairs** (no non-English pairs like FR→DE)
 - Best-in-class accuracy on supported languages
 - Native punctuation and capitalization

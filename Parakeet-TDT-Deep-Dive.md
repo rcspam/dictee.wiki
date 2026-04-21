@@ -90,7 +90,7 @@ Plus `vocab.txt` (1 K tokens, SentencePiece-BPE).
 | `fi` | Finnish | |
 | `sv` | Swedish | |
 | `da` | Danish | |
-| `no` | Norwegian | Bokmål only |
+| `mt` | Maltese | |
 
 Language is auto-detected from the audio — no manual selection needed unless you want to constrain detection via `DICTEE_LANG_SOURCE=fr`.
 

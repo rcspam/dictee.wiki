@@ -66,7 +66,7 @@ Canary-1B v2 transcrit et traduit en une **seule passe forward** — la traducti
 | X → EN | chacune des 24 langues non-anglaises supportées → anglais |
 | EN → X | anglais → chacune des 24 langues non-anglaises supportées |
 
-Set supporté (mêmes 25 que Parakeet) : EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, NO.
+Set supporté (mêmes 25 que Parakeet) : EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, MT.
 
 > **Note :** les paires non-anglaises (p. ex. FR → DE) ne sont pas supportées en une passe. Utilisez Ollama ou LibreTranslate si vous avez besoin de paires de langues arbitraires.
 

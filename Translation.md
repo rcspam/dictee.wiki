@@ -66,7 +66,7 @@ Canary-1B v2 transcribes and translates in a **single forward pass** — the tra
 | X → EN | any of the 24 non-English supported languages → English |
 | EN → X | English → any of the 24 non-English supported languages |
 
-Supported set (same 25 as Parakeet): EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, NO.
+Supported set (same 25 as Parakeet): EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, MT.
 
 > **Note:** non-English pairs (e.g., FR → DE) are not supported in a single pass. Use Ollama or LibreTranslate if you need arbitrary language pairs.
 

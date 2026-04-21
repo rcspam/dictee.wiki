@@ -55,7 +55,7 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 **Parakeet-TDT 0.6B v3** est le modèle Token-and-Duration Transducer de NVIDIA avec un encodeur FastConformer. C'est le backend par défaut depuis la v1.3.
 
 **Points forts :**
-- 25 langues européennes (français, anglais, allemand, espagnol, italien, portugais, néerlandais, ukrainien, russe, polonais, tchèque, slovaque, slovène, croate, bulgare, roumain, hongrois, grec, estonien, letton, lituanien, finnois, suédois, danois, norvégien)
+- 25 langues européennes (français, anglais, allemand, espagnol, italien, portugais, néerlandais, ukrainien, russe, polonais, tchèque, slovaque, slovène, croate, bulgare, roumain, hongrois, grec, estonien, letton, lituanien, finnois, suédois, danois, maltais)
 - Ponctuation et capitalisation natives (pas besoin de regex de post-traitement pour la sortie de base)
 - Excellente précision sur audio réel (WER ~5–8 % sur CommonVoice FR/EN)
 - ~0,16 s de latence chaude sur RTX 4070 pour une utterance de 5 s
@@ -75,7 +75,7 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 **NVIDIA Canary-1B v2** est un modèle attention-encoder-decoder (AED) qui transcrit **et traduit** en une seule passe.
 
 **Points forts :**
-- 25 langues européennes supportées (même set que Parakeet : EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, NO)
+- 25 langues européennes supportées (même set que Parakeet : EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, MT)
 - Traduction intégrée : chacune des 25 ↔ anglais = **48 paires** (pas de paires non-anglaises comme FR→DE)
 - Précision leader sur les langues supportées
 - Ponctuation et capitalisation natives
