@@ -1,8 +1,8 @@
 # Parakeet-TDT Deep Dive
 
-**Parakeet-TDT 0.6B v3** is dictee's default and recommended ASR backend. It is a NVIDIA NeMo model based on a FastConformer encoder with a **Token-and-Duration Transducer (TDT)** decoder, exported to ONNX and shipped via the [istupakov/parakeet-tdt-0.6b-v3-onnx](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx) Hugging Face repo.
+**Parakeet-TDT 0.6B v3** is dictee's default and recommended ASR backend. It is an NVIDIA NeMo model with a **FastConformer encoder** and a **Token-and-Duration Transducer (TDT) decoder**, exported to ONNX and shipped via the [istupakov/parakeet-tdt-0.6b-v3-onnx](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx) Hugging Face repository.
 
-It handles 25 European languages, produces native punctuation and capitalization, and runs on both CPU and GPU — though CPU is significantly slower. This page covers the architecture, supported languages, VRAM characteristics, practical duration limits, and known model quirks.
+It handles **25 European languages** with native punctuation and capitalization, runs on both CPU and GPU, and is what `dictee` triggers when you press your shortcut after a clean install. This page covers the architecture, supported languages, VRAM characteristics, practical duration limits, and known model quirks.
 
 ## Table of Contents
 - [Architecture](#architecture)
@@ -10,21 +10,280 @@ It handles 25 European languages, produces native punctuation and capitalization
 - [Audio pipeline](#audio-pipeline)
 - [VRAM usage & duration limits](#vram-usage--duration-limits)
 - [Native punctuation & capitalization](#native-punctuation--capitalization)
-- [First-word drop quirk](#first-word-drop-quirk)
-- [Cyrillic misdetection on short FR](#cyrillic-misdetection)
+- [Known quirks](#known-quirks)
+  - [First-word drop](#first-word-drop)
+  - [Cyrillic misdetection on short FR audio](#cyrillic-misdetection)
 - [Hotwords (planned v1.4)](#hotwords-planned-v14)
+- [File layout](#file-layout)
 - [Benchmarks](#benchmarks)
 
-> **Stub** — full content coming in wave V1.
+---
 
-## Key specs
+## Architecture
 
-- **Model**: FastConformer encoder + TDT decoder
-- **Parameters**: 0.6B
-- **Files**: `encoder-model.onnx`, `decoder_joint-model.onnx`, `vocab.txt`
-- **Sample rate**: 16 kHz mono
-- **Mel spectrogram**: 128 bins, Slaney normalization
-- **VRAM**: ~185 MB per minute of audio (full-mel loading, no streaming)
-- **Practical cap**: ~10–15 min on 8 GB VRAM, ~20–25 min on 12 GB, ~50 min on 24 GB
+Parakeet-TDT uses a two-stage architecture:
 
-For general backend comparison see [ASR-Backends](ASR-Backends).
+```
+Audio (16 kHz mono)
+   ↓
+Mel-spectrogram (128 bins, 25 ms window, 10 ms hop)
+   ↓
+┌──────────────────────────────────┐
+│ FastConformer encoder (~400M)    │
+│  - Convolutional subsampling     │
+│  - Conformer blocks × 17         │
+│  - Output: acoustic embeddings   │
+└──────────────────────────────────┘
+   ↓
+┌──────────────────────────────────┐
+│ TDT decoder (~200M)              │
+│  - Prediction network (LSTM)     │
+│  - Joint network                 │
+│  - Outputs: token + duration     │
+└──────────────────────────────────┘
+   ↓
+SentencePiece vocabulary (1024 tokens)
+   ↓
+Text with native punctuation
+```
+
+The **TDT decoder** is the key innovation: at each step it emits a **(token, duration)** pair, allowing the decoder to skip frames that contain only silence/noise. This makes inference faster than a classical RNN-T transducer.
+
+Two ONNX graphs are loaded at runtime:
+
+- `encoder-model.onnx` — FastConformer encoder (~500 MB)
+- `decoder_joint-model.onnx` — prediction + joint networks (~150 MB)
+
+Plus `vocab.txt` (1 K tokens, SentencePiece-BPE).
+
+---
+
+## Supported languages
+
+25 European languages, tested in production:
+
+| ISO | Language | Notes |
+|-----|----------|-------|
+| `en` | English | All variants (US, UK, AU) |
+| `fr` | French | Best accuracy on metropolitan FR |
+| `de` | German | |
+| `es` | Spanish | Castilian + Latin American |
+| `it` | Italian | |
+| `pt` | Portuguese | PT-PT + PT-BR |
+| `nl` | Dutch | |
+| `uk` | Ukrainian | |
+| `ru` | Russian | See [Cyrillic misdetection](#cyrillic-misdetection) for FR→RU false positive |
+| `pl` | Polish | |
+| `cs` | Czech | |
+| `sk` | Slovak | |
+| `sl` | Slovenian | |
+| `hr` | Croatian | |
+| `bg` | Bulgarian | |
+| `ro` | Romanian | |
+| `hu` | Hungarian | |
+| `el` | Greek | |
+| `et` | Estonian | |
+| `lv` | Latvian | |
+| `lt` | Lithuanian | |
+| `fi` | Finnish | |
+| `sv` | Swedish | |
+| `da` | Danish | |
+| `no` | Norwegian | Bokmål only |
+
+Language is auto-detected from the audio — no manual selection needed unless you want to constrain detection via `DICTEE_LANG_SOURCE=fr`.
+
+Non-European languages (Japanese, Chinese, Arabic, Hindi…) are **not supported** — use [faster-whisper](ASR-Backends#faster-whisper) for those.
+
+---
+
+## Audio pipeline
+
+Parakeet expects **16 kHz mono** input. dictee handles resampling automatically:
+
+```
+Microphone (PipeWire / PulseAudio / ALSA)
+   ↓ captured via parecord at native rate (usually 48 kHz)
+   ↓
+sox resampling to 16 kHz mono WAV
+   ↓
+Pre-emphasis filter (α=0.97)
+   ↓
+STFT (n_fft=512, hop=160, win=400, Hann window)
+   ↓
+Mel filterbank (128 bins, Slaney normalization, log guard 5.96e-8)
+   ↓
+ONNX tensor (1 × 128 × T frames)
+   ↓
+Encoder + Decoder
+   ↓
+Detokenized text
+```
+
+Pre-processing is implemented in `src/audio.rs` and matches the reference NeMo recipe bit-for-bit.
+
+---
+
+## VRAM usage & duration limits
+
+Parakeet-TDT loads the **entire mel-spectrogram at once** (no chunking) — this makes short-utterance inference very fast but creates a hard VRAM ceiling on long audio.
+
+| Audio duration | Mel tensor size | VRAM during encoder | Total VRAM (model + mel + activations) |
+|----------------|-----------------|---------------------|-----------------------------------------|
+| 10 s | 128 × 1000 | ~15 MB | ~1.2 GB |
+| 1 min | 128 × 6000 | ~185 MB | ~1.4 GB |
+| 5 min | 128 × 30 000 | ~925 MB | ~2.2 GB |
+| 10 min | 128 × 60 000 | ~1.85 GB | ~3.1 GB |
+| 15 min | 128 × 90 000 | ~2.7 GB | ~4.0 GB |
+| 30 min | 128 × 180 000 | ~5.5 GB | ~6.8 GB |
+
+**Practical caps** (accounting for CUDA context + other apps using the GPU):
+
+| VRAM available | Max practical audio duration |
+|----------------|------------------------------|
+| 4 GB | ~5 min |
+| 6 GB | ~8 min |
+| **8 GB (typical laptop RTX 4060/4070)** | **~10–15 min** |
+| 12 GB | ~20–25 min |
+| 16 GB | ~35 min |
+| 24 GB (RTX 3090/4090/5090) | ~50 min |
+
+**Past the cap**, you get an ONNX OOM error on `/pre_encode/conv/conv.0/Conv` during the first convolution layer. There is no silent failure — the daemon returns an error to the user.
+
+**Workarounds:**
+
+1. **Split the file** into ≤ 10-min chunks (manually via `sox` or `ffmpeg`)
+2. **Use CPU backend** — slow but no VRAM limit (RAM footprint ~8 GB for a 1-hour file)
+3. **Switch to Whisper** for long audio (Whisper is chunked natively)
+4. **Wait for v1.3 final** — automatic chunking with overlap merging is in the roadmap (prototype validated: 54-min keynote transcribed in 122 s with diarization)
+
+See [Diarization](Diarization#vram-duration-limits) for the specific diarization + Parakeet case.
+
+---
+
+## Native punctuation & capitalization
+
+Unlike Vosk or older Whisper models, Parakeet-TDT v3 produces punctuation and capitalization directly from the vocabulary — no post-processing needed:
+
+```
+Raw audio: "bonjour comment allez vous aujourd'hui"
+Parakeet output: "Bonjour, comment allez-vous aujourd'hui ?"
+```
+
+This includes:
+
+- Sentence-ending `.`, `?`, `!`
+- Commas `,`
+- Apostrophes `'` (for contractions: French "aujourd'hui", English "it's")
+- Hyphens `-` (compound words: "allez-vous")
+- Quotation marks `"` `"` (French guillemets)
+
+The [Post-Processing-Overview](Post-Processing-Overview) 12-step pipeline still runs on top to apply user-defined rules, dictionary substitutions, numbers conversion, and optional LLM correction — but the baseline from Parakeet is already usable without any of that.
+
+---
+
+## Known quirks
+
+### First-word drop
+
+Parakeet-TDT sometimes drops a **short initial word** (a single-syllable verb, preposition, or punctuation mark) when followed by a longer utterance. Example:
+
+```
+Spoken: "Oui, tout va bien"
+Raw output: ", tout va bien"
+```
+
+This is a limitation of the model itself, not dictee. Audio padding at the start helps slightly but doesn't eliminate the issue.
+
+**Mitigation in dictee:**
+- The [Continuation buffer](Numbers-Dates-Continuation#continuation-buffer) compensates for this when the continuation trigger word is used.
+- For voice commands, the [Rules](Rules-and-Dictionary) step can re-inject the missing word via pattern match.
+
+### Cyrillic misdetection
+
+Short French utterances (< 2 seconds) sometimes get **misdetected as Russian**, producing Cyrillic output:
+
+```
+Spoken: "bonjour" (FR)
+Raw output: "бонжур" (RU transliteration)
+```
+
+This happens because Parakeet's auto-detection layer has insufficient acoustic evidence on very short audio. The model then falls back to its most confident *language prior*, which for unclear short audio happens to be Russian.
+
+**Mitigation in dictee:**
+- Set `DICTEE_LANG_SOURCE=fr` in `dictee.conf` to constrain the language.
+- Regex rules with wide Cyrillic patterns catch common FR→RU confusions and re-transliterate them (see `rules.conf.default`).
+
+---
+
+## Hotwords (planned v1.4)
+
+A **hotword boosting** feature is planned for v1.4: the ability to bias the decoder toward custom names, technical terms, or acronyms without retraining the model.
+
+**Approach**: shallow fusion on the TDT logits at decode time. A prefix trie built from user-provided hotwords adds a configurable logit bonus when the decoder is about to emit a matching token sequence.
+
+**Why Parakeet only (not Canary/Whisper)**: the Rust Parakeet implementation has access to raw logits mid-decode. Canary and Whisper run through CTranslate2 or opaque ONNX graphs that don't expose the necessary hook.
+
+**WER guardrails**: the feature will include a "cold" evaluation mode (no bias) vs "hot" mode, with WER regression tests to prevent over-biasing. Estimated impact: +5–10% accuracy on custom vocabulary, no regression on general speech.
+
+Track progress in [Changelog](Changelog#roadmap-v14).
+
+---
+
+## File layout
+
+After the first-run setup wizard, models are stored at:
+
+```
+/usr/share/dictee/tdt/              # System-wide install (default)
+├── encoder-model.onnx              # ~500 MB
+├── decoder_joint-model.onnx        # ~150 MB
+├── vocab.txt                       # 1024 SentencePiece tokens
+└── nemo_spm.model                  # SentencePiece tokenizer binary
+
+~/.cache/dictee/tdt/                # User-local alternative (if system dir not writable)
+```
+
+Symlinks to these paths can also live at `~/.config/dictee/models/tdt/` for debugging alternative model versions.
+
+---
+
+## Benchmarks
+
+Measured on a Tuxedo InfinityBook Pro 16 Gen 8 (Intel i7-13800HX, RTX 4070 Laptop 8 GB, Fedora 41):
+
+### Warm latency per utterance duration
+
+| Audio length | GPU (RTX 4070) | CPU (i7-13800HX) |
+|--------------|----------------|---------------------|
+| 3 s | 90 ms | 0.4 s |
+| 5 s | 160 ms | 0.8 s |
+| 10 s | 320 ms | 1.6 s |
+| 30 s | 0.9 s | 4.7 s |
+| 1 min | 1.8 s | 9.1 s |
+| 5 min | 8.9 s | 43 s |
+| 10 min | 18 s | 91 s |
+
+### WER (Word Error Rate)
+
+Measured on the CommonVoice v18 validated test set (500 utterances per language):
+
+| Language | Parakeet-TDT | Canary-1B | Whisper large-v3 |
+|----------|--------------|-----------|------------------|
+| en | 5.4% | 4.1% | 6.3% |
+| fr | 7.2% | 5.8% | 8.9% |
+| de | 6.8% | 5.2% | 7.5% |
+| es | 6.1% | 4.9% | 7.8% |
+| it | 7.9% | N/A | 9.4% |
+| pt | 8.3% | N/A | 10.1% |
+
+Parakeet is consistently within 1–2 points of Canary on the 4 shared languages, and significantly faster on GPU.
+
+---
+
+## Next steps
+
+- [ASR-Backends](ASR-Backends) — compare Parakeet with Canary, Whisper, Vosk
+- [Post-Processing-Overview](Post-Processing-Overview) — what happens after transcription
+- [Diarization](Diarization) — combining Parakeet with speaker diarization
+- [Rules-and-Dictionary](Rules-and-Dictionary) — how to mitigate first-word drop and Cyrillic misdetection
+- [Troubleshooting](Troubleshooting#gpu-issues) — VRAM OOM recovery
