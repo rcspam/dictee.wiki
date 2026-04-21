@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Home-fr)
+
 # dictee — Wiki
 
 **Linux voice dictation** with local speech recognition, optional translation, and full KDE Plasma 6 / GNOME integration. Supports 4 ASR backends (Parakeet-TDT, Canary, faster-whisper, Vosk) across 25+ languages.

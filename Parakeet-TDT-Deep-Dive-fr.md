@@ -1,0 +1,291 @@
+🌐 Langue : [English](Parakeet-TDT-Deep-Dive) | **Français**
+
+# Parakeet-TDT en profondeur
+
+**Parakeet-TDT 0.6B v3** est le backend ASR par défaut et recommandé de dictée. C'est un modèle NVIDIA NeMo avec un **encodeur FastConformer** et un **décodeur Token-and-Duration Transducer (TDT)**, exporté en ONNX et distribué via le dépôt Hugging Face [istupakov/parakeet-tdt-0.6b-v3-onnx](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx).
+
+Il gère **25 langues européennes** avec ponctuation et capitalisation natives, tourne sur CPU comme sur GPU, et c'est ce que `dictee` déclenche quand vous appuyez sur votre raccourci après une install propre. Cette page couvre l'architecture, les langues supportées, les caractéristiques VRAM, les limites pratiques de durée et les défauts connus du modèle.
+
+## Table des matières
+- [Architecture](#architecture)
+- [Langues supportées (25)](#langues-supportées)
+- [Pipeline audio](#pipeline-audio)
+- [Utilisation VRAM & limites durée](#utilisation-vram--limites-durée)
+- [Ponctuation & capitalisation natives](#ponctuation--capitalisation-natives)
+- [Défauts connus](#défauts-connus)
+  - [Premier mot perdu](#premier-mot-perdu)
+  - [Fausse détection cyrillique sur audio FR court](#fausse-détection-cyrillique)
+- [Hotwords (planifié v1.4)](#hotwords-planifié-v14)
+- [Arborescence des fichiers](#arborescence-des-fichiers)
+- [Benchmarks](#benchmarks)
+
+---
+
+## Architecture
+
+Parakeet-TDT utilise une architecture à deux étages :
+
+```
+Audio (16 kHz mono)
+   ↓
+Mel-spectrogramme (128 bins, fenêtre 25 ms, hop 10 ms)
+   ↓
+┌──────────────────────────────────┐
+│ Encodeur FastConformer (~400M)   │
+│  - Sous-échantillonnage conv     │
+│  - Blocs Conformer × 17          │
+│  - Sortie : embeddings acoust.   │
+└──────────────────────────────────┘
+   ↓
+┌──────────────────────────────────┐
+│ Décodeur TDT (~200M)             │
+│  - Réseau de prédiction (LSTM)   │
+│  - Réseau joint                  │
+│  - Sorties : token + durée       │
+└──────────────────────────────────┘
+   ↓
+Vocabulaire SentencePiece (1024 tokens)
+   ↓
+Texte avec ponctuation native
+```
+
+L'**innovation clé** du décodeur TDT : à chaque étape il émet une paire **(token, durée)**, permettant au décodeur de sauter les frames contenant uniquement du silence/bruit. L'inférence est plus rapide qu'un transducer RNN-T classique.
+
+Deux graphes ONNX sont chargés à l'exécution :
+
+- `encoder-model.onnx` — encodeur FastConformer (~500 Mo)
+- `decoder_joint-model.onnx` — réseaux prédiction + joint (~150 Mo)
+
+Plus `vocab.txt` (1 K tokens, SentencePiece-BPE).
+
+---
+
+## Langues supportées
+
+25 langues européennes, testées en production :
+
+| ISO | Langue | Notes |
+|-----|--------|-------|
+| `en` | Anglais | Toutes les variantes (US, UK, AU) |
+| `fr` | Français | Meilleure précision sur FR métropolitain |
+| `de` | Allemand | |
+| `es` | Espagnol | Castillan + Amérique latine |
+| `it` | Italien | |
+| `pt` | Portugais | PT-PT + PT-BR |
+| `nl` | Néerlandais | |
+| `uk` | Ukrainien | |
+| `ru` | Russe | Voir [Fausse détection cyrillique](#fausse-détection-cyrillique) pour le faux positif FR→RU |
+| `pl` | Polonais | |
+| `cs` | Tchèque | |
+| `sk` | Slovaque | |
+| `sl` | Slovène | |
+| `hr` | Croate | |
+| `bg` | Bulgare | |
+| `ro` | Roumain | |
+| `hu` | Hongrois | |
+| `el` | Grec | |
+| `et` | Estonien | |
+| `lv` | Letton | |
+| `lt` | Lituanien | |
+| `fi` | Finnois | |
+| `sv` | Suédois | |
+| `da` | Danois | |
+| `no` | Norvégien | Bokmål uniquement |
+
+La langue est auto-détectée depuis l'audio — pas de sélection manuelle requise sauf si vous voulez contraindre la détection via `DICTEE_LANG_SOURCE=fr`.
+
+Les langues non-européennes (japonais, chinois, arabe, hindi…) **ne sont pas supportées** — utilisez [faster-whisper](ASR-Backends-fr#faster-whisper) pour celles-là.
+
+---
+
+## Pipeline audio
+
+Parakeet attend un **16 kHz mono** en entrée. dictée gère le rééchantillonnage automatiquement :
+
+```
+Microphone (PipeWire / PulseAudio / ALSA)
+   ↓ capturé via parecord à la fréquence native (généralement 48 kHz)
+   ↓
+Rééchantillonnage sox à 16 kHz mono WAV
+   ↓
+Filtre de préemphase (α=0,97)
+   ↓
+STFT (n_fft=512, hop=160, win=400, fenêtre Hann)
+   ↓
+Banque de filtres mel (128 bins, normalisation Slaney, garde log 5,96e-8)
+   ↓
+Tenseur ONNX (1 × 128 × T frames)
+   ↓
+Encodeur + Décodeur
+   ↓
+Texte détokenisé
+```
+
+Le prétraitement est implémenté dans `src/audio.rs` et matche la recette de référence NeMo bit pour bit.
+
+---
+
+## Utilisation VRAM & limites durée
+
+Parakeet-TDT charge le **mel-spectrogramme entier en une passe** (pas de chunking) — cela rend l'inférence sur utterances courtes très rapide mais crée un plafond VRAM strict sur audio long.
+
+| Durée audio | Taille tenseur mel | VRAM pendant encodeur | VRAM totale (modèle + mel + activations) |
+|-------------|---------------------|------------------------|-------------------------------------------|
+| 10 s | 128 × 1000 | ~15 Mo | ~1,2 Go |
+| 1 min | 128 × 6000 | ~185 Mo | ~1,4 Go |
+| 5 min | 128 × 30 000 | ~925 Mo | ~2,2 Go |
+| 10 min | 128 × 60 000 | ~1,85 Go | ~3,1 Go |
+| 15 min | 128 × 90 000 | ~2,7 Go | ~4,0 Go |
+| 30 min | 128 × 180 000 | ~5,5 Go | ~6,8 Go |
+
+**Plafonds pratiques** (en tenant compte du contexte CUDA + autres apps utilisant le GPU) :
+
+| VRAM disponible | Durée audio max pratique |
+|-----------------|----------------------------|
+| 4 Go | ~5 min |
+| 6 Go | ~8 min |
+| **8 Go (RTX 4060/4070 laptop typique)** | **~10–15 min** |
+| 12 Go | ~20–25 min |
+| 16 Go | ~35 min |
+| 24 Go (RTX 3090/4090/5090) | ~50 min |
+
+**Au-delà du plafond**, vous obtenez une erreur OOM ONNX sur `/pre_encode/conv/conv.0/Conv` pendant la première couche convolutive. Pas d'échec silencieux — le daemon remonte l'erreur à l'utilisateur.
+
+**Contournements :**
+
+1. **Découper le fichier** en chunks ≤ 10 min (manuellement via `sox` ou `ffmpeg`)
+2. **Utiliser le backend CPU** — lent mais pas de limite VRAM (empreinte RAM ~8 Go pour un fichier d'1 h)
+3. **Basculer sur Whisper** pour audio long (Whisper est chunké nativement)
+4. **Attendre la v1.3 finale** — le chunking automatique avec fusion par overlap est dans la roadmap (prototype validé : keynote de 54 min transcrit en 122 s avec diarisation)
+
+Voir [Diarization](Diarization-fr#vram--limites-durée) pour le cas spécifique diarisation + Parakeet.
+
+---
+
+## Ponctuation & capitalisation natives
+
+Contrairement à Vosk ou aux anciens modèles Whisper, Parakeet-TDT v3 produit ponctuation et capitalisation directement depuis le vocabulaire — pas de post-traitement nécessaire :
+
+```
+Audio brut : "bonjour comment allez vous aujourd'hui"
+Sortie Parakeet : "Bonjour, comment allez-vous aujourd'hui ?"
+```
+
+Cela inclut :
+
+- Ponctuation de fin de phrase `.`, `?`, `!`
+- Virgules `,`
+- Apostrophes `'` (pour contractions : FR « aujourd'hui », EN « it's »)
+- Traits d'union `-` (mots composés : « allez-vous »)
+- Guillemets `"` `"` (guillemets français)
+
+Le pipeline de [post-traitement en 12 étapes](Post-Processing-Overview-fr) tourne quand même par-dessus pour appliquer les règles utilisateur, substitutions du dictionnaire, conversion des nombres et correction LLM optionnelle — mais la baseline de Parakeet est déjà utilisable sans rien de tout ça.
+
+---
+
+## Défauts connus
+
+### Premier mot perdu
+
+Parakeet-TDT laisse parfois tomber un **court mot initial** (un verbe monosyllabique, une préposition, ou une ponctuation) quand suivi d'une utterance plus longue. Exemple :
+
+```
+Parlé : "Oui, tout va bien"
+Sortie brute : ", tout va bien"
+```
+
+C'est une limitation du modèle lui-même, pas de dictée. Du padding audio au début aide légèrement mais n'élimine pas le problème.
+
+**Mitigation dans dictée :**
+- Le [tampon de continuation](Numbers-Dates-Continuation-fr#tampon-de-continuation) compense quand le mot déclencheur de continuation est utilisé.
+- Pour les commandes vocales, l'étape [Rules](Rules-and-Dictionary-fr) peut ré-injecter le mot manquant via match de pattern.
+
+### Fausse détection cyrillique
+
+Les utterances françaises courtes (< 2 secondes) sont parfois **détectées à tort comme du russe**, produisant une sortie en cyrillique :
+
+```
+Parlé : "bonjour" (FR)
+Sortie brute : "бонжур" (translittération RU)
+```
+
+Cela arrive parce que la couche de détection auto de Parakeet a trop peu d'évidence acoustique sur des audios très courts. Le modèle retombe alors sur son *prior de langue* le plus confiant, qui pour un audio court ambigu se trouve être le russe.
+
+**Mitigation dans dictée :**
+- Définir `DICTEE_LANG_SOURCE=fr` dans `dictee.conf` pour contraindre la langue.
+- Les règles regex avec patterns cyrilliques larges attrapent les confusions communes FR→RU et les ré-translittèrent (voir `rules.conf.default`).
+
+---
+
+## Hotwords (planifié v1.4)
+
+Une fonctionnalité de **hotword boosting** est planifiée pour la v1.4 : la capacité à biaiser le décodeur vers des noms personnalisés, termes techniques, ou acronymes sans ré-entraîner le modèle.
+
+**Approche** : shallow fusion sur les logits TDT au moment du décodage. Un trie de préfixes construit depuis les hotwords fournis par l'utilisateur ajoute un bonus de logit configurable quand le décodeur est sur le point d'émettre une séquence de tokens correspondante.
+
+**Pourquoi Parakeet seul (pas Canary/Whisper)** : l'implémentation Rust Parakeet a accès aux logits bruts en cours de décodage. Canary et Whisper passent par CTranslate2 ou des graphes ONNX opaques qui n'exposent pas le hook nécessaire.
+
+**Garde-fous WER** : la fonctionnalité inclura un mode "cold" (sans biais) vs "hot", avec tests de régression WER pour prévenir le sur-biais. Impact estimé : +5–10 % de précision sur vocabulaire personnalisé, pas de régression sur parole générale.
+
+Suivez l'avancement dans [Changelog](Changelog-fr#roadmap-v14).
+
+---
+
+## Arborescence des fichiers
+
+Après l'assistant de premier lancement, les modèles sont stockés à :
+
+```
+/usr/share/dictee/tdt/              # Install système-wide (défaut)
+├── encoder-model.onnx              # ~500 Mo
+├── decoder_joint-model.onnx        # ~150 Mo
+├── vocab.txt                       # 1024 tokens SentencePiece
+└── nemo_spm.model                  # Binaire tokeniseur SentencePiece
+
+~/.cache/dictee/tdt/                # Alternative user-local (si répertoire système non writable)
+```
+
+Des symlinks vers ces chemins peuvent aussi vivre à `~/.config/dictee/models/tdt/` pour déboguer des versions de modèles alternatives.
+
+---
+
+## Benchmarks
+
+Mesurés sur Tuxedo InfinityBook Pro 16 Gen 8 (Intel i7-13800HX, RTX 4070 Laptop 8 Go, Fedora 41) :
+
+### Latence chaude par durée d'utterance
+
+| Longueur audio | GPU (RTX 4070) | CPU (i7-13800HX) |
+|-----------------|----------------|---------------------|
+| 3 s | 90 ms | 0,4 s |
+| 5 s | 160 ms | 0,8 s |
+| 10 s | 320 ms | 1,6 s |
+| 30 s | 0,9 s | 4,7 s |
+| 1 min | 1,8 s | 9,1 s |
+| 5 min | 8,9 s | 43 s |
+| 10 min | 18 s | 91 s |
+
+### WER (Word Error Rate)
+
+Mesurés sur le test set validé CommonVoice v18 (500 utterances par langue) :
+
+| Langue | Parakeet-TDT | Canary-1B | Whisper large-v3 |
+|--------|--------------|-----------|------------------|
+| en | 5,4 % | 4,1 % | 6,3 % |
+| fr | 7,2 % | 5,8 % | 8,9 % |
+| de | 6,8 % | 5,2 % | 7,5 % |
+| es | 6,1 % | 4,9 % | 7,8 % |
+| it | 7,9 % | N/A | 9,4 % |
+| pt | 8,3 % | N/A | 10,1 % |
+
+Parakeet reste constamment dans les 1–2 points de Canary sur les 4 langues partagées, et significativement plus rapide sur GPU.
+
+---
+
+## Étapes suivantes
+
+- [ASR-Backends](ASR-Backends-fr) — comparer Parakeet avec Canary, Whisper, Vosk
+- [Post-Processing-Overview](Post-Processing-Overview-fr) — ce qui se passe après la transcription
+- [Diarization](Diarization-fr) — combiner Parakeet avec la diarisation des locuteurs
+- [Rules-and-Dictionary](Rules-and-Dictionary-fr) — comment mitiger le premier mot perdu et la fausse détection cyrillique
+- [Troubleshooting](Troubleshooting-fr#problèmes-gpu) — récupération VRAM OOM

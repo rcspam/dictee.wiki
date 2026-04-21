@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Installation-fr)
+
 # Installation
 
 dictee ships as **pre-built packages** for the major Linux distributions, plus a **portable tarball** and a **from-source** path for everything else. Both **CPU** and **CUDA** variants are published for each format.

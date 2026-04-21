@@ -1,0 +1,251 @@
+🌐 Langue : [English](Installation) | **Français**
+
+# Installation
+
+dictée est distribuée sous forme de **paquets pré-compilés** pour les distributions Linux majeures, plus un **tarball portable** et une option **depuis les sources** pour tout le reste. Les variantes **CPU** et **CUDA** sont publiées pour chaque format.
+
+Le chemin recommandé est l'**installeur une ligne** : il détecte automatiquement votre distribution et votre GPU, ajoute le dépôt CUDA NVIDIA si nécessaire, puis récupère le bon paquet depuis la dernière release GitHub.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3.png" alt="Assistant de premier lancement" width="720">
+</p>
+
+## Table des matières
+- [Installation une ligne (recommandée)](#installation-une-ligne)
+- [CPU vs CUDA](#cpu-vs-cuda)
+- [Installation manuelle par distribution](#installation-manuelle-par-distribution)
+  - [Ubuntu / Debian (`.deb`)](#ubuntu--debian)
+  - [Fedora / openSUSE (`.rpm`)](#fedora--opensuse)
+  - [Arch Linux (AUR)](#arch-linux-aur)
+  - [Tarball portable](#tarball-portable)
+  - [Depuis les sources](#depuis-les-sources)
+- [ARM64 / Jetson](#arm64--jetson)
+- [Vérification post-install](#vérification-post-install)
+- [Désinstallation](#désinstallation)
+
+---
+
+## Installation une ligne
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash
+```
+
+L'installeur :
+
+1. Détecte votre distribution (Ubuntu, Debian, Fedora, openSUSE, Arch) via `/etc/os-release`.
+2. Détecte un GPU NVIDIA via `nvidia-smi` (ou vous demande si la détection est ambiguë).
+3. Ajoute le dépôt CUDA NVIDIA APT/DNF si vous avez un GPU (requis pour `libcudnn9-cuda-12` / `cuda-cudart-12-x`).
+4. Installe le `.deb` ou `.rpm` correspondant depuis la **dernière** release GitHub (prereleases incluses comme `1.3.0-rc1`).
+5. Propose de lancer l'assistant de configuration (`dictee-setup`) si une session graphique est disponible.
+
+### Options de l'installeur
+
+Passez les options après `--` :
+
+```bash
+# Forcer la variante CPU (ignorer la détection GPU)
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --cpu
+
+# Forcer la variante CUDA
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --gpu
+
+# Épingler une version précise
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --version 1.3.0
+
+# Non interactif (aucun prompt, détection automatique)
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --non-interactive
+```
+
+### Distributions supportées
+
+| Distribution | Mode | Type de paquet | Notes |
+|--------------|------|----------------|-------|
+| Ubuntu 22.04 / 24.04 / 24.10 | Natif | `.deb` | Entièrement testé |
+| Debian 12+ | Natif | `.deb` | Entièrement testé |
+| Fedora 40+ | Natif | `.rpm` | Entièrement testé (CI VM Fedora) |
+| openSUSE Tumbleweed | Natif | `.rpm` | Testé par la communauté |
+| Arch Linux | Natif | AUR (source) | `makepkg -si` |
+| Tout autre | Fallback | `.tar.gz` | Tarball portable |
+
+---
+
+## CPU vs CUDA
+
+Deux paquets sont publiés pour chaque format :
+
+- **`dictee-cpu`** — inférence sur CPU. Recommandé pour les portables sans GPU NVIDIA, les anciens GPU (compute capability < 6.0), ou les GPU AMD/Intel.
+- **`dictee-cuda`** — inférence sur GPU NVIDIA via CUDA 12. Requiert le pilote NVIDIA 535+ et un GPU de compute capability ≥ 6.0 (Pascal ou plus récent).
+
+Depuis la v1.3, le paquet CUDA intègre les bibliothèques runtime CUDA en interne (via un venv pip) — vous n'avez besoin que du pilote NVIDIA + `libcudnn9` — pas besoin d'installer le toolkit CUDA complet. Voir [GPU-Setup](GPU-Setup-fr) pour les prérequis par distribution.
+
+> **Les deux paquets peuvent être installés, mais un seul à la fois est actif.** L'outil `dictee-switch-backend` active le bon service systemd.
+
+---
+
+## Installation manuelle par distribution
+
+Téléchargez les paquets depuis la [page des releases](https://github.com/rcspam/dictee/releases/latest).
+
+### Ubuntu / Debian
+
+**Variante CPU :**
+
+```bash
+sudo apt install ./dictee-cpu_1.3.0_amd64.deb
+```
+
+**Variante CUDA** — nécessite d'ajouter d'abord le dépôt APT CUDA NVIDIA :
+
+```bash
+# 1) Ajouter le dépôt CUDA NVIDIA (configuration unique)
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+sudo apt update
+
+# 2) Installer dictée (toutes les dépendances résolues automatiquement)
+sudo apt install ./dictee-cuda_1.3.0_amd64.deb
+```
+
+> Remplacez `ubuntu2404` par la version de votre distribution (`ubuntu2204`, `ubuntu2410`…). Matrice complète sur [developer.download.nvidia.com/compute/cuda/repos](https://developer.download.nvidia.com/compute/cuda/repos/).
+
+### Fedora / openSUSE
+
+**Variante CPU :**
+
+```bash
+sudo dnf install ./dictee-cpu-1.3.0-1.x86_64.rpm
+```
+
+**Variante CUDA** — ajoutez d'abord le dépôt DNF CUDA NVIDIA :
+
+```bash
+# Exemple Fedora 41
+sudo dnf config-manager addrepo --from-repofile=\
+  https://developer.download.nvidia.com/compute/cuda/repos/fedora41/x86_64/cuda-fedora41.repo
+
+sudo dnf install ./dictee-cuda-1.3.0-1.x86_64.rpm
+```
+
+### Arch Linux (AUR)
+
+Un `PKGBUILD` est maintenu à la racine du dépôt pour `x86_64` et `aarch64`.
+
+```bash
+git clone https://github.com/rcspam/dictee.git
+cd dictee
+makepkg -si
+```
+
+Pour CUDA sur Arch, installez les paquets `cuda` et `cudnn` du dépôt `extra` avant de compiler.
+
+### Tarball portable
+
+Fonctionne sur tout Linux basé sur glibc (Slackware, Void, Gentoo, NixOS via nix-ld, etc.) :
+
+```bash
+tar xzf dictee-1.3.0_amd64.tar.gz
+cd dictee-1.3.0
+sudo ./install.sh
+```
+
+Le tarball intègre les binaires Rust, le plasmoid, les unités systemd utilisateur, et toutes les dépendances Python de l'UI. Il installe dans `/usr/bin/`, `/usr/share/dictee/` et `/usr/lib/systemd/user/`.
+
+### Depuis les sources
+
+```bash
+git clone https://github.com/rcspam/dictee.git
+cd dictee
+
+# CPU uniquement
+cargo build --release
+
+# CUDA + diarisation
+cargo build --release --features "cuda,sortformer"
+
+sudo ./install.sh
+```
+
+Voir [Developer-Guide](Developer-Guide-fr) pour la liste complète des features Cargo (`coreml`, `tensorrt`, `openvino`, `webgpu`…) et les scripts `build-deb.sh` / `build-rpm.sh` utilisés pour produire les paquets officiels.
+
+---
+
+## ARM64 / Jetson
+
+Aucun paquet ARM64 pré-compilé n'est publié — compilez depuis les sources sur l'appareil cible.
+
+| Plateforme | Supportée | Notes |
+|------------|-----------|-------|
+| NVIDIA Jetson (Orin, Xavier, Nano) | ✅ CUDA | Utilisez JetPack 6+ ; compilez avec `--features cuda,sortformer` |
+| Raspberry Pi 4/5 | ⚠ CPU seul | Vosk recommandé pour la RAM limitée (~50 Mo modèle) |
+| Apple Silicon (via Asahi Linux) | ⚠ CPU seul | Pas d'accélération GPU ; la feature `coreml` est macOS-only |
+| Tout autre aarch64 | ⚠ CPU seul | Chemin tarball portable |
+
+---
+
+## Vérification post-install
+
+Après installation, vérifiez la configuration :
+
+```bash
+# Binaire présent
+which dictee
+# → /usr/bin/dictee
+
+# Service daemon activé (doit montrer 'active')
+systemctl --user status dictee
+
+# Détection du backend ASR
+dictee-switch-backend status
+# → ASR: parakeet (dictee.service, active)
+# → Translate: google (trans)
+
+# Déclencher une transcription de test (micro requis)
+dictee
+```
+
+Si le premier lancement de `dictee` déclenche l'assistant de configuration, complétez-le pour télécharger le modèle Parakeet-TDT (~2,5 Go) et associer votre raccourci clavier.
+
+---
+
+## Désinstallation
+
+**Debian / Ubuntu :**
+
+```bash
+sudo apt remove --purge dictee-cpu dictee-cuda dictee-plasmoid
+```
+
+**Fedora / openSUSE :**
+
+```bash
+sudo dnf remove dictee-cpu dictee-cuda dictee-plasmoid
+```
+
+**Arch Linux :**
+
+```bash
+sudo pacman -Rns dictee
+```
+
+**Installation tarball / depuis les sources :**
+
+```bash
+sudo /usr/share/dictee/uninstall.sh
+```
+
+La désinstallation du paquet préserve votre configuration utilisateur (`~/.config/dictee/`, règles personnalisées, dictionnaire) et le cache de modèles (`~/.cache/dictee/` ou `/usr/share/dictee/tdt/`). Pour tout supprimer :
+
+```bash
+rm -rf ~/.config/dictee/ ~/.cache/dictee/
+sudo rm -rf /usr/share/dictee/tdt/ /usr/share/dictee/canary/
+```
+
+---
+
+## Étapes suivantes
+
+- [GPU-Setup](GPU-Setup-fr) — prérequis CUDA, matrice pilotes, cuDNN, logique de détection
+- [ASR-Backends](ASR-Backends-fr) — comparer Parakeet, Canary, faster-whisper, Vosk
+- [Keyboard-Shortcuts](Keyboard-Shortcuts-fr) — associer le raccourci de dictée
+- [Troubleshooting](Troubleshooting-fr) — problèmes d'installation courants

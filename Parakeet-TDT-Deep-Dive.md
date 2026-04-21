@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Parakeet-TDT-Deep-Dive-fr)
+
 # Parakeet-TDT Deep Dive
 
 **Parakeet-TDT 0.6B v3** is dictee's default and recommended ASR backend. It is an NVIDIA NeMo model with a **FastConformer encoder** and a **Token-and-Duration Transducer (TDT) decoder**, exported to ONNX and shipped via the [istupakov/parakeet-tdt-0.6b-v3-onnx](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx) Hugging Face repository.

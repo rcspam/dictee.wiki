@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](ASR-Backends-fr)
+
 # ASR Backends
 
 dictee supports **4 speech recognition backends**, each with different trade-offs on accuracy, language coverage, hardware requirements, and streaming capabilities. The default and recommended backend is [Parakeet-TDT](Parakeet-TDT-Deep-Dive).

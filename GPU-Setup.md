@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](GPU-Setup-fr)
+
 # GPU Setup
 
 dictee runs ASR and diarization inference on NVIDIA GPUs via **ONNX Runtime + CUDA 12**. GPU inference is **5–20× faster** than CPU depending on model and audio length. [Canary built-in translation](ASR-Backends#canary) and real-time [Diarization](Diarization) essentially require a GPU.
