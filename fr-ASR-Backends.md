@@ -25,12 +25,14 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 
 ## Table comparative
 
-| Backend | Langues | Taille | Latence chaude (GPU) | Latence chaude (CPU) | Ponctuation | Traduction | Streaming |
-|---------|---------|--------|-----------------------|-----------------------|-------------|------------|-----------|
+| Backend | Langues | Taille | Latence chaude (GPU) | Latence chaude (CPU) | Ponctuation | **Traduction intégrée** | Streaming |
+|---------|---------|--------|-----------------------|-----------------------|-------------|--------------------------|-----------|
 | **Parakeet-TDT 0.6B v3** | 25 | ~2,5 Go | ~0,16 s | ~0,8 s | ✅ Native | ❌ | ⚠ Fichier seul |
-| **Canary-1B v2** | 25 | ~5 Go | ~0,7 s | Impraticable | ✅ Native | ✅ Intégrée (48 paires ↔ EN) | ❌ |
+| **Canary-1B v2** | 25 | ~5 Go | ~0,7 s | Impraticable | ✅ Native | ✅ (48 paires ↔ EN, même passe forward) | ❌ |
 | **faster-whisper** | 99 | 500 Mo–3 Go | ~0,3 s | ~0,5 s | ✅ Native | ⚠ EN seul (via task=translate) | ❌ |
 | **Vosk** | 20+ | 50 Mo–1,5 Go | N/A | ~1,5 s | ❌ Modèle optionnel | ❌ | ✅ Natif |
+
+> **« Traduction intégrée » = traduction effectuée par le modèle ASR lui-même en une seule passe forward.** Un ❌ dans cette colonne **ne signifie pas** que dictée ne peut pas traduire la sortie de ce backend — il indique que le backend ne traduit pas nativement. La traduction est toujours disponible pour tous les backends (Parakeet, Vosk, Whisper…) via l'un des **backends de traduction** séparés de dictée (Google, Bing, LibreTranslate, Ollama). Voir [Traduction](fr-Translation).
 
 **Latence chaude** = temps de la fin de parole à la transcription prête, pour une utterance de 5 s, après que le daemon a chargé le modèle (la latence à froid du premier appel est 2–5× plus élevée).
 

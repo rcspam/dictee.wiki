@@ -25,12 +25,14 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 
 ## Comparison table
 
-| Backend | Languages | Model size | Warm latency (GPU) | Warm latency (CPU) | Punctuation | Translation | Streaming |
-|---------|-----------|------------|---------------------|----------------------|-------------|-------------|-----------|
+| Backend | Languages | Model size | Warm latency (GPU) | Warm latency (CPU) | Punctuation | **Built-in translation** | Streaming |
+|---------|-----------|------------|---------------------|----------------------|-------------|---------------------------|-----------|
 | **Parakeet-TDT 0.6B v3** | 25 | ~2.5 GB | ~0.16 s | ~0.8 s | ✅ Native | ❌ | ⚠ File-only |
-| **Canary-1B v2** | 25 | ~5 GB | ~0.7 s | Impractical | ✅ Native | ✅ Built-in (48 pairs ↔ EN) | ❌ |
+| **Canary-1B v2** | 25 | ~5 GB | ~0.7 s | Impractical | ✅ Native | ✅ (48 pairs ↔ EN, same forward pass) | ❌ |
 | **faster-whisper** | 99 | 500 MB–3 GB | ~0.3 s | ~0.5 s | ✅ Native | ⚠ EN only (via task=translate) | ❌ |
 | **Vosk** | 20+ | 50 MB–1.5 GB | N/A | ~1.5 s | ❌ Optional model | ❌ | ✅ Native |
+
+> **"Built-in translation" = translation performed by the ASR model itself in a single forward pass.** A ❌ in this column does **not** mean dictee cannot translate that backend's output — it means the backend doesn't translate natively. Translation for any backend (Parakeet, Vosk, Whisper…) is always available through one of dictee's separate **translation backends** (Google, Bing, LibreTranslate, Ollama). See [Translation](Translation) for details.
 
 **Warm latency** = time from end-of-speech to transcription ready, for a 5-second utterance, after the daemon has loaded the model (first-call cold latency is 2–5× higher).
 
