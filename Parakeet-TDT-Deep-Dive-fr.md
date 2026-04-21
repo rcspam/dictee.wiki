@@ -2,6 +2,10 @@
 
 # Parakeet-TDT en profondeur
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/logos/parakeet.svg" alt="Logo Parakeet" width="120">
+</p>
+
 **Parakeet-TDT 0.6B v3** est le backend ASR par défaut et recommandé de dictée. C'est un modèle NVIDIA NeMo avec un **encodeur FastConformer** et un **décodeur Token-and-Duration Transducer (TDT)**, exporté en ONNX et distribué via le dépôt Hugging Face [istupakov/parakeet-tdt-0.6b-v3-onnx](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx).
 
 Il gère **25 langues européennes** avec ponctuation et capitalisation natives, tourne sur CPU comme sur GPU, et c'est ce que `dictee` déclenche quand vous appuyez sur votre raccourci après une install propre. Cette page couvre l'architecture, les langues supportées, les caractéristiques VRAM, les limites pratiques de durée et les défauts connus du modèle.

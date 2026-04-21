@@ -52,6 +52,10 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 
 ## Parakeet-TDT
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/logos/parakeet.svg" alt="Logo Parakeet" width="120">
+</p>
+
 **Parakeet-TDT 0.6B v3** est le modèle Token-and-Duration Transducer de NVIDIA avec un encodeur FastConformer. C'est le backend par défaut depuis la v1.3.
 
 **Points forts :**
@@ -71,6 +75,10 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 ---
 
 ## Canary-1B
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/logos/canary.svg" alt="Logo Canary" width="120">
+</p>
 
 **NVIDIA Canary-1B v2** est un modèle attention-encoder-decoder (AED) qui transcrit **et traduit** en une seule passe.
 

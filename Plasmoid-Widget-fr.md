@@ -129,13 +129,13 @@ Le popup se ferme automatiquement quand vous déclenchez une dictée, ou quand v
 
 Pendant l'enregistrement, le widget affiche une visualisation audio en temps réel. Cinq styles livrés :
 
-| Style | Description | Défaut |
-|-------|-------------|--------|
-| **Bars** | Barres verticales réagissant à l'amplitude audio | ⭐ défaut |
-| **Wave** | Onde sinusoïdale qui pulse avec le volume | |
-| **Pulse** | Cercle unique qui grandit/rétrécit sur les pics de volume | |
-| **Dots** | Rangée de points avec luminosités individuelles | |
-| **Waveform** | Forme d'onde d'amplitude défilante (style oscilloscope) | |
+| Style | Aperçu | Description | Défaut |
+|-------|--------|-------------|--------|
+| **Bars** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-bars.svg" width="80"> | Barres verticales réagissant à l'amplitude audio | ⭐ défaut |
+| **Wave** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-wave.svg" width="80"> | Onde sinusoïdale qui pulse avec le volume | |
+| **Pulse** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-pulse.svg" width="80"> | Cercle unique qui grandit/rétrécit sur les pics de volume | |
+| **Dots** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-dots.svg" width="80"> | Rangée de points avec luminosités individuelles | |
+| **Waveform** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-waveform.svg" width="80"> | Forme d'onde d'amplitude défilante (style oscilloscope) | |
 
 Les cinq styles supportent :
 
@@ -217,6 +217,12 @@ Trois onglets :
 Les changements s'appliquent en direct (pas de redémarrage du widget). Le bouton "Appliquer" écrit dans `~/.config/dictee.conf` et la config QML du plasmoid en même temps.
 
 ---
+
+## Démo animée
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/demo-plasmoid-v2.gif" alt="Plasmoid en action" width="720">
+</p>
 
 ## Défauts connus
 

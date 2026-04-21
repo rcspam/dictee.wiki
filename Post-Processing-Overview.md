@@ -178,6 +178,12 @@ Every step is configurable via the [Setup Wizard](Installation) **Post-processin
 
 ---
 
+## Animated pipeline demo
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/postprocess.gif" alt="Post-processing pipeline in action" width="900">
+</p>
+
 ## Live test panel
 
 The Setup Wizard's Post-processing tab includes a **Test panel** where you can:

@@ -129,13 +129,13 @@ The popup closes automatically when you trigger dictation, or when you click out
 
 During recording, the widget shows a real-time audio visualization. Five styles shipped:
 
-| Style | Description | Default |
-|-------|-------------|---------|
-| **Bars** | Vertical bars reacting to audio amplitude | ⭐ default |
-| **Wave** | Sine-like wave that pulses with volume | |
-| **Pulse** | Single circle that grows/shrinks on volume peaks | |
-| **Dots** | Row of dots with individual brightness | |
-| **Waveform** | Scrolling amplitude waveform (oscilloscope-style) | |
+| Style | Preview | Description | Default |
+|-------|---------|-------------|---------|
+| **Bars** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-bars.svg" width="80"> | Vertical bars reacting to audio amplitude | ⭐ default |
+| **Wave** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-wave.svg" width="80"> | Sine-like wave that pulses with volume | |
+| **Pulse** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-pulse.svg" width="80"> | Single circle that grows/shrinks on volume peaks | |
+| **Dots** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-dots.svg" width="80"> | Row of dots with individual brightness | |
+| **Waveform** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-waveform.svg" width="80"> | Scrolling amplitude waveform (oscilloscope-style) | |
 
 All five styles support:
 
@@ -217,6 +217,12 @@ Three tabs:
 Changes apply live (no widget restart). The "Apply" button writes to both `~/.config/dictee.conf` and the plasmoid's QML config in sync.
 
 ---
+
+## Animated demo
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/demo-plasmoid-v2.gif" alt="Plasmoid in action" width="720">
+</p>
 
 ## Known quirks
 

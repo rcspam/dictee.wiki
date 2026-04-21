@@ -178,6 +178,12 @@ Chaque étape est configurable via l'onglet **Post-traitement** de l'[assistant 
 
 ---
 
+## Démo animée du pipeline
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/postprocess.gif" alt="Pipeline post-traitement en action" width="900">
+</p>
+
 ## Panneau de test en direct
 
 L'onglet Post-traitement de l'assistant de configuration inclut un **panneau de test** où vous pouvez :

@@ -89,6 +89,10 @@ DICTEE_LANG_SOURCE=fr DICTEE_LANG_TARGET=en dictee --translate
 
 ## LibreTranslate
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/logos/libretranslate.svg" alt="LibreTranslate logo" width="120">
+</p>
+
 [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) is a self-hosted MT service running Argos Translate models. dictee integrates with a local LibreTranslate instance (default `http://localhost:5000`).
 
 **Setup via Docker:**
