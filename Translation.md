@@ -7,7 +7,7 @@ dictee supports **5 translation backends**, from fully offline (Canary, LibreTra
 Choosing a translation backend is a trade-off between **privacy** (offline vs cloud), **language coverage** (4 to 130+), **quality** (LLM vs statistical MT), and **hardware cost** (CPU vs GPU vs external API). This page compares the five options and helps you pick the right one.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate-backends-loop.gif" alt="Translation tab cycling through Google, Bing, LibreTranslate and Ollama backends" width="900">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page.gif" alt="Translation tab cycling through Google, Bing, LibreTranslate and Ollama backends" width="900">
 </p>
 
 ## Table of Contents

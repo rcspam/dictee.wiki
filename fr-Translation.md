@@ -7,7 +7,7 @@ dictée supporte **5 backends de traduction**, du 100 % offline (Canary, LibreTr
 Choisir un backend de traduction est un compromis entre **confidentialité** (offline vs cloud), **couverture linguistique** (4 à 130+), **qualité** (LLM vs MT statistique), et **coût matériel** (CPU vs GPU vs API externe). Cette page compare les cinq options et vous aide à choisir.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate-backends-loop.gif" alt="Onglet Traduction passant en boucle sur Google, Bing, LibreTranslate et Ollama" width="900">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page.gif" alt="Onglet Traduction passant en boucle sur Google, Bing, LibreTranslate et Ollama" width="900">
 </p>
 
 ## Table des matières
