@@ -147,24 +147,16 @@ Tous les changements de backend déclenchent `dictee-switch-backend` en coulisse
 
 L'icône reflète l'état du daemon en temps réel. Toutes les icônes sont des **SVG personnalisés représentant la perruche parakeet** (pas des émojis) livrées dans `/usr/share/dictee/icons/` :
 
-| État | Fichier SVG (thème clair) | Fichier SVG (thème sombre) | Signification |
-|------|----------------------------|------------------------------|---------------|
-| Prêt (inactif) | `parakeet-active.svg` | `parakeet-active-dark.svg` | Daemon prêt, pas de dictée |
-| Enregistrement | `parakeet-recording.svg` | idem | Audio en capture |
-| Transcription | `parakeet-transcribing.svg` | idem | Inférence modèle en cours |
-| Diarisation (meeting) | `parakeet-diarize.svg` | idem | Mode Meeting actif |
-| Non actif | `parakeet-inactive.svg` | `parakeet-inactive-dark.svg` | Daemon arrêté |
-| Offline | `parakeet-offline.svg` | idem | Daemon indisponible |
+| État | Thème clair | Thème sombre | Fichier SVG | Signification |
+|------|-------------|--------------|-------------|---------------|
+| Prêt (inactif) | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-active.svg" width="40"> | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-active-dark.svg" width="40"> | `parakeet-active(.svg/-dark.svg)` | Daemon prêt, pas de dictée |
+| Enregistrement | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-recording.svg" width="40"> | *(idem)* | `parakeet-recording.svg` | Audio en capture |
+| Transcription | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-transcribing.svg" width="40"> | *(idem)* | `parakeet-transcribing.svg` | Inférence modèle en cours |
+| Diarisation (meeting) | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-diarize.svg" width="40"> | *(idem)* | `parakeet-diarize.svg` | Mode Meeting actif |
+| Non actif | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-inactive.svg" width="40"> | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-inactive-dark.svg" width="40"> | `parakeet-inactive(.svg/-dark.svg)` | Daemon arrêté |
+| Offline | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-offline.svg" width="40"> | *(idem)* | `parakeet-offline.svg` | Daemon indisponible |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-active.svg" alt="active" width="48">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-recording.svg" alt="recording" width="48">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-transcribing.svg" alt="transcribing" width="48">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-diarize.svg" alt="diarize" width="48">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-offline.svg" alt="offline" width="48">
-</p>
-
-Le tray choisit la variante `-dark` automatiquement selon le thème détecté (active + inactive ont les deux variantes ; les autres états utilisent une seule icône).
+Le tray choisit la variante `-dark` automatiquement selon le thème détecté (active + inactive livrent les deux variantes ; les autres états utilisent une icône unique theme-neutral).
 
 ---
 
