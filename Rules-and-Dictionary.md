@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Rules-and-Dictionary-fr)
+🌐 Language: **English** | [Français](fr-Rules-and-Dictionary)
 
 # Rules and Dictionary
 

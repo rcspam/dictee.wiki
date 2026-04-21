@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Diarization-fr)
+🌐 Language: **English** | [Français](fr-Diarization)
 
 # Diarization
 

@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](FAQ-fr)
+🌐 Language: **English** | [Français](fr-FAQ)
 
 # Frequently Asked Questions
 

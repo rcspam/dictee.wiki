@@ -4,8 +4,8 @@
 
 [Ollama](https://ollama.com) est un runtime LLM local. dictée l'utilise pour deux fonctionnalités indépendantes :
 
-- **Traduction** (voir [Traduction](Translation-fr#ollama)) — quand Ollama est choisi comme backend de traduction
-- **Correction post-traitement** (voir [LLM-Correction](LLM-Correction-fr)) — polissage optionnel de la fluidité après l'ASR et avant le collage
+- **Traduction** (voir [Traduction](fr-Translation#ollama)) — quand Ollama est choisi comme backend de traduction
+- **Correction post-traitement** (voir [LLM-Correction](fr-LLM-Correction)) — polissage optionnel de la fluidité après l'ASR et avant le collage
 
 Faire tourner des LLM localement apporte **confidentialité**, **pas de limites de taux** et **latence prévisible** au coût de la mémoire GPU. Cette page couvre l'installation Ollama, les modèles recommandés pour les cas d'usage de dictée, les prompts structurés envoyés et le tuning performance.
 
@@ -140,7 +140,7 @@ Text: {raw_asr_output}
 
 Le LLM est instruit d'être **conservateur** : pas de reformulation, pas d'ajout de contenu. Cela garde les dictées déterministes et prévisibles.
 
-Voir [LLM-Correction](LLM-Correction-fr) pour le tuning de position (avant règles regex / après règles / hybride).
+Voir [LLM-Correction](fr-LLM-Correction) pour le tuning de position (avant règles regex / après règles / hybride).
 
 ---
 
@@ -229,7 +229,7 @@ Le 8 Go VRAM → Parakeet + Gemma 3 4B est le **point optimal** pour la plupart 
 
 ## Étapes suivantes
 
-- [Translation](Translation-fr) — autres backends de traduction comparés
-- [LLM-Correction](LLM-Correction-fr) — Ollama dans le pipeline de post-traitement
-- [Troubleshooting](Troubleshooting-fr#llm-vide) — Ollama retourne texte vide, fix
-- [Post-Processing-Overview](Post-Processing-Overview-fr) — où le LLM se place dans le pipeline en 12 étapes
+- [Translation](fr-Translation) — autres backends de traduction comparés
+- [LLM-Correction](fr-LLM-Correction) — Ollama dans le pipeline de post-traitement
+- [Troubleshooting](fr-Troubleshooting#llm-vide) — Ollama retourne texte vide, fix
+- [Post-Processing-Overview](fr-Post-Processing-Overview) — où le LLM se place dans le pipeline en 12 étapes

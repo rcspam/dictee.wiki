@@ -166,5 +166,5 @@ Suivi dans la mémoire projet et dans GitHub Projects. Contributions bienvenues 
 ## Étapes suivantes
 
 - [Page de release](https://github.com/rcspam/dictee/releases) — télécharger les dernières artefacts
-- [FAQ](FAQ-fr) — pourquoi ces décisions de design ?
-- [Developer-Guide#contribuer](Developer-Guide-fr#contribuer) — comment contribuer
+- [FAQ](fr-FAQ) — pourquoi ces décisions de design ?
+- [Developer-Guide#contribuer](fr-Developer-Guide#contribuer) — comment contribuer

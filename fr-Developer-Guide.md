@@ -213,7 +213,7 @@ Source complète : `src/audio.rs` (côté Rust), `pkg/dictee/usr/bin/dictee-tran
 
 ### Fichiers d'état
 
-Voir [CLI-Reference#fichiers-détat](CLI-Reference-fr#fichiers-détat) pour la liste complète. Sûr multi-utilisateur via suffixe `$UID`.
+Voir [CLI-Reference#fichiers-détat](fr-CLI-Reference#fichiers-détat) pour la liste complète. Sûr multi-utilisateur via suffixe `$UID`.
 
 ### Protocole socket
 
@@ -356,7 +356,7 @@ Exemples du `git log` :
 3. Créer une unité systemd à `pkg/dictee/usr/lib/systemd/user/dictee-<backend>.service`
 4. Mettre à jour `dictee-switch-backend` pour reconnaître le nouveau nom de backend
 5. Ajouter le support UI dans `dictee-setup.py` (combo backend ASR + logique téléchargement modèle)
-6. Documenter dans [ASR-Backends](ASR-Backends-fr) et [CLI-Reference](CLI-Reference-fr)
+6. Documenter dans [ASR-Backends](fr-ASR-Backends) et [CLI-Reference](fr-CLI-Reference)
 
 ### Ajouter une nouvelle langue
 
@@ -370,7 +370,7 @@ Exemples du `git log` :
 
 ## Étapes suivantes
 
-- [CLI-Reference](CLI-Reference-fr) — tous les binaires documentés
-- [ASR-Backends](ASR-Backends-fr) — vue d'ensemble des backends
-- [Changelog](Changelog-fr) — notes de release et roadmap
-- [Troubleshooting](Troubleshooting-fr) — déboguer les problèmes courants
+- [CLI-Reference](fr-CLI-Reference) — tous les binaires documentés
+- [ASR-Backends](fr-ASR-Backends) — vue d'ensemble des backends
+- [Changelog](fr-Changelog) — notes de release et roadmap
+- [Troubleshooting](fr-Troubleshooting) — déboguer les problèmes courants

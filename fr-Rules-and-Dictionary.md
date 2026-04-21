@@ -4,7 +4,7 @@
 
 Les **règles** et le **dictionnaire** sont des fichiers de données éditables par l'utilisateur qui alimentent quatre des 12 étapes de post-traitement. Les règles utilisent des regex Python pour des transformations pattern-based (frontières de mots, suffixes, variantes ASR, commandes vocales). Le dictionnaire gère les substitutions littérales (mots mal reconnus, noms propres, vocabulaire technique).
 
-Les deux sont livrés avec des valeurs par défaut curées pour **7 langues** (anglais, français, allemand, espagnol, italien, portugais, ukrainien) et peuvent être personnalisés via l'onglet **Règles** de l'[assistant de configuration](Installation-fr). Les éditions utilisateur persistent dans `~/.config/dictee/rules.conf` et `~/.config/dictee/dictionary.conf`.
+Les deux sont livrés avec des valeurs par défaut curées pour **7 langues** (anglais, français, allemand, espagnol, italien, portugais, ukrainien) et peuvent être personnalisés via l'onglet **Règles** de l'[assistant de configuration](fr-Installation). Les éditions utilisateur persistent dans `~/.config/dictee/rules.conf` et `~/.config/dictee/dictionary.conf`.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/vm-rules.png" alt="Éditeur de règles — visualisation pipeline + règles + panneau de test" width="720">
@@ -284,7 +284,7 @@ C'est pourquoi les règles tournent **avant** le dictionnaire — vous voulez un
 
 ## Étapes suivantes
 
-- [Post-Processing-Overview](Post-Processing-Overview-fr) — où les règles se placent dans le pipeline en 12 étapes
-- [LLM-Correction](LLM-Correction-fr) — quand les règles ne suffisent pas, le LLM polit le reste
-- [Numbers-Dates-Continuation](Numbers-Dates-Continuation-fr) — les règles numériques sont séparées du regex
-- [CLI-Reference](CLI-Reference-fr#dictee-test-rules) — tester les règles depuis le terminal
+- [Post-Processing-Overview](fr-Post-Processing-Overview) — où les règles se placent dans le pipeline en 12 étapes
+- [LLM-Correction](fr-LLM-Correction) — quand les règles ne suffisent pas, le LLM polit le reste
+- [Numbers-Dates-Continuation](fr-Numbers-Dates-Continuation) — les règles numériques sont séparées du regex
+- [CLI-Reference](fr-CLI-Reference#dictee-test-rules) — tester les règles depuis le terminal

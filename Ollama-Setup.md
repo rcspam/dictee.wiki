@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Ollama-Setup-fr)
+🌐 Language: **English** | [Français](fr-Ollama-Setup)
 
 # Ollama Setup
 

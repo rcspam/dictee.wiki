@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Developer-Guide-fr)
+🌐 Language: **English** | [Français](fr-Developer-Guide)
 
 # Developer Guide
 

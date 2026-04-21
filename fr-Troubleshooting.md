@@ -2,7 +2,7 @@
 
 # Dépannage
 
-Problèmes courants, leurs symptômes et fixes — organisés par catégorie. Si votre problème n'est pas listé, voir [FAQ](FAQ-fr) ou ouvrir une issue sur https://github.com/rcspam/dictee/issues avec les extraits de logs listés au fond.
+Problèmes courants, leurs symptômes et fixes — organisés par catégorie. Si votre problème n'est pas listé, voir [FAQ](fr-FAQ) ou ouvrir une issue sur https://github.com/rcspam/dictee/issues avec les extraits de logs listés au fond.
 
 Pour chaque problème : **symptôme** (ce que vous voyez), **cause** (pourquoi ça arrive), **fix** (comment résoudre).
 
@@ -48,7 +48,7 @@ pip install --user 'PyQt6>=6.5'
 
 **Cause :** Dépôt CUDA NVIDIA non ajouté.
 
-**Fix :** Suivre la configuration par distro dans [GPU-Setup](GPU-Setup-fr#configuration-par-distribution).
+**Fix :** Suivre la configuration par distro dans [GPU-Setup](fr-GPU-Setup#configuration-par-distribution).
 
 ---
 
@@ -91,7 +91,7 @@ Failed to allocate memory for requested buffer of size 1073741824
 - **Alternative :** utiliser backend CPU : `DICTEE_FORCE_CPU=1 dictee-switch-backend asr parakeet`
 - **Pour les meetings :** attendre le pipeline chunked v1.3 finale (`transcribe-diarize-batch`)
 
-Voir [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](Parakeet-TDT-Deep-Dive-fr#utilisation-vram--limites-durée) pour la matrice complète.
+Voir [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](fr-Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée) pour la matrice complète.
 
 ### Mismatch version cuBLAS / cuDNN
 
@@ -255,7 +255,7 @@ dictee-test-rules --list
 grep -n "virgule" ~/.config/dictee/rules.conf
 ```
 
-Voir [Rules-and-Dictionary#commandes-vocales](Rules-and-Dictionary-fr#commandes-vocales) pour le set FR par défaut.
+Voir [Rules-and-Dictionary#commandes-vocales](fr-Rules-and-Dictionary#commandes-vocales) pour le set FR par défaut.
 
 ### Nombres non convertis
 
@@ -348,7 +348,7 @@ Puis ouvrir sur [github.com/rcspam/dictee/issues](https://github.com/rcspam/dict
 
 ## Étapes suivantes
 
-- [FAQ](FAQ-fr) — questions de design, comparaisons
-- [GPU-Setup](GPU-Setup-fr) — détails de configuration GPU
-- [CLI-Reference#codes-de-sortie](CLI-Reference-fr#codes-de-sortie) — signification de chaque code de sortie
-- [Developer-Guide](Developer-Guide-fr) — internes pour debug plus profond
+- [FAQ](fr-FAQ) — questions de design, comparaisons
+- [GPU-Setup](fr-GPU-Setup) — détails de configuration GPU
+- [CLI-Reference#codes-de-sortie](fr-CLI-Reference#codes-de-sortie) — signification de chaque code de sortie
+- [Developer-Guide](fr-Developer-Guide) — internes pour debug plus profond

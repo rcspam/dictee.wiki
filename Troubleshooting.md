@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Troubleshooting-fr)
+🌐 Language: **English** | [Français](fr-Troubleshooting)
 
 # Troubleshooting
 

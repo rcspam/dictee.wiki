@@ -4,7 +4,7 @@
 
 La sortie ASR brute est rarement parfaite. dictée exécute un **pipeline configurable en 12 étapes** pour corriger les erreurs de reconnaissance courantes, appliquer les règles utilisateur, convertir les nombres et dates, invoquer optionnellement un LLM pour un polissage de fluidité, et finalement coller le résultat dans l'application active.
 
-Chaque étape est configurable via l'onglet **Post-traitement** de l'[assistant de configuration](Installation-fr), et peut être testée en direct via le **panneau de test** intégré sans lancer de dictée réelle. Cette page donne une vue à vol d'oiseau ; des pages dédiées couvrent chaque sous-système majeur ([Rules-and-Dictionary](Rules-and-Dictionary-fr), [LLM-Correction](LLM-Correction-fr), [Numbers-Dates-Continuation](Numbers-Dates-Continuation-fr)).
+Chaque étape est configurable via l'onglet **Post-traitement** de l'[assistant de configuration](fr-Installation), et peut être testée en direct via le **panneau de test** intégré sans lancer de dictée réelle. Cette page donne une vue à vol d'oiseau ; des pages dédiées couvrent chaque sous-système majeur ([Rules-and-Dictionary](fr-Rules-and-Dictionary), [LLM-Correction](fr-LLM-Correction), [Numbers-Dates-Continuation](fr-Numbers-Dates-Continuation)).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/vm-postprocess.png" alt="Onglet Post-traitement avec sidebar de navigation" width="720">
@@ -103,7 +103,7 @@ Le même jeu d'icônes est utilisé par la visualisation du pipeline en haut de 
 
 **Pourquoi** : les modèles ASR se trompent sur les termes spécifiques au domaine (noms de vos collègues, noms de code produits, acronymes comme GPT/SDK/API).
 
-**Config** : `dictionary.conf`. Voir [Rules-and-Dictionary](Rules-and-Dictionary-fr#syntaxe-dictionnaire).
+**Config** : `dictionary.conf`. Voir [Rules-and-Dictionary](fr-Rules-and-Dictionary#syntaxe-dictionnaire).
 
 ### 3. Conversion nombres & dates
 
@@ -113,7 +113,7 @@ Le même jeu d'icônes est utilisé par la visualisation du pipeline en haut de 
 
 **Config** : toggle via wizard. Implémentation dans `dictee-postprocess` (Python, utilise `text2num`).
 
-**Détails** : [Numbers-Dates-Continuation](Numbers-Dates-Continuation-fr).
+**Détails** : [Numbers-Dates-Continuation](fr-Numbers-Dates-Continuation).
 
 ### 4. Fusion tampon continuation
 
@@ -123,7 +123,7 @@ Le même jeu d'icônes est utilisé par la visualisation du pipeline en haut de 
 
 **Config** : mot déclencheur par langue dans `rules.conf`. Tampon persisté dans `/dev/shm/.dictee_continuation`.
 
-**Détails** : [Numbers-Dates-Continuation#tampon-de-continuation](Numbers-Dates-Continuation-fr#tampon-de-continuation).
+**Détails** : [Numbers-Dates-Continuation#tampon-de-continuation](fr-Numbers-Dates-Continuation#tampon-de-continuation).
 
 ### 5. Règles regex (pré-LLM)
 
@@ -131,7 +131,7 @@ Le même jeu d'icônes est utilisé par la visualisation du pipeline en haut de 
 
 **Pourquoi** : transformations déterministes que vous ne voulez pas que le LLM touche (commandes vocales comme "à la ligne" → `\n`, "virgule" → `,`).
 
-**Config** : section `[rules_pre]` de `rules.conf`. Voir [Rules-and-Dictionary#syntaxe-règles](Rules-and-Dictionary-fr#syntaxe-règles).
+**Config** : section `[rules_pre]` de `rules.conf`. Voir [Rules-and-Dictionary#syntaxe-règles](fr-Rules-and-Dictionary#syntaxe-règles).
 
 ### 6. Correction LLM (optionnel)
 
@@ -141,7 +141,7 @@ Le même jeu d'icônes est utilisé par la visualisation du pipeline en haut de 
 
 **Position** : configurable — first (avant règles post-LLM), last (après tout), ou hybrid (les deux).
 
-**Config** : toggle wizard + sélecteur de position. Voir [LLM-Correction](LLM-Correction-fr).
+**Config** : toggle wizard + sélecteur de position. Voir [LLM-Correction](fr-LLM-Correction).
 
 ### 7. Règles regex (post-LLM)
 
@@ -175,7 +175,7 @@ Le même jeu d'icônes est utilisé par la visualisation du pipeline en haut de 
 
 ### 11. Traduction (optionnelle)
 
-**Quoi** : si `--translate` a été utilisé, envoie le texte entièrement post-traité au [backend de traduction](Translation-fr) choisi et remplace la sortie par la traduction.
+**Quoi** : si `--translate` a été utilisé, envoie le texte entièrement post-traité au [backend de traduction](fr-Translation) choisi et remplace la sortie par la traduction.
 
 **Pourquoi** : après post-traitement, le texte est plus propre → la qualité de traduction est meilleure.
 
@@ -254,13 +254,13 @@ Les personnalisations utilisateur vivent dans :
 └── dictionary.conf
 ```
 
-Voir [Rules-and-Dictionary](Rules-and-Dictionary-fr).
+Voir [Rules-and-Dictionary](fr-Rules-and-Dictionary).
 
 ---
 
 ## Bypass diarisation
 
-Quand la [diarisation](Diarization-fr) est activée (mode Meeting), le **pipeline en 12 étapes est entièrement contourné par design** :
+Quand la [diarisation](fr-Diarization) est activée (mode Meeting), le **pipeline en 12 étapes est entièrement contourné par design** :
 
 - Les labels de locuteurs (`Speaker 1 :`, `Speaker 2 :`) doivent être préservés tels quels
 - Les frontières inter-locuteurs seraient cassées par les règles regex ou le reflow LLM
@@ -305,8 +305,8 @@ Sans LLM + traduction : **~80 ms**. Le LLM est de loin l'étape la plus coûteus
 
 ## Étapes suivantes
 
-- [Rules-and-Dictionary](Rules-and-Dictionary-fr) — syntaxe regex, dictionnaire, variantes, 7 langues
-- [LLM-Correction](LLM-Correction-fr) — tuning position first/last/hybrid
-- [Numbers-Dates-Continuation](Numbers-Dates-Continuation-fr) — conversion nombres, tampon continuation, mots déclencheurs
-- [Translation](Translation-fr) — backends de traduction comparés
-- [Diarization](Diarization-fr) — pourquoi le post-traitement est contourné en mode réunion
+- [Rules-and-Dictionary](fr-Rules-and-Dictionary) — syntaxe regex, dictionnaire, variantes, 7 langues
+- [LLM-Correction](fr-LLM-Correction) — tuning position first/last/hybrid
+- [Numbers-Dates-Continuation](fr-Numbers-Dates-Continuation) — conversion nombres, tampon continuation, mots déclencheurs
+- [Translation](fr-Translation) — backends de traduction comparés
+- [Diarization](fr-Diarization) — pourquoi le post-traitement est contourné en mode réunion

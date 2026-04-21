@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](LLM-Correction-fr)
+🌐 Language: **English** | [Français](fr-LLM-Correction)
 
 # LLM Correction
 

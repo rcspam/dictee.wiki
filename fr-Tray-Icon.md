@@ -2,7 +2,7 @@
 
 # Icône Systray
 
-L'**icône systray de dictée** (`dictee-tray`) est un service d'arrière-plan PyQt6 qui fournit les mêmes fonctionnalités que le [Plasmoid-Widget](Plasmoid-Widget-fr) sur les **bureaux non-KDE** : GNOME, XFCE, Cinnamon, Sway, Hyprland — partout où un protocole de barre d'état est disponible.
+L'**icône systray de dictée** (`dictee-tray`) est un service d'arrière-plan PyQt6 qui fournit les mêmes fonctionnalités que le [Plasmoid-Widget](fr-Plasmoid-Widget) sur les **bureaux non-KDE** : GNOME, XFCE, Cinnamon, Sway, Hyprland — partout où un protocole de barre d'état est disponible.
 
 Sur **KDE Plasma** le tray s'intègre via **StatusNotifierItem (SNI)**. Sur **GNOME/Ubuntu** il retombe sur **AppIndicator3** (auto-détecté au démarrage). Les deux modes supportent le tracking automatique du thème clair/sombre et matchent les fonctionnalités du plasmoid point par point.
 
@@ -29,7 +29,7 @@ Sur **KDE Plasma** le tray s'intègre via **StatusNotifierItem (SNI)**. Sur **GN
 
 | Bureau | Recommandé | Pourquoi |
 |--------|-----------|----------|
-| KDE Plasma 6 | [Plasmoid-Widget](Plasmoid-Widget-fr) | QML natif, popup rich d'animations |
+| KDE Plasma 6 | [Plasmoid-Widget](fr-Plasmoid-Widget) | QML natif, popup rich d'animations |
 | KDE Plasma 5 | Tray | Pas de plasmoid Plasma 5 en v1.3 |
 | GNOME (avec extensions) | Tray | Fallback AppIndicator3 marche |
 | GNOME (sans extensions) | Tray via [Top Icons Plus](https://extensions.gnome.org/extension/1031/topicons/) | `dictee-tray` nu nécessite une zone d'état |
@@ -212,7 +212,7 @@ Puis `systemctl --user enable --now dictee-tray` — l'icône apparaît dans way
 
 Si vous ne voulez pas de tray sur votre setup minimal, sautez complètement `dictee-tray` et reposez-vous sur :
 
-- Raccourcis clavier pour dicter / traduire / annuler (voir [Keyboard-Shortcuts](Keyboard-Shortcuts-fr))
+- Raccourcis clavier pour dicter / traduire / annuler (voir [Keyboard-Shortcuts](fr-Keyboard-Shortcuts))
 - CLI `dictee-switch-backend` pour changer de backend
 - GUI `dictee-setup` pour reconfiguration occasionnelle
 
@@ -224,7 +224,7 @@ Parfaitement fonctionnel — le tray est de la commodité, pas une obligation.
 
 Même mécanisme que le plasmoid : `QFileSystemWatcher` sur `/dev/shm/.dictee_state*`. Les changements faits dans le tray (changement backend, toggle flip) se propagent au plasmoid en **< 50 ms** sur un kernel typique.
 
-Voir [Plasmoid-Widget#synchronisation-cross-process](Plasmoid-Widget-fr#synchronisation-cross-process) pour le mécanisme complet.
+Voir [Plasmoid-Widget#synchronisation-cross-process](fr-Plasmoid-Widget#synchronisation-cross-process) pour le mécanisme complet.
 
 ---
 
@@ -250,7 +250,7 @@ sudo apt install xdg-desktop-portal xdg-desktop-portal-kde  # ou -gnome, -wlr
 
 ## Étapes suivantes
 
-- [Plasmoid-Widget](Plasmoid-Widget-fr) — alternative KDE-native
-- [Keyboard-Shortcuts](Keyboard-Shortcuts-fr) — marche avec ou sans le tray
-- [CLI-Reference](CLI-Reference-fr#dictee-tray) — toutes les options ligne de commande
-- [Troubleshooting](Troubleshooting-fr#tray-gnome-manquant) — fixes icône tray manquante
+- [Plasmoid-Widget](fr-Plasmoid-Widget) — alternative KDE-native
+- [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — marche avec ou sans le tray
+- [CLI-Reference](fr-CLI-Reference#dictee-tray) — toutes les options ligne de commande
+- [Troubleshooting](fr-Troubleshooting#tray-gnome-manquant) — fixes icône tray manquante

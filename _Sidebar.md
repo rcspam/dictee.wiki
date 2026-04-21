@@ -1,6 +1,6 @@
 ## 📖 dictee Wiki
 
-🌐 [🇫🇷 Version française](Home-fr)
+🌐 [🇫🇷 Version française](fr-Home)
 
 ---
 

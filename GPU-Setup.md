@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](GPU-Setup-fr)
+🌐 Language: **English** | [Français](fr-GPU-Setup)
 
 # GPU Setup
 

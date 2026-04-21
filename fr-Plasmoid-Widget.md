@@ -15,7 +15,7 @@ flowchart LR
 
 Le **plasmoid KDE Plasma 6** de dictée est un widget QML natif que vous ajoutez à un panneau ou au bureau. Il offre un start/stop de dictée en un clic, un retour visuel d'enregistrement/transcription avec **5 styles d'animation**, un sélecteur de langue, et des toggles directs pour la correction LLM, le mode short-text et le mode meeting (diarisation).
 
-Il partage l'état en temps réel avec l'[icône systray](Tray-Icon-fr) et la commande shell `dictee` via un watcher de système de fichiers sur `/dev/shm/.dictee_state`, donc tout changement fait dans le plasmoid se reflète instantanément dans toutes les interfaces (synchronisation cross-process introduite en v1.3).
+Il partage l'état en temps réel avec l'[icône systray](fr-Tray-Icon) et la commande shell `dictee` via un watcher de système de fichiers sur `/dev/shm/.dictee_state`, donc tout changement fait dans le plasmoid se reflète instantanément dans toutes les interfaces (synchronisation cross-process introduite en v1.3).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_1.3.png" alt="Plasmoid — panneau et popup" width="720">
@@ -44,7 +44,7 @@ Il partage l'état en temps réel avec l'[icône systray](Tray-Icon-fr) et la co
 - Binaire principal `dictee` disponible dans `PATH`
 - Runtime QML et `plasma-framework6` (installés automatiquement par le `.deb`)
 
-Plasma 5 n'est **pas supporté** en v1.3. Les utilisateurs encore sur Plasma 5 peuvent utiliser l'[icône systray](Tray-Icon-fr) à la place (PyQt6, fonctionne partout).
+Plasma 5 n'est **pas supporté** en v1.3. Les utilisateurs encore sur Plasma 5 peuvent utiliser l'[icône systray](fr-Tray-Icon) à la place (PyQt6, fonctionne partout).
 
 ---
 
@@ -196,7 +196,7 @@ L'état est stocké dans trois fichiers sous `/dev/shm` (tmpfs) avec un `QFileSy
 
 Sûr en multi-utilisateur : un suffixe UID est ajouté aux noms de fichiers (`/dev/shm/.dictee_state_1000` pour l'utilisateur 1000), introduit en v1.3-beta1 pour empêcher les systèmes multi-utilisateur de se marcher dessus.
 
-Les trois interfaces ([plasmoid](Plasmoid-Widget-fr), [tray](Tray-Icon-fr), script shell `dictee`) souscrivent et réagissent à ces fichiers. Latence d'une interface à l'autre : **< 50 ms** sur un kernel moderne avec inotify.
+Les trois interfaces ([plasmoid](fr-Plasmoid-Widget), [tray](fr-Tray-Icon), script shell `dictee`) souscrivent et réagissent à ces fichiers. Latence d'une interface à l'autre : **< 50 ms** sur un kernel moderne avec inotify.
 
 ---
 
@@ -253,7 +253,7 @@ Le renderer QML peut saccader sur graphiques Intel intégrés à 60 Hz. Mitigati
 
 ## Étapes suivantes
 
-- [Tray-Icon](Tray-Icon-fr) — alternative UI pour bureaux non-KDE
-- [Keyboard-Shortcuts](Keyboard-Shortcuts-fr) — associer les touches de dictée
-- [Troubleshooting](Troubleshooting-fr#plasmoid-non-visible) — plasmoid non visible
-- [Developer-Guide](Developer-Guide-fr) — architecture source du plasmoid
+- [Tray-Icon](fr-Tray-Icon) — alternative UI pour bureaux non-KDE
+- [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — associer les touches de dictée
+- [Troubleshooting](fr-Troubleshooting#plasmoid-non-visible) — plasmoid non visible
+- [Developer-Guide](fr-Developer-Guide) — architecture source du plasmoid

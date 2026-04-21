@@ -2,7 +2,7 @@
 
 # Correction LLM
 
-La **correction LLM** utilise une instance [Ollama](Ollama-Setup-fr) locale pour polir la sortie ASR concernant la fluidité, la ponctuation et la cohérence — des corrections que les [règles et dictionnaire](Rules-and-Dictionary-fr) pattern-based ne peuvent pas facilement exprimer. Elle est **optionnelle** et **désactivée par défaut**.
+La **correction LLM** utilise une instance [Ollama](fr-Ollama-Setup) locale pour polir la sortie ASR concernant la fluidité, la ponctuation et la cohérence — des corrections que les [règles et dictionnaire](fr-Rules-and-Dictionary) pattern-based ne peuvent pas facilement exprimer. Elle est **optionnelle** et **désactivée par défaut**.
 
 dictée vous laisse choisir **où tourne le LLM** dans le pipeline en 12 étapes : **first** (avant les règles regex, ASR brut en entrée), **last** (après tout, polish final), ou **hybrid** (aux deux positions). Chaque position a des compromis différents sur qualité, latence et risque d'hallucination.
 
@@ -40,7 +40,7 @@ Activer si :
 
 ## Position
 
-Le LLM peut se placer à une des trois positions du [pipeline en 12 étapes](Post-Processing-Overview-fr) :
+Le LLM peut se placer à une des trois positions du [pipeline en 12 étapes](fr-Post-Processing-Overview) :
 
 ### Position first
 
@@ -132,7 +132,7 @@ Si le LLM retourne une sortie malformée (plusieurs lignes, JSON, explications),
 
 ## Modèles recommandés
 
-Identiques à [Ollama-Setup](Ollama-Setup-fr#modèles-recommandés), mais le point optimal pour la **correction spécifiquement** diffère de la traduction :
+Identiques à [Ollama-Setup](fr-Ollama-Setup#modèles-recommandés), mais le point optimal pour la **correction spécifiquement** diffère de la traduction :
 
 | Modèle | VRAM | Latence | Qualité correction | Notes |
 |--------|------|---------|---------------------|-------|
@@ -200,7 +200,7 @@ Le LLM est **aware de la langue** via la ligne `Language: {lang}` du prompt. Gem
 
 Pour les **langues rares** (scripts asiatiques, nordiques, etc.), votre backend ASR en supporte plus que le LLM. Dans ce cas, désactivez la correction LLM et reposez-vous sur règles + dictionnaire.
 
-dictée passe la langue détectée par le backend ASR — pas besoin d'override manuel sauf si la détection ASR est fausse (voir [Parakeet-TDT-Deep-Dive#fausse-détection-cyrillique](Parakeet-TDT-Deep-Dive-fr#fausse-détection-cyrillique)).
+dictée passe la langue détectée par le backend ASR — pas besoin d'override manuel sauf si la détection ASR est fausse (voir [Parakeet-TDT-Deep-Dive#fausse-détection-cyrillique](fr-Parakeet-TDT-Deep-Dive#fausse-détection-cyrillique)).
 
 ---
 
@@ -227,7 +227,7 @@ Les trois laissent `rules.conf` et `dictionary.conf` intacts — seule l'étape 
 
 ## Étapes suivantes
 
-- [Ollama-Setup](Ollama-Setup-fr) — installation, modèles, tuning
-- [Post-Processing-Overview](Post-Processing-Overview-fr) — où le LLM se place dans le pipeline en 12 étapes
-- [Rules-and-Dictionary](Rules-and-Dictionary-fr) — alternative pattern-based au LLM
-- [Troubleshooting](Troubleshooting-fr#llm-vide) — quand le LLM retourne rien
+- [Ollama-Setup](fr-Ollama-Setup) — installation, modèles, tuning
+- [Post-Processing-Overview](fr-Post-Processing-Overview) — où le LLM se place dans le pipeline en 12 étapes
+- [Rules-and-Dictionary](fr-Rules-and-Dictionary) — alternative pattern-based au LLM
+- [Troubleshooting](fr-Troubleshooting#llm-vide) — quand le LLM retourne rien

@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Translation-fr)
+🌐 Language: **English** | [Français](fr-Translation)
 
 # Translation
 

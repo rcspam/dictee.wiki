@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Plasmoid-Widget-fr)
+🌐 Language: **English** | [Français](fr-Plasmoid-Widget)
 
 # Plasmoid Widget
 

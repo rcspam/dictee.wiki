@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Tray-Icon-fr)
+🌐 Language: **English** | [Français](fr-Tray-Icon)
 
 # Tray Icon
 

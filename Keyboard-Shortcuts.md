@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Keyboard-Shortcuts-fr)
+🌐 Language: **English** | [Français](fr-Keyboard-Shortcuts)
 
 # Keyboard Shortcuts
 

@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Parakeet-TDT-Deep-Dive-fr)
+🌐 Language: **English** | [Français](fr-Parakeet-TDT-Deep-Dive)
 
 # Parakeet-TDT Deep Dive
 

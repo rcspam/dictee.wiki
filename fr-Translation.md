@@ -2,7 +2,7 @@
 
 # Traduction
 
-dictée supporte **5 backends de traduction**, du 100 % offline (Canary, LibreTranslate, Ollama) au cloud (Google, Bing). La traduction est optionnelle — dictée transcrit d'abord avec votre [backend ASR](ASR-Backends-fr), puis traduit optionnellement le résultat avant de le coller dans l'application active.
+dictée supporte **5 backends de traduction**, du 100 % offline (Canary, LibreTranslate, Ollama) au cloud (Google, Bing). La traduction est optionnelle — dictée transcrit d'abord avec votre [backend ASR](fr-ASR-Backends), puis traduit optionnellement le résultat avant de le coller dans l'application active.
 
 Choisir un backend de traduction est un compromis entre **confidentialité** (offline vs cloud), **couverture linguistique** (4 à 130+), **qualité** (LLM vs MT statistique), et **coût matériel** (CPU vs GPU vs API externe). Cette page compare les cinq options et vous aide à choisir.
 
@@ -111,7 +111,7 @@ docker run -d --name libretranslate \
   libretranslate/libretranslate:latest
 ```
 
-L'[assistant de configuration](Installation-fr) peut :
+L'[assistant de configuration](fr-Installation) peut :
 - Lancer le conteneur Docker LibreTranslate pour vous
 - **Purger les modèles inutilisés** (nouveau en v1.3) via un bouton dans l'onglet Traduction
 - Afficher la **taille du volume** de façon asynchrone (rafraîchi à l'ouverture du dialogue)
@@ -169,7 +169,7 @@ Source text: "{text}"
 - Nécessite qu'Ollama tourne (processus séparé)
 - Empreinte VRAM plus importante si vous faites aussi l'ASR sur GPU
 
-Guide complet : [Ollama-Setup](Ollama-Setup-fr).
+Guide complet : [Ollama-Setup](fr-Ollama-Setup).
 
 ---
 
@@ -223,7 +223,7 @@ dictee-switch-backend translate ollama
 dictee-switch-backend list
 ```
 
-Le [Tray-Icon](Tray-Icon-fr), le [Plasmoid-Widget](Plasmoid-Widget-fr), et l'[assistant de configuration](Installation-fr) incluent tous des sous-menus pour les backends de traduction.
+Le [Tray-Icon](fr-Tray-Icon), le [Plasmoid-Widget](fr-Plasmoid-Widget), et l'[assistant de configuration](fr-Installation) incluent tous des sous-menus pour les backends de traduction.
 
 ---
 
@@ -254,7 +254,7 @@ Les langues cibles supportées dépendent du backend : Canary = 25 (mais seuleme
 
 ## Continuation + traduction
 
-Le [tampon de continuation](Numbers-Dates-Continuation-fr#tampon-de-continuation) (dire le mot déclencheur au début d'une nouvelle dictée pour continuer la phrase précédente) fonctionne avec la traduction **avec un bémol** : c'est la sortie *traduite* de la dictée précédente qui est continuée, pas la source brute. Exemple :
+Le [tampon de continuation](fr-Numbers-Dates-Continuation#tampon-de-continuation) (dire le mot déclencheur au début d'une nouvelle dictée pour continuer la phrase précédente) fonctionne avec la traduction **avec un bémol** : c'est la sortie *traduite* de la dictée précédente qui est continuée, pas la source brute. Exemple :
 
 ```
 Dictée 1 (FR → EN traduit) :
@@ -283,7 +283,7 @@ Pour activer la traduction par défaut, utilisez le raccourci clavier `--transla
 
 ## Étapes suivantes
 
-- [Ollama-Setup](Ollama-Setup-fr) — approfondissement install Ollama, modèles, prompts
-- [ASR-Backends](ASR-Backends-fr) — Canary ASR + traduction en une passe
-- [Keyboard-Shortcuts](Keyboard-Shortcuts-fr) — associer le raccourci translate
-- [CLI-Reference](CLI-Reference-fr) — toutes les variantes du flag `--translate`
+- [Ollama-Setup](fr-Ollama-Setup) — approfondissement install Ollama, modèles, prompts
+- [ASR-Backends](fr-ASR-Backends) — Canary ASR + traduction en une passe
+- [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — associer le raccourci translate
+- [CLI-Reference](fr-CLI-Reference) — toutes les variantes du flag `--translate`

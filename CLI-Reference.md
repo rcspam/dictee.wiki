@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](CLI-Reference-fr)
+🌐 Language: **English** | [Français](fr-CLI-Reference)
 
 # CLI Reference
 

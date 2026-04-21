@@ -117,7 +117,7 @@ Daemon push-to-talk qui écoute `/dev/input/event*` pour les keycodes et déclen
 dictee-ptt [--mode=toggle|hold|double-tap] [--key=<code>] [--key-translate=<code>] [--mod-translate=alt|ctrl|shift|super] [--double-tap-ms=<ms>]
 ```
 
-Voir [Keyboard-Shortcuts#daemon-dictee-ptt](Keyboard-Shortcuts-fr#daemon-dictee-ptt) pour usage détaillé. Normalement géré par le service systemd utilisateur `dictee-ptt.service`.
+Voir [Keyboard-Shortcuts#daemon-dictee-ptt](fr-Keyboard-Shortcuts#daemon-dictee-ptt) pour usage détaillé. Normalement géré par le service systemd utilisateur `dictee-ptt.service`.
 
 ---
 
@@ -125,7 +125,7 @@ Voir [Keyboard-Shortcuts#daemon-dictee-ptt](Keyboard-Shortcuts-fr#daemon-dictee-
 
 ### `dictee-tray`
 
-Icône systray. Voir [Tray-Icon](Tray-Icon-fr).
+Icône systray. Voir [Tray-Icon](fr-Tray-Icon).
 
 **Synopsis :**
 
@@ -165,7 +165,7 @@ echo "texte" | dictee-postprocess --lang fr --rules ~/mes-regles.conf
 
 ### `dictee-test-rules`
 
-Harnais de test interactif pour règles regex. Voir [Rules-and-Dictionary#tester-les-règles-en-direct](Rules-and-Dictionary-fr#tester-les-règles-en-direct).
+Harnais de test interactif pour règles regex. Voir [Rules-and-Dictionary#tester-les-règles-en-direct](fr-Rules-and-Dictionary#tester-les-règles-en-direct).
 
 **Synopsis :**
 
@@ -282,7 +282,7 @@ L'état runtime vit dans `/dev/shm` (tmpfs, effacé au redémarrage). Sûr multi
 
 ## Étapes suivantes
 
-- [Troubleshooting](Troubleshooting-fr) — diagnostiquer les erreurs CLI
-- [Developer-Guide](Developer-Guide-fr) — architecture source des binaires
-- [Keyboard-Shortcuts](Keyboard-Shortcuts-fr) — `dictee-ptt` en profondeur
-- [Post-Processing-Overview](Post-Processing-Overview-fr) — ce que fait `dictee-postprocess`
+- [Troubleshooting](fr-Troubleshooting) — diagnostiquer les erreurs CLI
+- [Developer-Guide](fr-Developer-Guide) — architecture source des binaires
+- [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — `dictee-ptt` en profondeur
+- [Post-Processing-Overview](fr-Post-Processing-Overview) — ce que fait `dictee-postprocess`

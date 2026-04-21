@@ -2,7 +2,7 @@
 
 # Raccourcis Clavier
 
-dictée utilise des **raccourcis clavier globaux** pour déclencher la dictée sans toucher la souris. Le raccourci est associé par l'[assistant de configuration](Installation-fr) au premier lancement et peut être re-associé plus tard via l'UI de setup ou directement dans les paramètres de raccourcis de votre bureau.
+dictée utilise des **raccourcis clavier globaux** pour déclencher la dictée sans toucher la souris. Le raccourci est associé par l'[assistant de configuration](fr-Installation) au premier lancement et peut être re-associé plus tard via l'UI de setup ou directement dans les paramètres de raccourcis de votre bureau.
 
 **Deux raccourcis** sont configurés : un pour la **dictée simple** (transcrire dans la langue source) et un pour la **dictée + traduction** (transcrire puis traduire dans la langue cible choisie). Les deux défaut à **F9** et sont personnalisables.
 
@@ -262,13 +262,13 @@ kquitapp5 kglobalaccel && sleep 1 && kglobalaccel5 &   # Plasma 5
 
 Certaines apps (VS Code, Firefox, Zoom) grab les touches F au niveau du window-manager avant que le daemon de raccourcis ne les voie. Contournement : utiliser un combo unique (`Super+F9` au lieu de `F9`) ou remapper l'app conflictuelle.
 
-Voir [Troubleshooting](Troubleshooting-fr) pour plus.
+Voir [Troubleshooting](fr-Troubleshooting) pour plus.
 
 ---
 
 ## Étapes suivantes
 
-- [Plasmoid-Widget](Plasmoid-Widget-fr) — déclencheur alternatif via clic widget
-- [Tray-Icon](Tray-Icon-fr) — déclencheur alternatif via clic gauche tray
-- [CLI-Reference](CLI-Reference-fr#dictee-ptt) — options complètes `dictee-ptt`
-- [Troubleshooting](Troubleshooting-fr) — fixes spécifiques aux raccourcis
+- [Plasmoid-Widget](fr-Plasmoid-Widget) — déclencheur alternatif via clic widget
+- [Tray-Icon](fr-Tray-Icon) — déclencheur alternatif via clic gauche tray
+- [CLI-Reference](fr-CLI-Reference#dictee-ptt) — options complètes `dictee-ptt`
+- [Troubleshooting](fr-Troubleshooting) — fixes spécifiques aux raccourcis

@@ -4,7 +4,7 @@
 
 La **diarisation** est la tâche qui répond à *« qui a parlé et quand ? »* dans un enregistrement multi-locuteurs. dictée utilise le modèle **Sortformer** de NVIDIA (ONNX) pour segmenter l'audio en jusqu'à **4 locuteurs** et attacher des labels (`Speaker 1`, `Speaker 2`, …) à la sortie de transcription.
 
-La diarisation est idéale pour les **comptes rendus de réunion**, les **interviews** et les **podcasts**. Elle est activée via le toggle **Mode Meeting** du plasmoid/tray, ou avec `dictee --meeting`. Contrairement à la dictée temps-réel, la sortie de diarisation **contourne entièrement le [pipeline de post-traitement](Post-Processing-Overview-fr)** par design — les frontières de locuteurs sont préservées verbatim.
+La diarisation est idéale pour les **comptes rendus de réunion**, les **interviews** et les **podcasts**. Elle est activée via le toggle **Mode Meeting** du plasmoid/tray, ou avec `dictee --meeting`. Contrairement à la dictée temps-réel, la sortie de diarisation **contourne entièrement le [pipeline de post-traitement](fr-Post-Processing-Overview)** par design — les frontières de locuteurs sont préservées verbatim.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-1_1.3.png" alt="Sortie diarisation avec labels de locuteurs" width="720">
@@ -88,7 +88,7 @@ La situation VRAM dépend du pipeline utilisé :
 
 **Plafond pratique sur GPU 8 Go : ~10–15 minutes.** Au-delà, OOM ONNX sur `/pre_encode/conv/conv.0/Conv`.
 
-Voir [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](Parakeet-TDT-Deep-Dive-fr#utilisation-vram--limites-durée) pour les chiffres Parakeet bruts.
+Voir [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](fr-Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée) pour les chiffres Parakeet bruts.
 
 ### Mode batch chunked
 
@@ -215,7 +215,7 @@ Détails de fusion dans `src/bin/transcribe_diarize_batch.rs` (implémentation e
 
 ## Pourquoi le post-traitement est contourné
 
-Quand le mode Meeting est ON, le [pipeline de post-traitement en 12 étapes](Post-Processing-Overview-fr) est **complètement sauté**. C'est un choix de design délibéré :
+Quand le mode Meeting est ON, le [pipeline de post-traitement en 12 étapes](fr-Post-Processing-Overview) est **complètement sauté**. C'est un choix de design délibéré :
 
 | Étape | Pourquoi ça casserait la diarisation |
 |-------|--------------------------------------|
@@ -260,7 +260,7 @@ Si l'init CUDA échoue, `transcribe-diarize-batch` bascule silencieusement sur C
 
 ## Étapes suivantes
 
-- [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](Parakeet-TDT-Deep-Dive-fr#utilisation-vram--limites-durée) — contexte VRAM
-- [Post-Processing-Overview#bypass-diarisation](Post-Processing-Overview-fr#bypass-diarisation) — pourquoi le PP est sauté
-- [CLI-Reference#transcribe-diarize](CLI-Reference-fr) — flags ligne de commande
-- [Troubleshooting](Troubleshooting-fr) — problèmes spécifiques diarisation
+- [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](fr-Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée) — contexte VRAM
+- [Post-Processing-Overview#bypass-diarisation](fr-Post-Processing-Overview#bypass-diarisation) — pourquoi le PP est sauté
+- [CLI-Reference#transcribe-diarize](fr-CLI-Reference) — flags ligne de commande
+- [Troubleshooting](fr-Troubleshooting) — problèmes spécifiques diarisation

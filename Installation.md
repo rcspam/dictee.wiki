@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Installation-fr)
+🌐 Language: **English** | [Français](fr-Installation)
 
 # Installation
 

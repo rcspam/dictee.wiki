@@ -224,7 +224,7 @@ La **préservation des espaces** à la frontière est garantie (corrigée en v1.
 
 ## Étapes suivantes
 
-- [Post-Processing-Overview](Post-Processing-Overview-fr) — où ces étapes se placent dans le pipeline
-- [Rules-and-Dictionary](Rules-and-Dictionary-fr) — règles regex pour les cas non gérés par text2num
-- [LLM-Correction](LLM-Correction-fr) — le LLM peut corriger des subtilités que text2num rate
-- [Troubleshooting](Troubleshooting-fr) — tampon de continuation non déclenché, conversion nombre fausse
+- [Post-Processing-Overview](fr-Post-Processing-Overview) — où ces étapes se placent dans le pipeline
+- [Rules-and-Dictionary](fr-Rules-and-Dictionary) — règles regex pour les cas non gérés par text2num
+- [LLM-Correction](fr-LLM-Correction) — le LLM peut corriger des subtilités que text2num rate
+- [Troubleshooting](fr-Troubleshooting) — tampon de continuation non déclenché, conversion nombre fausse

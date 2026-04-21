@@ -98,7 +98,7 @@ Plus `vocab.txt` (1 K tokens, SentencePiece-BPE).
 
 La langue est auto-détectée depuis l'audio — pas de sélection manuelle requise sauf si vous voulez contraindre la détection via `DICTEE_LANG_SOURCE=fr`.
 
-Les langues non-européennes (japonais, chinois, arabe, hindi…) **ne sont pas supportées** — utilisez [faster-whisper](ASR-Backends-fr#faster-whisper) pour celles-là.
+Les langues non-européennes (japonais, chinois, arabe, hindi…) **ne sont pas supportées** — utilisez [faster-whisper](fr-ASR-Backends#faster-whisper) pour celles-là.
 
 ---
 
@@ -162,7 +162,7 @@ Parakeet-TDT charge le **mel-spectrogramme entier en une passe** (pas de chunkin
 3. **Basculer sur Whisper** pour audio long (Whisper est chunké nativement)
 4. **Attendre la v1.3 finale** — le chunking automatique avec fusion par overlap est dans la roadmap (prototype validé : keynote de 54 min transcrit en 122 s avec diarisation)
 
-Voir [Diarization](Diarization-fr#vram--limites-durée) pour le cas spécifique diarisation + Parakeet.
+Voir [Diarization](fr-Diarization#vram--limites-durée) pour le cas spécifique diarisation + Parakeet.
 
 ---
 
@@ -183,7 +183,7 @@ Cela inclut :
 - Traits d'union `-` (mots composés : « allez-vous »)
 - Guillemets `"` `"` (guillemets français)
 
-Le pipeline de [post-traitement en 12 étapes](Post-Processing-Overview-fr) tourne quand même par-dessus pour appliquer les règles utilisateur, substitutions du dictionnaire, conversion des nombres et correction LLM optionnelle — mais la baseline de Parakeet est déjà utilisable sans rien de tout ça.
+Le pipeline de [post-traitement en 12 étapes](fr-Post-Processing-Overview) tourne quand même par-dessus pour appliquer les règles utilisateur, substitutions du dictionnaire, conversion des nombres et correction LLM optionnelle — mais la baseline de Parakeet est déjà utilisable sans rien de tout ça.
 
 ---
 
@@ -201,8 +201,8 @@ Sortie brute : ", tout va bien"
 C'est une limitation du modèle lui-même, pas de dictée. Du padding audio au début aide légèrement mais n'élimine pas le problème.
 
 **Mitigation dans dictée :**
-- Le [tampon de continuation](Numbers-Dates-Continuation-fr#tampon-de-continuation) compense quand le mot déclencheur de continuation est utilisé.
-- Pour les commandes vocales, l'étape [Rules](Rules-and-Dictionary-fr) peut ré-injecter le mot manquant via match de pattern.
+- Le [tampon de continuation](fr-Numbers-Dates-Continuation#tampon-de-continuation) compense quand le mot déclencheur de continuation est utilisé.
+- Pour les commandes vocales, l'étape [Rules](fr-Rules-and-Dictionary) peut ré-injecter le mot manquant via match de pattern.
 
 ### Fausse détection cyrillique
 
@@ -231,7 +231,7 @@ Une fonctionnalité de **hotword boosting** est planifiée pour la v1.4 : la cap
 
 **Garde-fous WER** : la fonctionnalité inclura un mode "cold" (sans biais) vs "hot", avec tests de régression WER pour prévenir le sur-biais. Impact estimé : +5–10 % de précision sur vocabulaire personnalisé, pas de régression sur parole générale.
 
-Suivez l'avancement dans [Changelog](Changelog-fr#roadmap-v14).
+Suivez l'avancement dans [Changelog](fr-Changelog#roadmap-v14).
 
 ---
 
@@ -288,8 +288,8 @@ Parakeet reste constamment dans les 1–2 points de Canary sur les 4 langues par
 
 ## Étapes suivantes
 
-- [ASR-Backends](ASR-Backends-fr) — comparer Parakeet avec Canary, Whisper, Vosk
-- [Post-Processing-Overview](Post-Processing-Overview-fr) — ce qui se passe après la transcription
-- [Diarization](Diarization-fr) — combiner Parakeet avec la diarisation des locuteurs
-- [Rules-and-Dictionary](Rules-and-Dictionary-fr) — comment mitiger le premier mot perdu et la fausse détection cyrillique
-- [Troubleshooting](Troubleshooting-fr#problèmes-gpu) — récupération VRAM OOM
+- [ASR-Backends](fr-ASR-Backends) — comparer Parakeet avec Canary, Whisper, Vosk
+- [Post-Processing-Overview](fr-Post-Processing-Overview) — ce qui se passe après la transcription
+- [Diarization](fr-Diarization) — combiner Parakeet avec la diarisation des locuteurs
+- [Rules-and-Dictionary](fr-Rules-and-Dictionary) — comment mitiger le premier mot perdu et la fausse détection cyrillique
+- [Troubleshooting](fr-Troubleshooting#problèmes-gpu) — récupération VRAM OOM

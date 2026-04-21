@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Changelog-fr)
+🌐 Language: **English** | [Français](fr-Changelog)
 
 # Changelog
 

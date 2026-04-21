@@ -2,7 +2,7 @@
 
 # Foire Aux Questions
 
-Décisions de design, périmètre, et comparaisons. Pour des fixes pas-à-pas, voir [Troubleshooting](Troubleshooting-fr).
+Décisions de design, périmètre, et comparaisons. Pour des fixes pas-à-pas, voir [Troubleshooting](fr-Troubleshooting).
 
 ## Table des matières
 
@@ -241,6 +241,6 @@ Un portage macOS nécessiterait de réécrire de grandes parties. Non planifié.
 
 ## Étapes suivantes
 
-- [Troubleshooting](Troubleshooting-fr) — quand les choses tournent mal
-- [Developer-Guide](Developer-Guide-fr) — comment contribuer
-- [Changelog](Changelog-fr) — nouveautés et planifié
+- [Troubleshooting](fr-Troubleshooting) — quand les choses tournent mal
+- [Developer-Guide](fr-Developer-Guide) — comment contribuer
+- [Changelog](fr-Changelog) — nouveautés et planifié

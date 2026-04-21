@@ -1,4 +1,4 @@
-🌐 Language: **English** | [Français](Home-fr)
+🌐 Language: **English** | [Français](fr-Home)
 
 # dictee — Wiki
 

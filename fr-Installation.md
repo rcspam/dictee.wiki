@@ -77,7 +77,7 @@ Deux paquets sont publiés pour chaque format :
 - **`dictee-cpu`** — inférence sur CPU. Recommandé pour les portables sans GPU NVIDIA, les anciens GPU (compute capability < 6.0), ou les GPU AMD/Intel.
 - **`dictee-cuda`** — inférence sur GPU NVIDIA via CUDA 12. Requiert le pilote NVIDIA 535+ et un GPU de compute capability ≥ 6.0 (Pascal ou plus récent).
 
-Depuis la v1.3, le paquet CUDA intègre les bibliothèques runtime CUDA en interne (via un venv pip) — vous n'avez besoin que du pilote NVIDIA + `libcudnn9` — pas besoin d'installer le toolkit CUDA complet. Voir [GPU-Setup](GPU-Setup-fr) pour les prérequis par distribution.
+Depuis la v1.3, le paquet CUDA intègre les bibliothèques runtime CUDA en interne (via un venv pip) — vous n'avez besoin que du pilote NVIDIA + `libcudnn9` — pas besoin d'installer le toolkit CUDA complet. Voir [GPU-Setup](fr-GPU-Setup) pour les prérequis par distribution.
 
 > **Les deux paquets peuvent être installés, mais un seul à la fois est actif.** L'outil `dictee-switch-backend` active le bon service systemd.
 
@@ -166,7 +166,7 @@ cargo build --release --features "cuda,sortformer"
 sudo ./install.sh
 ```
 
-Voir [Developer-Guide](Developer-Guide-fr) pour la liste complète des features Cargo (`coreml`, `tensorrt`, `openvino`, `webgpu`…) et les scripts `build-deb.sh` / `build-rpm.sh` utilisés pour produire les paquets officiels.
+Voir [Developer-Guide](fr-Developer-Guide) pour la liste complète des features Cargo (`coreml`, `tensorrt`, `openvino`, `webgpu`…) et les scripts `build-deb.sh` / `build-rpm.sh` utilisés pour produire les paquets officiels.
 
 ---
 
@@ -245,7 +245,7 @@ sudo rm -rf /usr/share/dictee/tdt/ /usr/share/dictee/canary/
 
 ## Étapes suivantes
 
-- [GPU-Setup](GPU-Setup-fr) — prérequis CUDA, matrice pilotes, cuDNN, logique de détection
-- [ASR-Backends](ASR-Backends-fr) — comparer Parakeet, Canary, faster-whisper, Vosk
-- [Keyboard-Shortcuts](Keyboard-Shortcuts-fr) — associer le raccourci de dictée
-- [Troubleshooting](Troubleshooting-fr) — problèmes d'installation courants
+- [GPU-Setup](fr-GPU-Setup) — prérequis CUDA, matrice pilotes, cuDNN, logique de détection
+- [ASR-Backends](fr-ASR-Backends) — comparer Parakeet, Canary, faster-whisper, Vosk
+- [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — associer le raccourci de dictée
+- [Troubleshooting](fr-Troubleshooting) — problèmes d'installation courants

@@ -2,7 +2,7 @@
 
 # Configuration GPU
 
-dictée exécute l'inférence ASR et la diarisation sur GPU NVIDIA via **ONNX Runtime + CUDA 12**. L'inférence GPU est **5 à 20× plus rapide** que sur CPU selon le modèle et la durée audio. La [traduction Canary intégrée](ASR-Backends-fr#canary) et la [Diarisation](Diarization-fr) temps-réel nécessitent essentiellement un GPU.
+dictée exécute l'inférence ASR et la diarisation sur GPU NVIDIA via **ONNX Runtime + CUDA 12**. L'inférence GPU est **5 à 20× plus rapide** que sur CPU selon le modèle et la durée audio. La [traduction Canary intégrée](fr-ASR-Backends#canary) et la [Diarisation](fr-Diarization) temps-réel nécessitent essentiellement un GPU.
 
 Cette page détaille les prérequis CUDA par distribution, la matrice pilote/toolkit/cuDNN, la logique de détection GPU utilisée par dictée, et le comportement de fallback CPU lorsque la détection échoue.
 
@@ -38,7 +38,7 @@ Cette page détaille les prérequis CUDA par distribution, la matrice pilote/too
 | GPU AMD | — | ❌ Fallback CPU uniquement |
 | Intel Arc / Xe | — | ❌ Fallback CPU uniquement (OpenVINO planifié) |
 
-**VRAM minimum** : 4 Go pour Vosk/Whisper-tiny, 6 Go pour Parakeet-TDT (audio court), 8 Go pour Canary-1B, 12+ Go pour audio long + diarisation. Voir [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive-fr#utilisation-vram--limites-durée) pour la matrice complète VRAM / durée.
+**VRAM minimum** : 4 Go pour Vosk/Whisper-tiny, 6 Go pour Parakeet-TDT (audio court), 8 Go pour Canary-1B, 12+ Go pour audio long + diarisation. Voir [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée) pour la matrice complète VRAM / durée.
 
 ---
 
@@ -221,10 +221,10 @@ Non supportés actuellement. ONNX Runtime a des execution providers expérimenta
 
 ## Dépannage
 
-Voir [Troubleshooting](Troubleshooting-fr#problèmes-gpu) pour la liste complète. Problèmes courants :
+Voir [Troubleshooting](fr-Troubleshooting#problèmes-gpu) pour la liste complète. Problèmes courants :
 
 - **« GPU non détecté — fallback CPU silencieux »** → Vérifiez la sortie de `nvidia-smi` + le log noyau (`dmesg | grep -i nvidia`).
-- **« CUDA OOM sur audio long »** → Découpez le fichier en chunks ≤ 10 min, ou utilisez le backend CPU. Voir [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive-fr#utilisation-vram--limites-durée).
+- **« CUDA OOM sur audio long »** → Découpez le fichier en chunks ≤ 10 min, ou utilisez le backend CPU. Voir [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée).
 - **« Mismatch version cuBLAS / cuDNN »** → Le paquet CUDA intègre cuBLAS via venv pip. Vérifiez que `libcudnn9-cuda-12` (Ubuntu/Debian) ou `libcudnn9` (Fedora) est installé depuis le dépôt CUDA NVIDIA.
 - **Pilote trop ancien** → Passez au pilote NVIDIA 535+. Sur Ubuntu : `sudo ubuntu-drivers install nvidia-driver-550`.
 
@@ -232,7 +232,7 @@ Voir [Troubleshooting](Troubleshooting-fr#problèmes-gpu) pour la liste complèt
 
 ## Étapes suivantes
 
-- [ASR-Backends](ASR-Backends-fr) — quel backend profite le plus du GPU
-- [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive-fr) — détail VRAM, limites de durée
-- [Diarization](Diarization-fr) — prérequis VRAM diarisation
-- [Troubleshooting](Troubleshooting-fr) — problèmes spécifiques GPU
+- [ASR-Backends](fr-ASR-Backends) — quel backend profite le plus du GPU
+- [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive) — détail VRAM, limites de durée
+- [Diarization](fr-Diarization) — prérequis VRAM diarisation
+- [Troubleshooting](fr-Troubleshooting) — problèmes spécifiques GPU

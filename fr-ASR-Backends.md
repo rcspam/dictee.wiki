@@ -2,9 +2,9 @@
 
 # Backends ASR
 
-dictée supporte **4 backends de reconnaissance vocale**, chacun avec des compromis différents sur précision, couverture linguistique, besoins matériels et capacités de streaming. Le backend par défaut et recommandé est [Parakeet-TDT](Parakeet-TDT-Deep-Dive-fr).
+dictée supporte **4 backends de reconnaissance vocale**, chacun avec des compromis différents sur précision, couverture linguistique, besoins matériels et capacités de streaming. Le backend par défaut et recommandé est [Parakeet-TDT](fr-Parakeet-TDT-Deep-Dive).
 
-Le changement de backend est instantané à l'exécution via `dictee-switch-backend` ou l'[assistant de configuration](Installation-fr). Tous les backends partagent le même pipeline audio (PipeWire → PulseAudio → ALSA en fallback) et alimentent le même pipeline de [post-traitement en 12 étapes](Post-Processing-Overview-fr).
+Le changement de backend est instantané à l'exécution via `dictee-switch-backend` ou l'[assistant de configuration](fr-Installation). Tous les backends partagent le même pipeline audio (PipeWire → PulseAudio → ALSA en fallback) et alimentent le même pipeline de [post-traitement en 12 étapes](fr-Post-Processing-Overview).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/dictee-setup_1.3.png" alt="Wizard — sélection du backend ASR" width="720">
@@ -70,7 +70,7 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 - Impossible de streamer — nécessite l'utterance complète avant de démarrer la transcription
 - Pas de traduction intégrée
 
-**Approfondissement :** [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive-fr) couvre l'architecture, le détail VRAM, les limites de durée, les défauts connus (premier mot perdu, fausse détection cyrillique), et la fonctionnalité hotwords à venir.
+**Approfondissement :** [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive) couvre l'architecture, le détail VRAM, les limites de durée, les défauts connus (premier mot perdu, fausse détection cyrillique), et la fonctionnalité hotwords à venir.
 
 ---
 
@@ -151,7 +151,7 @@ Recommandé pour usage quotidien : `large-v3-turbo` (meilleur compromis qualité
 **Compromis :**
 - Pas de ponctuation native sur la plupart des modèles (nécessite post-traitement ou l'add-on `vosk-recasepunc`)
 - Précision inférieure à Parakeet/Canary/Whisper (WER ~15–20 % sur CommonVoice)
-- Loterie de sélection du modèle : dictée prend l'ordre alphabétique si plusieurs sont présents ([bug connu](Troubleshooting-fr#sélection-modèle-vosk))
+- Loterie de sélection du modèle : dictée prend l'ordre alphabétique si plusieurs sont présents ([bug connu](fr-Troubleshooting#sélection-modèle-vosk))
 
 **Répertoire des modèles :**
 
@@ -198,7 +198,7 @@ dictee-switch-backend asr parakeet
 dictee-switch-backend list
 ```
 
-Le [Tray-Icon](Tray-Icon-fr) et le [Plasmoid-Widget](Plasmoid-Widget-fr) incluent des sous-menus pour les backends — pas besoin de terminal.
+Le [Tray-Icon](fr-Tray-Icon) et le [Plasmoid-Widget](fr-Plasmoid-Widget) incluent des sous-menus pour les backends — pas besoin de terminal.
 
 ---
 
@@ -215,13 +215,13 @@ Chaque backend tourne comme service systemd utilisateur :
 
 Tous les services écoutent sur le même socket Unix à `$XDG_RUNTIME_DIR/transcribe.sock`, avec un protocole requête/réponse simple. Un seul service est actif à la fois (les autres sont mutuellement exclusifs via `Conflicts=` dans leurs unités systemd).
 
-Pour le protocole complet et les internes du daemon, voir [Developer-Guide](Developer-Guide-fr#état-runtime--ipc).
+Pour le protocole complet et les internes du daemon, voir [Developer-Guide](fr-Developer-Guide#état-runtime--ipc).
 
 ---
 
 ## Étapes suivantes
 
-- [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive-fr) — internes du backend par défaut
-- [Translation](Translation-fr) — backends de traduction (séparés des backends ASR, bien que Canary combine les deux)
-- [Post-Processing-Overview](Post-Processing-Overview-fr) — ce qui se passe après la transcription
-- [CLI-Reference](CLI-Reference-fr) — tous les flags pour `dictee-switch-backend`, `dictee-transcribe`, binaires Rust
+- [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive) — internes du backend par défaut
+- [Translation](fr-Translation) — backends de traduction (séparés des backends ASR, bien que Canary combine les deux)
+- [Post-Processing-Overview](fr-Post-Processing-Overview) — ce qui se passe après la transcription
+- [CLI-Reference](fr-CLI-Reference) — tous les flags pour `dictee-switch-backend`, `dictee-transcribe`, binaires Rust
