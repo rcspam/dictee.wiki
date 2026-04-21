@@ -224,6 +224,29 @@ Si le premier lancement de `dictee` déclenche l'assistant de configuration, com
 
 ## Désinstallation
 
+### Désinstallation une ligne (recommandée)
+
+Le désinstalleur universel détecte automatiquement comment dictée a été installée (`.deb` / `.rpm` / pacman / tarball) et retire chaque couche. Les configurations utilisateur et les modèles sont **préservés** sauf si `--purge` est passé :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/uninstall.sh | bash
+```
+
+**Options** (après `--`) :
+
+```bash
+# Supprimer aussi configs + modèles (wipe complet)
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/uninstall.sh | bash -s -- --purge
+
+# Sauter le prompt interactif de suppression modèles (garde modèles, retire l'app seulement)
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/uninstall.sh | bash -s -- --keep-models
+
+# Non interactif (valeurs par défaut, aucun prompt)
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/uninstall.sh | bash -s -- --non-interactive
+```
+
+### Désinstallation manuelle par distribution
+
 **Debian / Ubuntu :**
 
 ```bash

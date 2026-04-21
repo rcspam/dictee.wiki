@@ -224,6 +224,29 @@ If the first run of `dictee` triggers the setup wizard, complete it to download 
 
 ## Uninstall
 
+### One-liner uninstall (recommended)
+
+The universal uninstaller auto-detects how dictee was installed (`.deb` / `.rpm` / pacman / tarball) and removes each layer. User configs and models are **preserved** unless `--purge` is passed:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/uninstall.sh | bash
+```
+
+**Options** (after `--`):
+
+```bash
+# Also remove configs + models (complete wipe)
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/uninstall.sh | bash -s -- --purge
+
+# Skip the interactive model-removal prompt (keep models, remove app only)
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/uninstall.sh | bash -s -- --keep-models
+
+# Non-interactive (assume defaults, no prompts)
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/uninstall.sh | bash -s -- --non-interactive
+```
+
+### Manual uninstall per distribution
+
 **Debian / Ubuntu:**
 
 ```bash
