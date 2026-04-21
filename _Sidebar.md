@@ -1,42 +1,41 @@
 ## 📖 dictee Wiki
 
-🌐 [🇫🇷 Version française](fr-Home)
+🇬🇧 [Home](Home) · 🇫🇷 [Accueil](fr-Home)
 
 ---
 
-**Getting started**
-- [Home](Home)
-- [Installation](Installation)
-- [GPU-Setup](GPU-Setup)
+**Getting started / Premiers pas**
+- Installation · [🇬🇧](Installation) · [🇫🇷](fr-Installation)
+- GPU-Setup · [🇬🇧](GPU-Setup) · [🇫🇷](fr-GPU-Setup)
 
-**Speech recognition**
-- [ASR-Backends](ASR-Backends)
-- [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive)
+**Speech recognition / ASR**
+- ASR-Backends · [🇬🇧](ASR-Backends) · [🇫🇷](fr-ASR-Backends)
+- Parakeet-TDT-Deep-Dive · [🇬🇧](Parakeet-TDT-Deep-Dive) · [🇫🇷](fr-Parakeet-TDT-Deep-Dive)
 
-**Translation**
-- [Translation](Translation)
-- [Ollama-Setup](Ollama-Setup)
+**Translation / Traduction**
+- Translation · [🇬🇧](Translation) · [🇫🇷](fr-Translation)
+- Ollama-Setup · [🇬🇧](Ollama-Setup) · [🇫🇷](fr-Ollama-Setup)
 
-**User interfaces**
-- [Plasmoid-Widget](Plasmoid-Widget)
-- [Tray-Icon](Tray-Icon)
-- [Keyboard-Shortcuts](Keyboard-Shortcuts)
+**User interfaces / Interfaces**
+- Plasmoid-Widget · [🇬🇧](Plasmoid-Widget) · [🇫🇷](fr-Plasmoid-Widget)
+- Tray-Icon · [🇬🇧](Tray-Icon) · [🇫🇷](fr-Tray-Icon)
+- Keyboard-Shortcuts · [🇬🇧](Keyboard-Shortcuts) · [🇫🇷](fr-Keyboard-Shortcuts)
 
-**Post-processing**
-- [Post-Processing-Overview](Post-Processing-Overview)
-- [Rules-and-Dictionary](Rules-and-Dictionary)
-- [LLM-Correction](LLM-Correction)
-- [Numbers-Dates-Continuation](Numbers-Dates-Continuation)
+**Post-processing / Post-traitement**
+- Overview · [🇬🇧](Post-Processing-Overview) · [🇫🇷](fr-Post-Processing-Overview)
+- Rules-and-Dictionary · [🇬🇧](Rules-and-Dictionary) · [🇫🇷](fr-Rules-and-Dictionary)
+- LLM-Correction · [🇬🇧](LLM-Correction) · [🇫🇷](fr-LLM-Correction)
+- Numbers-Dates-Continuation · [🇬🇧](Numbers-Dates-Continuation) · [🇫🇷](fr-Numbers-Dates-Continuation)
 
 **Diarization & CLI**
-- [Diarization](Diarization)
-- [CLI-Reference](CLI-Reference)
+- Diarization · [🇬🇧](Diarization) · [🇫🇷](fr-Diarization)
+- CLI-Reference · [🇬🇧](CLI-Reference) · [🇫🇷](fr-CLI-Reference)
 
-**Reference**
-- [Troubleshooting](Troubleshooting)
-- [FAQ](FAQ)
-- [Developer-Guide](Developer-Guide)
-- [Changelog](Changelog)
+**Reference / Référence**
+- Troubleshooting · [🇬🇧](Troubleshooting) · [🇫🇷](fr-Troubleshooting)
+- FAQ · [🇬🇧](FAQ) · [🇫🇷](fr-FAQ)
+- Developer-Guide · [🇬🇧](Developer-Guide) · [🇫🇷](fr-Developer-Guide)
+- Changelog · [🇬🇧](Changelog) · [🇫🇷](fr-Changelog)
 
 ---
 
