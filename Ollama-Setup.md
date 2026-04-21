@@ -77,7 +77,7 @@ First pull downloads ~3.3 GB. Subsequent runs load from `~/.ollama/models/`. The
 You can verify it works:
 
 ```bash
-ollama run gemma3:4b "Bonjour, comment ça va ?"
+ollama run gemma3:4b "Hello, how are you doing?"
 ```
 
 ---

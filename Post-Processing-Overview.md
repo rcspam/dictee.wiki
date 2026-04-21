@@ -107,7 +107,7 @@ The same icon set is used by the pipeline visualization at the top of the Post-p
 
 ### 3. Numbers & dates conversion
 
-**What**: spoken numbers → digits. `"vingt-trois"` → `"23"`, `"one point three"` → `"1.3"`, `"quatorze heures trente"` → `"14 h 30"`.
+**What**: spoken numbers → digits. `"twenty-three"` → `"23"`, `"one point five"` → `"1.5"`, and French-specific forms like `"quatorze heures trente"` → `"14 h 30"`.
 
 **Why**: most apps expect digits in fields. Text-to-number conversion is language-aware (French uses comma for decimals, English uses period).
 

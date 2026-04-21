@@ -68,8 +68,8 @@ A special case: `"version un point trois point zéro"` → `"version 1.3.0"`.
 Detected pattern: `"N point N (point N)*"` where each N is a cardinal word. Triggered by the leading word `"version"` or by surrounding regex rules.
 
 ```
-Spoken: "La mise à jour est en version un point trois point zéro"
-Output: "La mise à jour est en version 1.3.0"
+Spoken: "the update is version one point three point zero"
+Output: "the update is version 1.3.0"
 ```
 
 **Added in v1.3.** Previous versions required manual regex rules.

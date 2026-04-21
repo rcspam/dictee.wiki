@@ -212,8 +212,8 @@ You can also test from the command line:
 
 ```bash
 # One-shot test
-echo "Bonjour virgule comment allez-vous" | dictee-postprocess --lang fr
-# → "Bonjour, comment allez-vous"
+echo "hello comma how are you" | dictee-postprocess --lang en
+# → "hello, how are you"
 
 # Full pipeline + LLM
 echo "rough asr output" | dictee-postprocess --lang en --llm-position last

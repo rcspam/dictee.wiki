@@ -167,14 +167,14 @@ dictee-postprocess --lang <xx> [--llm-position=first|last|hybrid|off]
 **Examples:**
 
 ```bash
-echo "Bonjour virgule comment allez-vous" | dictee-postprocess --lang fr
-# → "Bonjour, comment allez-vous"
+echo "hello comma how are you" | dictee-postprocess --lang en
+# → "hello, how are you"
 
 # Disable LLM for a test
 echo "rough asr output" | dictee-postprocess --lang en --llm-position=off
 
 # Custom rules file
-echo "text" | dictee-postprocess --lang fr --rules ~/my-rules.conf
+echo "text" | dictee-postprocess --lang en --rules ~/my-rules.conf
 ```
 
 ---
