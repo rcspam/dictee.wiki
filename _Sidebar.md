@@ -39,7 +39,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary>🇫🇷 <b>Français</b></summary>
 
 **Premiers pas**
