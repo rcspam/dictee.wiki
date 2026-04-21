@@ -227,7 +227,19 @@ A **hotword boosting** feature is planned for v1.4: the ability to bias the deco
 
 **Approach**: shallow fusion on the TDT logits at decode time. A prefix trie built from user-provided hotwords adds a configurable logit bonus when the decoder is about to emit a matching token sequence.
 
-**Why Parakeet only (not Canary/Whisper)**: the Rust Parakeet implementation has access to raw logits mid-decode. Canary and Whisper run through CTranslate2 or opaque ONNX graphs that don't expose the necessary hook.
+**How it works in plain words**: during decoding, the ASR produces a score (logit) for every vocabulary token at each step — the top-scoring token wins. With hotwords, we add a **bonus** to specific tokens (e.g. `Raphaël`, `SDK`, `RTX 4070`) so the model picks them even when the natural score was slightly lower than a phonetic lookalike.
+
+**Feasibility per backend**:
+
+| Backend | Implementation | Hotwords feasible? |
+|---------|----------------|--------------------|
+| **Parakeet-TDT** | Rust transducer decoder in dictee | ✅ Simple — intercept logits inside the joint-network loop |
+| **Canary** | Rust AED decoder in dictee | ⚠ Technically possible but 1.5–2× the effort (AED uses attention + prompt context with lang/task special tokens — the hook is more complex) |
+| **Whisper** (faster-whisper) | CTranslate2 C++ runtime | ❌ High-level API only, no public hook for logit boosting |
+| **Vosk** | Kaldi C++ runtime | ❌ No public API for logit-level hotwords |
+| **Nemotron** | Rust transducer decoder in dictee | ✅ Same pattern as Parakeet (planned for later if needed) |
+
+**Why v1.4 targets Parakeet only**: best effort/value ratio (~4-5 days of Rust dev for 25 languages, vs. +50% effort for Canary's 4 languages, vs. architecture-blocked for Whisper/Vosk).
 
 **WER guardrails**: the feature will include a "cold" evaluation mode (no bias) vs "hot" mode, with WER regression tests to prevent over-biasing. Estimated impact: +5–10% accuracy on custom vocabulary, no regression on general speech.
 
