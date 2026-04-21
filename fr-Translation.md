@@ -7,7 +7,7 @@ dictée supporte **5 backends de traduction**, du 100 % offline (Canary, LibreTr
 Choisir un backend de traduction est un compromis entre **confidentialité** (offline vs cloud), **couverture linguistique** (4 à 130+), **qualité** (LLM vs MT statistique), et **coût matériel** (CPU vs GPU vs API externe). Cette page compare les cinq options et vous aide à choisir.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate-backends-loop.gif" alt="Onglet Traduction passant en boucle sur Google, Bing, LibreTranslate et Ollama" width="800">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate-backends-loop.gif" alt="Onglet Traduction passant en boucle sur Google, Bing, LibreTranslate et Ollama" width="900">
 </p>
 
 ## Table des matières
@@ -90,11 +90,7 @@ DICTEE_LANG_SOURCE=fr DICTEE_LANG_TARGET=en dictee --translate
 ## LibreTranslate
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/logos/libretranslate.svg" alt="Logo LibreTranslate" width="120">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_LT.png" alt="Setup — backend LibreTranslate avec sélecteur de langues + contrôles purge/stop" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_LT.png" alt="Setup — backend LibreTranslate avec sélecteur de langues + contrôles purge/stop" width="880">
 </p>
 
 [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) est un service MT auto-hébergé utilisant les modèles Argos Translate. dictée s'intègre avec une instance LibreTranslate locale (par défaut `http://localhost:5000`).
@@ -136,7 +132,7 @@ dictee-switch-backend translate libretranslate
 ## Ollama
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_ollama.png" alt="Setup — backend Ollama avec sélecteur de modèle et toggle Force CPU" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_ollama.png" alt="Setup — backend Ollama avec sélecteur de modèle et toggle Force CPU" width="880">
 </p>
 
 [Ollama](https://ollama.com) exécute un LLM local (Gemma 3 4B par défaut) pour la traduction via des prompts structurés. Depuis la v1.3, le prompt est strictement structuré en JSON pour éviter les hallucinations.
@@ -184,7 +180,7 @@ Guide complet : [Ollama-Setup](fr-Ollama-Setup).
 ## Google Translate
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_google.png" alt="Setup — backend Google Translate (défaut)" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_google.png" alt="Setup — backend Google Translate (défaut)" width="880">
 </p>
 
 Google Translate est accédé via l'outil ligne de commande `trans` (paquet `translate-shell`). Pas de clé API nécessaire — utilise l'endpoint web public.
@@ -206,7 +202,7 @@ dictee-switch-backend translate google
 ## Bing Translator
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_bing.png" alt="Setup — backend Bing Translator" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_bing.png" alt="Setup — backend Bing Translator" width="880">
 </p>
 
 Même outil `translate-shell`, backend différent :
