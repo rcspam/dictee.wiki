@@ -2,7 +2,7 @@
 
 # ASR Backends
 
-dictee supports **4 speech recognition backends**, each with different trade-offs on accuracy, language coverage, hardware requirements, and streaming capabilities. The default and recommended backend is [Parakeet-TDT](Parakeet-TDT-Deep-Dive).
+dictee supports **5 speech recognition backends**, each with different trade-offs on accuracy, language coverage, hardware requirements, and streaming capabilities. The default and recommended backend is [Parakeet-TDT](Parakeet-TDT-Deep-Dive). A fifth backend — **Nemotron** — is CLI-only (for long English streaming + diarization).
 
 Switching between backends is instant at runtime via `dictee-switch-backend` or the [Setup Wizard](Installation). All backends share the same audio pipeline (PipeWire → PulseAudio → ALSA fallback) and feed the same 12-step [Post-Processing-Overview](Post-Processing-Overview).
 
@@ -31,6 +31,7 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 | **Canary-1B v2** | 25 | ~5 GB | ~0.7 s | Impractical | ✅ Native | ✅ (48 pairs ↔ EN, same forward pass) | ❌ |
 | **faster-whisper** | 99 | 500 MB–3 GB | ~0.3 s | ~0.5 s | ✅ Native | ⚠ EN only (via task=translate) | ❌ |
 | **Vosk** | 20+ | 50 MB–1.5 GB | N/A | ~1.5 s | ❌ Optional model | ❌ | ⚠ Model capability, not exposed in dictee |
+| **Nemotron 0.6B** (CLI only) | 1 (EN) | ~2.5 GB | Streaming | Impractical | ✅ Native | ❌ | ✅ Native (chunked) |
 
 > **"Built-in translation" = translation performed by the ASR model itself in a single forward pass.** A ❌ in this column does **not** mean dictee cannot translate that backend's output — it means the backend doesn't translate natively. Translation for any backend (Parakeet, Vosk, Whisper…) is always available through one of dictee's separate **translation backends** (Google, Bing, LibreTranslate, Ollama). See [Translation](Translation) for details.
 
@@ -46,7 +47,8 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 | **Need translation as part of transcription** | **Canary-1B** (25 langs ↔ English) |
 | **Exotic languages (Japanese, Arabic, Chinese, Hindi…)** | **faster-whisper** (99 langs) |
 | **Minimal resources (no GPU, 1 GB RAM, Raspberry Pi…)** | **Vosk** |
-| **Streaming / live subtitles** | None of the backends currently exposes live subtitles in dictee (Vosk's streaming capability is not yet surfaced — planned for v1.4+) |
+| **Long English file + diarization (meetings, podcasts)** | **Nemotron 0.6B** via `transcribe-stream-diarize` (true streaming, no duration cap) |
+| **Streaming / live subtitles in the dictation UI** | None of the backends currently exposes live subtitles in the main UI (Vosk's streaming is model-level only; Nemotron streams but is CLI-only for file transcription) — planned for v1.4+ |
 | **Highest accuracy (accepting latency)** | **Canary-1B** on GPU |
 | **Lowest latency** | **Parakeet-TDT** on GPU |
 
@@ -165,6 +167,44 @@ ls ~/.cache/dictee/vosk/
 
 ---
 
+## Nemotron 0.6B (CLI-only streaming)
+
+**NVIDIA Nemotron-Speech-Streaming-EN 0.6B** is a specialized streaming ASR model, English-only, designed for long-form transcription with natural chunking.
+
+**Highlights:**
+- **True streaming** — processes audio in 10-second chunks with internal overlap; no need to buffer the full utterance
+- English only (1 language)
+- ~2.5 GB model (`encoder.onnx` + `decoder_joint.onnx`)
+- Native punctuation and capitalization
+- **No hard duration cap** — can process multi-hour files with bounded VRAM
+
+**Where it's used:**
+- The `transcribe-stream-diarize` Rust binary pairs Nemotron with [Sortformer](Diarization) for streaming-friendly long-English-file diarization
+- **Not** exposed through `dictee-switch-backend` — you don't select "Nemotron" as your dictation backend
+- CLI-only: invoked directly for batch transcription, not for interactive dictation
+
+**When to use:**
+- Long English recordings (1h+ podcast, conference, lecture) where Parakeet/Canary would OOM
+- Multi-speaker English transcripts (Nemotron + Sortformer pipeline)
+
+**Trade-offs:**
+- English only — use Parakeet/Canary/Whisper for other languages
+- No translation (combine with another translation backend post-transcription)
+- Not wired into the daemon / plasmoid / tray — purely a CLI tool
+
+**CLI example:**
+
+```bash
+transcribe-stream-diarize meeting.wav \
+  --nemotron-model /usr/share/dictee/nemotron/ \
+  --sortformer-model /usr/share/dictee/sortformer/ \
+  --format=plain
+```
+
+See [Diarization](Diarization#streaming-mode) for pipeline details.
+
+---
+
 ## Benchmarks
 
 Measured on a TUXEDO InfinityBook Pro Gen8 (MK2) — Intel Core i7-13700H, RTX 4070 Laptop 8 GB, TUXEDO OS (kernel 6.17, NVIDIA 590.48.01), 5-second utterance in French, warm model:
@@ -206,7 +246,7 @@ The [Tray-Icon](Tray-Icon) and [Plasmoid-Widget](Plasmoid-Widget) include backen
 
 ## Under the hood
 
-Each backend runs as a systemd user service:
+Each dictation backend runs as a systemd user service:
 
 | Backend | Service unit | Daemon binary |
 |---------|--------------|---------------|
@@ -214,6 +254,7 @@ Each backend runs as a systemd user service:
 | Canary | `dictee-canary.service` | `transcribe-daemon --canary` (Rust) |
 | Whisper | `dictee-whisper.service` | `dictee-transcribe` (Python, faster-whisper) |
 | Vosk | `dictee-vosk.service` | `dictee-transcribe` (Python, vosk-api) |
+| Nemotron | *(no daemon — CLI only)* | `transcribe-stream-diarize` (Rust) |
 
 All services listen on the same Unix socket at `$XDG_RUNTIME_DIR/transcribe.sock`, with a simple request/response protocol. Only one service is active at a time (the others are mutually exclusive via `Conflicts=` in their systemd units).
 

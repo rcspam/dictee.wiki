@@ -2,7 +2,7 @@
 
 # Backends ASR
 
-dictée supporte **4 backends de reconnaissance vocale**, chacun avec des compromis différents sur précision, couverture linguistique, besoins matériels et capacités de streaming. Le backend par défaut et recommandé est [Parakeet-TDT](fr-Parakeet-TDT-Deep-Dive).
+dictée supporte **5 backends de reconnaissance vocale**, chacun avec des compromis différents sur précision, couverture linguistique, besoins matériels et capacités de streaming. Le backend par défaut et recommandé est [Parakeet-TDT](fr-Parakeet-TDT-Deep-Dive). Un 5e backend — **Nemotron** — est accessible uniquement en CLI (pour le streaming long format anglais + diarisation).
 
 Le changement de backend est instantané à l'exécution via `dictee-switch-backend` ou l'[assistant de configuration](fr-Installation). Tous les backends partagent le même pipeline audio (PipeWire → PulseAudio → ALSA en fallback) et alimentent le même pipeline de [post-traitement en 12 étapes](fr-Post-Processing-Overview).
 
@@ -31,6 +31,7 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 | **Canary-1B v2** | 25 | ~5 Go | ~0,7 s | Impraticable | ✅ Native | ✅ (48 paires ↔ EN, même passe forward) | ❌ |
 | **faster-whisper** | 99 | 500 Mo–3 Go | ~0,3 s | ~0,5 s | ✅ Native | ⚠ EN seul (via task=translate) | ❌ |
 | **Vosk** | 20+ | 50 Mo–1,5 Go | N/A | ~1,5 s | ❌ Modèle optionnel | ❌ | ⚠ Capacité modèle, non exposée par dictée |
+| **Nemotron 0.6B** (CLI seul) | 1 (EN) | ~2,5 Go | Streaming | Impraticable | ✅ Native | ❌ | ✅ Natif (chunked) |
 
 > **« Traduction intégrée » = traduction effectuée par le modèle ASR lui-même en une seule passe forward.** Un ❌ dans cette colonne **ne signifie pas** que dictée ne peut pas traduire la sortie de ce backend — il indique que le backend ne traduit pas nativement. La traduction est toujours disponible pour tous les backends (Parakeet, Vosk, Whisper…) via l'un des **backends de traduction** séparés de dictée (Google, Bing, LibreTranslate, Ollama). Voir [Traduction](fr-Translation).
 
@@ -46,7 +47,8 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 | **Besoin de traduction intégrée à la transcription** | **Canary-1B** (25 langues ↔ anglais) |
 | **Langues exotiques (japonais, arabe, chinois, hindi…)** | **faster-whisper** (99 langues) |
 | **Ressources minimales (sans GPU, 1 Go RAM, Raspberry Pi…)** | **Vosk** |
-| **Streaming / sous-titres en direct** | Aucun backend n'expose pour l'instant les sous-titres en direct dans dictée (la capacité streaming de Vosk n'est pas encore exposée — prévue pour v1.4+) |
+| **Fichier long anglais + diarisation (réunions, podcasts)** | **Nemotron 0.6B** via `transcribe-stream-diarize` (vrai streaming, pas de limite de durée) |
+| **Streaming / sous-titres en direct dans l'UI de dictée** | Aucun backend n'expose pour l'instant les sous-titres en direct dans l'UI principale (le streaming Vosk est niveau modèle seulement ; Nemotron streame mais est CLI-only pour transcription fichier) — prévu pour v1.4+ |
 | **Précision maximale (en acceptant la latence)** | **Canary-1B** sur GPU |
 | **Latence minimale** | **Parakeet-TDT** sur GPU |
 
@@ -165,6 +167,44 @@ ls ~/.cache/dictee/vosk/
 
 ---
 
+## Nemotron 0.6B (streaming CLI seul)
+
+**NVIDIA Nemotron-Speech-Streaming-EN 0.6B** est un modèle ASR streaming spécialisé, anglais uniquement, conçu pour la transcription long format avec chunking naturel.
+
+**Points forts :**
+- **Vrai streaming** — traite l'audio en chunks de 10 secondes avec overlap interne ; pas besoin de bufferiser l'utterance complète
+- Anglais seul (1 langue)
+- Modèle ~2,5 Go (`encoder.onnx` + `decoder_joint.onnx`)
+- Ponctuation et capitalisation natives
+- **Pas de plafond de durée dur** — peut traiter des fichiers multi-heures avec VRAM bornée
+
+**Où il est utilisé :**
+- Le binaire Rust `transcribe-stream-diarize` couple Nemotron à [Sortformer](fr-Diarization) pour la diarisation streaming-friendly de longs fichiers anglais
+- **Pas** exposé via `dictee-switch-backend` — vous ne sélectionnez pas « Nemotron » comme backend de dictée
+- CLI seul : invoqué directement pour la transcription batch, pas pour la dictée interactive
+
+**Quand l'utiliser :**
+- Enregistrements longs en anglais (podcast 1h+, conférence, cours) où Parakeet/Canary saturent la VRAM
+- Transcriptions multi-locuteurs anglais (pipeline Nemotron + Sortformer)
+
+**Compromis :**
+- Anglais seul — utiliser Parakeet/Canary/Whisper pour les autres langues
+- Pas de traduction (combiner avec un autre backend de traduction après transcription)
+- Pas câblé dans le daemon / plasmoid / tray — uniquement outil CLI
+
+**Exemple CLI :**
+
+```bash
+transcribe-stream-diarize meeting.wav \
+  --nemotron-model /usr/share/dictee/nemotron/ \
+  --sortformer-model /usr/share/dictee/sortformer/ \
+  --format=plain
+```
+
+Voir [Diarization](fr-Diarization#mode-streaming) pour les détails du pipeline.
+
+---
+
 ## Benchmarks
 
 Mesurés sur TUXEDO InfinityBook Pro Gen8 (MK2) — Intel Core i7-13700H, RTX 4070 Laptop 8 Go, TUXEDO OS (kernel 6.17, NVIDIA 590.48.01), utterance de 5 s en français, modèle chaud :
@@ -206,7 +246,7 @@ Le [Tray-Icon](fr-Tray-Icon) et le [Plasmoid-Widget](fr-Plasmoid-Widget) incluen
 
 ## Coulisses
 
-Chaque backend tourne comme service systemd utilisateur :
+Chaque backend de dictée tourne comme service systemd utilisateur :
 
 | Backend | Unité service | Binaire daemon |
 |---------|---------------|----------------|
@@ -214,6 +254,7 @@ Chaque backend tourne comme service systemd utilisateur :
 | Canary | `dictee-canary.service` | `transcribe-daemon --canary` (Rust) |
 | Whisper | `dictee-whisper.service` | `dictee-transcribe` (Python, faster-whisper) |
 | Vosk | `dictee-vosk.service` | `dictee-transcribe` (Python, vosk-api) |
+| Nemotron | *(pas de daemon — CLI seul)* | `transcribe-stream-diarize` (Rust) |
 
 Tous les services écoutent sur le même socket Unix à `$XDG_RUNTIME_DIR/transcribe.sock`, avec un protocole requête/réponse simple. Un seul service est actif à la fois (les autres sont mutuellement exclusifs via `Conflicts=` dans leurs unités systemd).
 
