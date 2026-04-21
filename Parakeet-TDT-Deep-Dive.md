@@ -171,17 +171,17 @@ See [Diarization](Diarization#vram-duration-limits) for the specific diarization
 Unlike Vosk or older Whisper models, Parakeet-TDT v3 produces punctuation and capitalization directly from the vocabulary — no post-processing needed:
 
 ```
-Raw audio: "bonjour comment allez vous aujourd'hui"
-Parakeet output: "Bonjour, comment allez-vous aujourd'hui ?"
+Raw audio: "hello how are you today"
+Parakeet output: "Hello, how are you today?"
 ```
 
 This includes:
 
 - Sentence-ending `.`, `?`, `!`
 - Commas `,`
-- Apostrophes `'` (for contractions: French "aujourd'hui", English "it's")
-- Hyphens `-` (compound words: "allez-vous")
-- Quotation marks `"` `"` (French guillemets)
+- Apostrophes `'` (for contractions: English `"it's"`, French `"aujourd'hui"`)
+- Hyphens `-` (compound words: English `"mother-in-law"`, French `"allez-vous"`)
+- Quotation marks `"` `"` (plus French guillemets for FR locale)
 
 The [Post-Processing-Overview](Post-Processing-Overview) 12-step pipeline still runs on top to apply user-defined rules, dictionary substitutions, numbers conversion, and optional LLM correction — but the baseline from Parakeet is already usable without any of that.
 
@@ -194,8 +194,8 @@ The [Post-Processing-Overview](Post-Processing-Overview) 12-step pipeline still 
 Parakeet-TDT sometimes drops a **short initial word** (a single-syllable verb, preposition, or punctuation mark) when followed by a longer utterance. Example:
 
 ```
-Spoken: "Oui, tout va bien"
-Raw output: ", tout va bien"
+Spoken: "Yes, everything is fine"
+Raw output: ", everything is fine"
 ```
 
 This is a limitation of the model itself, not dictee. Audio padding at the start helps slightly but doesn't eliminate the issue.
@@ -209,7 +209,7 @@ This is a limitation of the model itself, not dictee. Audio padding at the start
 Short French utterances (< 2 seconds) sometimes get **misdetected as Russian**, producing Cyrillic output:
 
 ```
-Spoken: "bonjour" (FR)
+Spoken: "bonjour" (FR, meaning "hello")
 Raw output: "бонжур" (RU transliteration)
 ```
 
