@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Plasmoid-Widget-fr)
+
 # Plasmoid Widget
 
 The dictee **KDE Plasma 6 plasmoid** is a native QML widget you add to a panel or desktop. It gives you one-click dictation start/stop, visual recording/transcription feedback with **5 animation styles**, a language selector, and direct toggles for LLM correction, short-text mode, and meeting (diarization) mode.

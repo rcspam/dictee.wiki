@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Keyboard-Shortcuts-fr)
+
 # Keyboard Shortcuts
 
 dictee uses **global keyboard shortcuts** to toggle dictation without touching the mouse. The shortcut is bound by the [Setup Wizard](Installation) on first run and can be rebound later via the setup UI or directly in your desktop's shortcut settings.

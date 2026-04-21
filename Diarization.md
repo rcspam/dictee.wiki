@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Diarization-fr)
+
 # Diarization
 
 **Diarization** is the task of answering *"who spoke when?"* in a multi-speaker recording. dictee uses NVIDIA's **Sortformer** model (ONNX) to segment audio into up to **4 speakers** and attach speaker labels (`Speaker 1`, `Speaker 2`, …) to the transcription output.

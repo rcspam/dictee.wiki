@@ -1,3 +1,5 @@
+🌐 Language: **English** | [Français](Tray-Icon-fr)
+
 # Tray Icon
 
 The **dictee tray icon** (`dictee-tray`) is a PyQt6 background service that provides the same features as the [Plasmoid-Widget](Plasmoid-Widget) on **non-KDE desktops**: GNOME, XFCE, Cinnamon, Sway, Hyprland — anywhere a system tray protocol is available.
