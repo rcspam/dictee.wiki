@@ -162,6 +162,10 @@ dictée fournit des **valeurs par défaut curées** pour 7 langues :
 
 ## Commandes vocales
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/voice-command-icon.svg" alt="Commandes vocales" width="80">
+</p>
+
 Les commandes vocales sont un cas d'usage majeur des règles. Exemples du set FR par défaut :
 
 ```

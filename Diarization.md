@@ -111,6 +111,12 @@ The binary is **compiled** in RC1 (present in `src/bin/transcribe_diarize_batch.
 
 ## Meeting mode (UI)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/team-meeting-icon.svg" alt="Team meeting" width="96">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/group-chat-icon.svg" alt="Group chat" width="96">
+</p>
+
 The easiest way to trigger diarization is the **Meeting toggle** in the plasmoid or tray:
 
 1. Open the plasmoid popup or tray right-click menu

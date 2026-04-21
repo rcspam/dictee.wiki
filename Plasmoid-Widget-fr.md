@@ -2,6 +2,10 @@
 
 # Widget Plasmoid
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/logos/kde-plasma.svg" alt="KDE Plasma" width="120">
+</p>
+
 Le **plasmoid KDE Plasma 6** de dictée est un widget QML natif que vous ajoutez à un panneau ou au bureau. Il offre un start/stop de dictée en un clic, un retour visuel d'enregistrement/transcription avec **5 styles d'animation**, un sélecteur de langue, et des toggles directs pour la correction LLM, le mode short-text et le mode meeting (diarisation).
 
 Il partage l'état en temps réel avec l'[icône systray](Tray-Icon-fr) et la commande shell `dictee` via un watcher de système de fichiers sur `/dev/shm/.dictee_state`, donc tout changement fait dans le plasmoid se reflète instantanément dans toutes les interfaces (synchronisation cross-process introduite en v1.3).

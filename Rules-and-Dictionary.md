@@ -162,6 +162,10 @@ dictee ships **curated defaults** for 7 languages:
 
 ## Voice commands
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/voice-command-icon.svg" alt="Voice commands" width="80">
+</p>
+
 Voice commands are a major use-case for rules. Examples from the default FR set:
 
 ```

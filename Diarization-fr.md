@@ -111,6 +111,12 @@ Le binaire est **compilé** en RC1 (présent dans `src/bin/transcribe_diarize_ba
 
 ## Mode Meeting (UI)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/team-meeting-icon.svg" alt="Réunion d'équipe" width="96">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/group-chat-icon.svg" alt="Conversation de groupe" width="96">
+</p>
+
 La façon la plus simple de déclencher la diarisation est le toggle **Meeting** dans le plasmoid ou le tray :
 
 1. Ouvrez le popup du plasmoid ou le menu clic droit du tray
