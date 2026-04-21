@@ -93,15 +93,6 @@ Same utterance, same model, measured on a TUXEDO InfinityBook Pro Gen8 (MK2) —
 | 1 min | 9.1 s | 1.8 s | **5.1×** |
 | 5 min | 43 s | 8.9 s | **4.8×** |
 
-```mermaid
-xychart-beta
-    title "Parakeet-TDT latency — CPU vs CUDA (seconds)"
-    x-axis ["3s", "5s", "30s", "1min", "5min"]
-    y-axis "Processing time (s)" 0 --> 45
-    bar [0.4, 0.8, 4.7, 9.1, 43]
-    bar [0.09, 0.16, 0.9, 1.8, 8.9]
-```
-
 CUDA is **~5× faster** across all audio durations. For sub-5-second dictations (typical interactive use), latency difference is ~600 ms — borderline perceptible. For long-form transcription (meetings, podcasts), CUDA is essentially mandatory.
 
 ---

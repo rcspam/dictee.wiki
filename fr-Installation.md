@@ -93,15 +93,6 @@ Même utterance, même modèle, mesurée sur TUXEDO InfinityBook Pro Gen8 (MK2) 
 | 1 min | 9,1 s | 1,8 s | **5,1×** |
 | 5 min | 43 s | 8,9 s | **4,8×** |
 
-```mermaid
-xychart-beta
-    title "Latence Parakeet-TDT — CPU vs CUDA (secondes)"
-    x-axis ["3s", "5s", "30s", "1min", "5min"]
-    y-axis "Temps de traitement (s)" 0 --> 45
-    bar [0.4, 0.8, 4.7, 9.1, 43]
-    bar [0.09, 0.16, 0.9, 1.8, 8.9]
-```
-
 CUDA est **~5× plus rapide** sur toutes les durées. Pour les dictées courtes (< 5 s, usage interactif typique), la différence est de ~600 ms — à la limite du perceptible. Pour la transcription de long format (réunions, podcasts), CUDA est quasi-obligatoire.
 
 ---
