@@ -24,6 +24,19 @@ Every step is configurable via the [Setup Wizard](Installation) **Post-processin
 
 ## Pipeline diagram
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/microphone-symbolic-dark.svg" alt="mic" width="48" title="Microphone input">
+  &nbsp;→&nbsp;
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/asr-symbolic-dark.svg" alt="ASR" width="48" title="ASR backend">
+  &nbsp;→&nbsp;
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/workspacelistentryicon-pencilandpaper-symbolic-dark.svg" alt="post-processing" width="48" title="Post-processing pipeline">
+  &nbsp;→&nbsp;
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/translate-symbolic-orange-dark.svg" alt="translate (optional)" width="48" title="Translation (optional)">
+  &nbsp;→&nbsp;<b>paste</b>
+</p>
+
+The same icon set is used by the pipeline visualization at the top of the Post-processing tab in `dictee-setup`.
+
 ```
 ┌─────────────────────────────────┐
 │  ASR output (raw text + lang)   │
