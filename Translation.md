@@ -6,10 +6,6 @@ dictee supports **5 translation backends**, from fully offline (Canary, LibreTra
 
 Choosing a translation backend is a trade-off between **privacy** (offline vs cloud), **language coverage** (4 to 130+), **quality** (LLM vs statistical MT), and **hardware cost** (CPU vs GPU vs external API). This page compares the five options and helps you pick the right one.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/vm-translation.png" alt="Translation tab — source/target/backend selectors" width="720">
-</p>
-
 ## Table of Contents
 - [Backend comparison](#backend-comparison)
 - [Privacy matrix](#privacy-matrix)
@@ -93,6 +89,10 @@ DICTEE_LANG_SOURCE=fr DICTEE_LANG_TARGET=en dictee --translate
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/logos/libretranslate.svg" alt="LibreTranslate logo" width="120">
 </p>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_LT.png" alt="Setup — LibreTranslate backend with language picker + purge/stop controls" width="720">
+</p>
+
 [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) is a self-hosted MT service running Argos Translate models. dictee integrates with a local LibreTranslate instance (default `http://localhost:5000`).
 
 **Setup via Docker:**
@@ -130,6 +130,10 @@ dictee-switch-backend translate libretranslate
 ---
 
 ## Ollama
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_ollama.png" alt="Setup — Ollama backend with model picker and Force CPU toggle" width="720">
+</p>
 
 [Ollama](https://ollama.com) runs a local LLM (Gemma 3 4B by default) for translation via structured prompts. Since v1.3 the prompt is strictly JSON-structured to avoid hallucination.
 
@@ -174,6 +178,10 @@ Full setup guide: [Ollama-Setup](Ollama-Setup).
 ---
 
 ## Google Translate
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/vm-translation.png" alt="Setup — Google Translate backend (default)" width="720">
+</p>
 
 Google Translate is accessed via the `trans` command-line tool (package `translate-shell`). No API key needed — uses the public web endpoint.
 
