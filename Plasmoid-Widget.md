@@ -2,9 +2,16 @@
 
 # Plasmoid Widget
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/logos/kde-plasma.svg" alt="KDE Plasma" width="120">
-</p>
+```mermaid
+flowchart LR
+    U["👤 User click"] --> P["Plasmoid (QML)"]
+    P -- "writes" --> S["/dev/shm/.dictee_state_UID"]
+    S -- "inotify watch" --> T["Tray icon (PyQt6)"]
+    S -- "inotify watch" --> C["dictee (shell)"]
+    T -- "reflects state" --> U
+    P -- "reflects state" --> U
+    C -- "triggers" --> D["transcribe-daemon (Rust)"]
+```
 
 The dictee **KDE Plasma 6 plasmoid** is a native QML widget you add to a panel or desktop. It gives you one-click dictation start/stop, visual recording/transcription feedback with **5 animation styles**, a language selector, and direct toggles for LLM correction, short-text mode, and meeting (diarization) mode.
 

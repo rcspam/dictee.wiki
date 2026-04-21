@@ -162,9 +162,20 @@ dictee ships **curated defaults** for 7 languages:
 
 ## Voice commands
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/voice-command-icon.svg" alt="Voice commands" width="80">
-</p>
+```mermaid
+flowchart LR
+    A["🎙 Spoken"] --> B{"Regex match?"}
+    B -- "virgule" --> C1[","]
+    B -- "à la ligne" --> C2["\\n"]
+    B -- "point d'interrogation" --> C3["?"]
+    B -- "new line" --> C4["\\n"]
+    B -- "no match" --> D["Keep word"]
+    C1 --> E["📝 Output"]
+    C2 --> E
+    C3 --> E
+    C4 --> E
+    D --> E
+```
 
 Voice commands are a major use-case for rules. Examples from the default FR set:
 

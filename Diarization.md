@@ -111,11 +111,20 @@ The binary is **compiled** in RC1 (present in `src/bin/transcribe_diarize_batch.
 
 ## Meeting mode (UI)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/team-meeting-icon.svg" alt="Team meeting" width="96">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/group-chat-icon.svg" alt="Group chat" width="96">
-</p>
+```mermaid
+flowchart TB
+    A["🎙 Audio (N speakers)"] --> B["Sortformer<br/>(streaming, 10s chunks)"]
+    B --> C1["Speaker 1 timestamps"]
+    B --> C2["Speaker 2 timestamps"]
+    B --> C3["Speaker 3 timestamps"]
+    B --> C4["Speaker 4 timestamps"]
+    C1 --> D["Parakeet-TDT<br/>(transcription)"]
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    D --> E["Merge by timestamps"]
+    E --> F["Speaker 1: text<br/>Speaker 2: text<br/>Speaker 3: text"]
+```
 
 The easiest way to trigger diarization is the **Meeting toggle** in the plasmoid or tray:
 

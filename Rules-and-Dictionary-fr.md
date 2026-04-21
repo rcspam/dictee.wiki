@@ -162,9 +162,20 @@ dictée fournit des **valeurs par défaut curées** pour 7 langues :
 
 ## Commandes vocales
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/voice-command-icon.svg" alt="Commandes vocales" width="80">
-</p>
+```mermaid
+flowchart LR
+    A["🎙 Parlé"] --> B{"Règle regex ?"}
+    B -- "virgule" --> C1[","]
+    B -- "à la ligne" --> C2["\\n"]
+    B -- "point d'interrogation" --> C3["?"]
+    B -- "new line" --> C4["\\n"]
+    B -- "pas de match" --> D["Garde le mot"]
+    C1 --> E["📝 Sortie"]
+    C2 --> E
+    C3 --> E
+    C4 --> E
+    D --> E
+```
 
 Les commandes vocales sont un cas d'usage majeur des règles. Exemples du set FR par défaut :
 

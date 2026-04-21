@@ -111,11 +111,20 @@ Le binaire est **compilé** en RC1 (présent dans `src/bin/transcribe_diarize_ba
 
 ## Mode Meeting (UI)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/team-meeting-icon.svg" alt="Réunion d'équipe" width="96">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/group-chat-icon.svg" alt="Conversation de groupe" width="96">
-</p>
+```mermaid
+flowchart TB
+    A["🎙 Audio (N locuteurs)"] --> B["Sortformer<br/>(streaming, chunks 10s)"]
+    B --> C1["Timestamps Speaker 1"]
+    B --> C2["Timestamps Speaker 2"]
+    B --> C3["Timestamps Speaker 3"]
+    B --> C4["Timestamps Speaker 4"]
+    C1 --> D["Parakeet-TDT<br/>(transcription)"]
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    D --> E["Fusion par timestamps"]
+    E --> F["Speaker 1 : texte<br/>Speaker 2 : texte<br/>Speaker 3 : texte"]
+```
 
 La façon la plus simple de déclencher la diarisation est le toggle **Meeting** dans le plasmoid ou le tray :
 
