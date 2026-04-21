@@ -6,6 +6,10 @@ dictee supports **5 translation backends**, from fully offline (Canary, LibreTra
 
 Choosing a translation backend is a trade-off between **privacy** (offline vs cloud), **language coverage** (4 to 130+), **quality** (LLM vs statistical MT), and **hardware cost** (CPU vs GPU vs external API). This page compares the five options and helps you pick the right one.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate-backends-loop.gif" alt="Translation tab cycling through Google, Bing, LibreTranslate and Ollama backends" width="800">
+</p>
+
 ## Table of Contents
 - [Backend comparison](#backend-comparison)
 - [Privacy matrix](#privacy-matrix)
@@ -180,7 +184,7 @@ Full setup guide: [Ollama-Setup](Ollama-Setup).
 ## Google Translate
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/vm-translation.png" alt="Setup — Google Translate backend (default)" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_google.png" alt="Setup — Google Translate backend (default)" width="720">
 </p>
 
 Google Translate is accessed via the `trans` command-line tool (package `translate-shell`). No API key needed — uses the public web endpoint.
@@ -200,6 +204,10 @@ dictee-switch-backend translate google
 ---
 
 ## Bing Translator
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_bing.png" alt="Setup — Bing Translator backend" width="720">
+</p>
 
 Same `translate-shell` tool, different backend:
 
