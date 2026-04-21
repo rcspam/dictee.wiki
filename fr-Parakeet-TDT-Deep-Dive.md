@@ -227,7 +227,19 @@ Une fonctionnalité de **hotword boosting** est planifiée pour la v1.4 : la cap
 
 **Approche** : shallow fusion sur les logits TDT au moment du décodage. Un trie de préfixes construit depuis les hotwords fournis par l'utilisateur ajoute un bonus de logit configurable quand le décodeur est sur le point d'émettre une séquence de tokens correspondante.
 
-**Pourquoi Parakeet seul (pas Canary/Whisper)** : l'implémentation Rust Parakeet a accès aux logits bruts en cours de décodage. Canary et Whisper passent par CTranslate2 ou des graphes ONNX opaques qui n'exposent pas le hook nécessaire.
+**Comment ça marche en clair** : pendant le décodage, l'ASR calcule un score (logit) pour chaque token du vocabulaire à chaque étape — le token avec le score le plus élevé gagne. Avec les hotwords, on ajoute un **bonus** à certains tokens spécifiques (p. ex. `Raphaël`, `SDK`, `RTX 4070`) pour que le modèle les préfère même quand leur score naturel était légèrement inférieur à celui d'un faux ami phonétique.
+
+**Faisabilité par backend** :
+
+| Backend | Implémentation | Hotwords faisables ? |
+|---------|----------------|----------------------|
+| **Parakeet-TDT** | Décodeur transducer Rust maison dans dictée | ✅ Simple — interception des logits dans la boucle joint-network |
+| **Canary** | Décodeur AED Rust maison dans dictée | ⚠ Techniquement possible mais 1,5–2× l'effort (AED utilise attention + contexte prompt avec tokens spéciaux lang/task — le hook est plus complexe) |
+| **Whisper** (faster-whisper) | Runtime C++ CTranslate2 | ❌ API haut niveau seulement, pas de hook public pour le boosting |
+| **Vosk** | Runtime C++ Kaldi | ❌ Pas d'API publique pour hotwords logit-level |
+| **Nemotron** | Décodeur transducer Rust maison dans dictée | ✅ Même pattern que Parakeet (planifié plus tard si besoin) |
+
+**Pourquoi v1.4 cible Parakeet seul** : meilleur ratio effort/valeur (~4-5 jours de dev Rust pour 25 langues, vs +50 % d'effort pour les 4 langues de Canary, vs architecture bloquée pour Whisper/Vosk).
 
 **Garde-fous WER** : la fonctionnalité inclura un mode "cold" (sans biais) vs "hot", avec tests de régression WER pour prévenir le sur-biais. Impact estimé : +5–10 % de précision sur vocabulaire personnalisé, pas de régression sur parole générale.
 
