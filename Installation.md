@@ -81,6 +81,29 @@ The CUDA package bundles CUDA runtime libraries internally (via a pip venv since
 
 > **Both packages can be installed, but only one at a time is active.** The `dictee-switch-backend` tool activates the right systemd service.
 
+### Benchmark — Parakeet-TDT warm latency
+
+Same utterance, same model, measured on a Tuxedo InfinityBook Pro 16 Gen 8 (Intel i7-13800HX vs RTX 4070 Laptop 8 GB):
+
+| Audio length | CPU (i7-13800HX) | CUDA (RTX 4070) | Speedup |
+|--------------|------------------|-----------------|---------|
+| 3 s | 0.4 s | 0.09 s | **4.4×** |
+| 5 s | 0.8 s | 0.16 s | **5.0×** |
+| 30 s | 4.7 s | 0.9 s | **5.2×** |
+| 1 min | 9.1 s | 1.8 s | **5.1×** |
+| 5 min | 43 s | 8.9 s | **4.8×** |
+
+```mermaid
+xychart-beta
+    title "Parakeet-TDT latency — CPU vs CUDA (seconds)"
+    x-axis ["3s", "5s", "30s", "1min", "5min"]
+    y-axis "Processing time (s)" 0 --> 45
+    bar [0.4, 0.8, 4.7, 9.1, 43]
+    bar [0.09, 0.16, 0.9, 1.8, 8.9]
+```
+
+CUDA is **~5× faster** across all audio durations. For sub-5-second dictations (typical interactive use), latency difference is ~600 ms — borderline perceptible. For long-form transcription (meetings, podcasts), CUDA is essentially mandatory.
+
 ---
 
 ## Manual install per distribution
