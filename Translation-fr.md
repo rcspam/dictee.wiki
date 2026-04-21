@@ -29,7 +29,7 @@ Choisir un backend de traduction est un compromis entre **confidentialité** (of
 
 | Backend | Offline | Langues | Latence | Qualité | Matériel |
 |---------|---------|---------|---------|---------|----------|
-| **Canary-1B** | ✅ | 4 (EN/DE/ES/FR) | Intégré à l'ASR | Excellente | GPU requis |
+| **Canary-1B** | ✅ | 25 ↔ EN (48 paires) | Intégré à l'ASR | Excellente | GPU requis |
 | **LibreTranslate** | ✅ | 30+ | 0,1–0,3 s | Bonne | CPU (modèle 1 Go) |
 | **Ollama (Gemma 3 4B)** | ✅ | Toutes (LLM) | 2–3 s | Excellente | GPU recommandé |
 | **Google Translate** | ❌ | 130+ | 0,2–0,7 s | Excellente | Aucun (via `trans`) |
@@ -59,14 +59,16 @@ Pour les dictées contenant des informations sensibles (identifiants, données m
 
 Canary-1B v2 transcrit et traduit en une **seule passe forward** — la traduction n'est pas un réseau séparé, c'est le même décodeur re-prompté avec un token de langue cible.
 
-**Paires supportées :**
+**Paires supportées :** 25 langues européennes ↔ **anglais** (48 paires : 24 → EN + EN → 24).
 
-| Source | Cibles |
-|--------|--------|
-| `en` | `de`, `es`, `fr` |
-| `de` | `en`, `es`, `fr` |
-| `es` | `en`, `de`, `fr` |
-| `fr` | `en`, `de`, `es` |
+| Direction | Langues |
+|-----------|---------|
+| X → EN | chacune des 24 langues non-anglaises supportées → anglais |
+| EN → X | anglais → chacune des 24 langues non-anglaises supportées |
+
+Set supporté (mêmes 25 que Parakeet) : EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, NO.
+
+> **Note :** les paires non-anglaises (p. ex. FR → DE) ne sont pas supportées en une passe. Utilisez Ollama ou LibreTranslate si vous avez besoin de paires de langues arbitraires.
 
 **Configuration :**
 
@@ -80,7 +82,7 @@ DICTEE_LANG_SOURCE=fr DICTEE_LANG_TARGET=en dictee --translate
 
 **Compromis :**
 - Meilleure qualité de traduction parmi les options offline
-- Seulement 4 × 3 paires de langues
+- Hub anglais uniquement : les paires non-anglaises nécessitent une traduction en deux étapes (FR → EN → DE)
 - Nécessite ~5 Go VRAM (GPU seul — CPU impraticable)
 
 ---
@@ -242,7 +244,7 @@ Valeurs par défaut :
 
 Configuration persistante : mettez les exports dans `~/.config/dictee.conf` ou configurez via **Setup Wizard → Traduction → Langue cible**.
 
-Les langues cibles supportées dépendent du backend : Canary = 4, LibreTranslate = 30+, Ollama = toutes, Google/Bing = 100+. L'assistant affiche la liste dynamique depuis `dictee-translate-langs <backend>`.
+Les langues cibles supportées dépendent du backend : Canary = 25 (mais seulement ↔ EN, 48 paires), LibreTranslate = 30+, Ollama = toutes, Google/Bing = 100+. L'assistant affiche la liste dynamique depuis `dictee-translate-langs <backend>`.
 
 ---
 

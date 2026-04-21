@@ -28,7 +28,7 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 | Backend | Languages | Model size | Warm latency (GPU) | Warm latency (CPU) | Punctuation | Translation | Streaming |
 |---------|-----------|------------|---------------------|----------------------|-------------|-------------|-----------|
 | **Parakeet-TDT 0.6B v3** | 25 | ~2.5 GB | ~0.16 s | ~0.8 s | ✅ Native | ❌ | ⚠ File-only |
-| **Canary-1B v2** | 4 (EN/ES/FR/DE) | ~5 GB | ~0.7 s | Impractical | ✅ Native | ✅ Built-in | ❌ |
+| **Canary-1B v2** | 25 | ~5 GB | ~0.7 s | Impractical | ✅ Native | ✅ Built-in (48 pairs ↔ EN) | ❌ |
 | **faster-whisper** | 99 | 500 MB–3 GB | ~0.3 s | ~0.5 s | ✅ Native | ⚠ EN only (via task=translate) | ❌ |
 | **Vosk** | 20+ | 50 MB–1.5 GB | N/A | ~1.5 s | ❌ Optional model | ❌ | ✅ Native |
 
@@ -41,7 +41,7 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 | Situation | Recommended backend |
 |-----------|---------------------|
 | **Default daily dictation (FR/EN/DE/ES/IT/PT/RU/UK + 17 more)** | **Parakeet-TDT** |
-| **Need translation as part of transcription** | **Canary-1B** (EN↔DE/ES/FR only) |
+| **Need translation as part of transcription** | **Canary-1B** (25 langs ↔ English) |
 | **Exotic languages (Japanese, Arabic, Chinese, Hindi…)** | **faster-whisper** (99 langs) |
 | **Minimal resources (no GPU, 1 GB RAM, Raspberry Pi…)** | **Vosk** |
 | **Streaming / live subtitles** | **Vosk** (only native streaming) |
@@ -75,15 +75,16 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 **NVIDIA Canary-1B v2** is an attention-encoder-decoder (AED) model that transcribes **and translates** in a single pass.
 
 **Highlights:**
-- Best-in-class accuracy on the 4 supported languages (EN, ES, FR, DE)
-- Built-in translation pairs: any of the 4 → any of the other 3
+- 25 European languages supported (same set as Parakeet: EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, NO)
+- Built-in translation: each of the 25 ↔ English = **48 pairs** (no non-English pairs like FR→DE)
+- Best-in-class accuracy on supported languages
 - Native punctuation and capitalization
 - Decoder-context aware (prompt tokens for source language + target)
 
 **Trade-offs:**
 - Requires a GPU in practice (CPU inference is impractically slow)
 - 5 GB VRAM minimum
-- Only 4 languages
+- Translation hub is English (for FR→DE you'd need FR→EN then EN→DE)
 - No streaming
 
 **CLI example:**

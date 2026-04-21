@@ -28,7 +28,7 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 | Backend | Langues | Taille | Latence chaude (GPU) | Latence chaude (CPU) | Ponctuation | Traduction | Streaming |
 |---------|---------|--------|-----------------------|-----------------------|-------------|------------|-----------|
 | **Parakeet-TDT 0.6B v3** | 25 | ~2,5 Go | ~0,16 s | ~0,8 s | ✅ Native | ❌ | ⚠ Fichier seul |
-| **Canary-1B v2** | 4 (EN/ES/FR/DE) | ~5 Go | ~0,7 s | Impraticable | ✅ Native | ✅ Intégrée | ❌ |
+| **Canary-1B v2** | 25 | ~5 Go | ~0,7 s | Impraticable | ✅ Native | ✅ Intégrée (48 paires ↔ EN) | ❌ |
 | **faster-whisper** | 99 | 500 Mo–3 Go | ~0,3 s | ~0,5 s | ✅ Native | ⚠ EN seul (via task=translate) | ❌ |
 | **Vosk** | 20+ | 50 Mo–1,5 Go | N/A | ~1,5 s | ❌ Modèle optionnel | ❌ | ✅ Natif |
 
@@ -41,7 +41,7 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 | Situation | Backend recommandé |
 |-----------|---------------------|
 | **Dictée quotidienne par défaut (FR/EN/DE/ES/IT/PT/RU/UK + 17 autres)** | **Parakeet-TDT** |
-| **Besoin de traduction intégrée à la transcription** | **Canary-1B** (EN↔DE/ES/FR seulement) |
+| **Besoin de traduction intégrée à la transcription** | **Canary-1B** (25 langues ↔ anglais) |
 | **Langues exotiques (japonais, arabe, chinois, hindi…)** | **faster-whisper** (99 langues) |
 | **Ressources minimales (sans GPU, 1 Go RAM, Raspberry Pi…)** | **Vosk** |
 | **Streaming / sous-titres en direct** | **Vosk** (seul streaming natif) |
@@ -75,15 +75,16 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 **NVIDIA Canary-1B v2** est un modèle attention-encoder-decoder (AED) qui transcrit **et traduit** en une seule passe.
 
 **Points forts :**
-- Précision leader sur les 4 langues supportées (EN, ES, FR, DE)
-- Paires de traduction intégrées : chacune des 4 → chacune des 3 autres
+- 25 langues européennes supportées (même set que Parakeet : EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, NO)
+- Traduction intégrée : chacune des 25 ↔ anglais = **48 paires** (pas de paires non-anglaises comme FR→DE)
+- Précision leader sur les langues supportées
 - Ponctuation et capitalisation natives
 - Context-aware du décodeur (tokens de prompt pour langue source + cible)
 
 **Compromis :**
 - Nécessite un GPU en pratique (inférence CPU impraticablement lente)
 - 5 Go VRAM minimum
-- Seulement 4 langues
+- Le hub de traduction est l'anglais (pour FR→DE il faut faire FR→EN puis EN→DE)
 - Pas de streaming
 
 **Exemple CLI :**

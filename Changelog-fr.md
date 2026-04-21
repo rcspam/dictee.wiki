@@ -89,7 +89,7 @@ Sortie **2025-12**. Refonte majeure des backends.
 
 **Fonctionnalités :**
 - **4 backends ASR** unifiés (Parakeet, Canary, Whisper, Vosk)
-- **Canary-1B v2** avec traduction intégrée (EN/ES/FR/DE)
+- **Canary-1B v2** avec traduction intégrée (25 langues européennes ↔ EN, 48 paires)
 - **Pipeline post-traitement** formalisé en 12 étapes
 - **Changement backend rapide** via `dictee-switch-backend`
 - **Assistant premier lancement** (était optionnel avant)

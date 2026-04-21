@@ -29,7 +29,7 @@ Choosing a translation backend is a trade-off between **privacy** (offline vs cl
 
 | Backend | Offline | Languages | Latency | Quality | Hardware |
 |---------|---------|-----------|---------|---------|----------|
-| **Canary-1B** | ✅ | 4 (EN/DE/ES/FR pairs) | Built-in with ASR | Excellent | GPU required |
+| **Canary-1B** | ✅ | 25 ↔ EN (48 pairs) | Built-in with ASR | Excellent | GPU required |
 | **LibreTranslate** | ✅ | 30+ | 0.1–0.3 s | Good | CPU (1 GB model) |
 | **Ollama (Gemma 3 4B)** | ✅ | Any (LLM) | 2–3 s | Excellent | GPU recommended |
 | **Google Translate** | ❌ | 130+ | 0.2–0.7 s | Excellent | None (via `trans`) |
@@ -59,14 +59,16 @@ For dictations containing sensitive information (credentials, medical data, comp
 
 Canary-1B v2 transcribes and translates in a **single forward pass** — the translation is not a separate network, it's the same decoder re-prompted with a target-language token.
 
-**Supported pairs:**
+**Supported pairs:** 25 European languages ↔ **English** (48 pairs: 24 → EN + EN → 24).
 
-| Source | Targets |
-|--------|---------|
-| `en` | `de`, `es`, `fr` |
-| `de` | `en`, `es`, `fr` |
-| `es` | `en`, `de`, `fr` |
-| `fr` | `en`, `de`, `es` |
+| Direction | Languages |
+|-----------|-----------|
+| X → EN | any of the 24 non-English supported languages → English |
+| EN → X | English → any of the 24 non-English supported languages |
+
+Supported set (same 25 as Parakeet): EN, FR, DE, ES, IT, PT, NL, UK, RU, PL, CS, SK, SL, HR, BG, RO, HU, EL, ET, LV, LT, FI, SV, DA, NO.
+
+> **Note:** non-English pairs (e.g., FR → DE) are not supported in a single pass. Use Ollama or LibreTranslate if you need arbitrary language pairs.
 
 **Setup:**
 
@@ -80,7 +82,7 @@ DICTEE_LANG_SOURCE=fr DICTEE_LANG_TARGET=en dictee --translate
 
 **Trade-offs:**
 - Best translation quality of all offline options
-- Only 4 × 3 language pairs
+- English-hub only: non-English pairs need a two-step translation (FR → EN → DE)
 - Requires ~5 GB VRAM (GPU only — CPU inference impractical)
 
 ---
@@ -242,7 +244,7 @@ Defaults:
 
 Persistent setup: put the exports in `~/.config/dictee.conf` or configure via **Setup Wizard → Translation → Target language**.
 
-Supported target languages depend on the backend: Canary = 4, LibreTranslate = 30+, Ollama = any, Google/Bing = 100+. The setup wizard shows the dynamic list from `dictee-translate-langs <backend>`.
+Supported target languages depend on the backend: Canary = 25 (but only ↔ EN, 48 pairs), LibreTranslate = 30+, Ollama = any, Google/Bing = 100+. The setup wizard shows the dynamic list from `dictee-translate-langs <backend>`.
 
 ---
 
