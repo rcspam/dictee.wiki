@@ -6,6 +6,10 @@ La **correction LLM** utilise une instance [Ollama](fr-Ollama-Setup) locale pour
 
 dictée vous laisse choisir **où tourne le LLM** dans le pipeline en 12 étapes : **first** (avant les règles regex, ASR brut en entrée), **last** (après tout, polish final), ou **hybrid** (aux deux positions). Chaque position a des compromis différents sur qualité, latence et risque d'hallucination.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/Dictee-LLM-1.3.gif" alt="Onglet correction LLM : toggle, sélecteur de position, choix du modèle" width="900">
+</p>
+
 ## Table des matières
 - [Quand activer la correction LLM](#quand-activer-la-correction-llm)
 - [Position : first / last / hybrid](#position)

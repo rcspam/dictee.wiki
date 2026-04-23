@@ -6,6 +6,10 @@
 
 dictee lets you choose **where the LLM runs** in the 12-step pipeline: **first** (before regex rules, raw ASR as input), **last** (after everything, final polish), or **hybrid** (both positions). Each position has different trade-offs on quality, latency, and hallucination risk.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/Dictee-LLM-1.3.gif" alt="LLM correction tab: toggle, position selector, model picker" width="900">
+</p>
+
 ## Table of Contents
 - [When to enable LLM correction](#when-to-enable-llm-correction)
 - [Position: first / last / hybrid](#position)
