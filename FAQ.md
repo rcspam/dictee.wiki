@@ -38,6 +38,7 @@ Design decisions, scope, and comparisons. For step-by-step fixes, see [Troublesh
 
 ## Design
 
+<a id="why-rust"></a>
 ### Why Rust?
 
 The ASR engine (Parakeet, Canary, Sortformer, Nemotron) runs in **Rust via ONNX Runtime**. Three reasons:
@@ -48,12 +49,14 @@ The ASR engine (Parakeet, Canary, Sortformer, Nemotron) runs in **Rust via ONNX 
 
 The UI (setup wizard, tray) remains in Python + PyQt6 because GUI iteration speed matters more there than latency.
 
+<a id="why-not-whisper-streaming"></a>
 ### Why not Whisper streaming?
 
 Whisper is an **encoder-decoder** model. The encoder needs the full utterance (in 30-second chunks) before the decoder can emit tokens. Various projects approximate streaming by sliding a window and re-running the encoder every ~1 s — this wastes GPU and produces jitter.
 
 dictee's approach: use **Parakeet-TDT** (transducer, emits tokens incrementally without re-running the encoder) as the default, and reserve Whisper for its strength — wide language coverage on batch transcription where latency doesn't matter.
 
+<a id="why-not-vosk-streaming"></a>
 ### Why not Vosk for streaming?
 
 Vosk **does** stream natively. It's shipped as a backend exactly for that reason. Trade-offs:
@@ -64,6 +67,7 @@ Vosk **does** stream natively. It's shipped as a backend exactly for that reason
 
 If you need **truly live transcription** with text appearing as you speak, Vosk is the only option. The default Parakeet-TDT flow transcribes after you stop speaking (toggle / push-to-talk style) which most users find more comfortable.
 
+<a id="why-onnx-not-pytorch"></a>
 ### Why ONNX, not PyTorch?
 
 - **Deployment simplicity**: a compiled ONNX graph doesn't need Python + torch + CUDA toolkit installed
@@ -73,6 +77,7 @@ If you need **truly live transcription** with text appearing as you speak, Vosk 
 
 The trade-off: harder to debug edge cases, no autograd for custom fine-tuning. For inference-only shipping, ONNX wins.
 
+<a id="why-parakeet"></a>
 ### Why NeMo Parakeet?
 
 NVIDIA's NeMo Parakeet family combines four properties no other open model has all of:
@@ -88,6 +93,7 @@ Alternatives like **Parakeet-CTC** (same encoder, CTC decoder) are faster but do
 
 ## Features
 
+<a id="fully-offline"></a>
 ### Is dictee fully offline?
 
 **By default, yes** — with Parakeet, Canary, faster-whisper, or Vosk, all inference is local.
@@ -98,6 +104,7 @@ You opt into network only if you pick:
 
 Audio **never** leaves your machine in any configuration.
 
+<a id="multiple-backends"></a>
 ### Can I run multiple ASR backends at the same time?
 
 No. Systemd service unit files include `Conflicts=` directives — only one of `dictee.service` / `dictee-canary.service` / `dictee-whisper.service` / `dictee-vosk.service` can be active at a time.
@@ -106,12 +113,14 @@ Reason: each backend binds to the same Unix socket. Running two would conflict.
 
 **Switching** is instant (no service restart latency), so you can alternate in the middle of a session.
 
+<a id="wayland"></a>
 ### Wayland?
 
 Yes, fully supported. dictee uses `dotool` to simulate keyboard input, which works on Wayland (unlike `xdotool`). Notifications, plasmoid, and tray all work natively on Wayland compositors.
 
 Tested: KDE Plasma 6 Wayland, GNOME 45+ Wayland, Sway, Hyprland.
 
+<a id="flatpak-snap"></a>
 ### Flatpak / Snap?
 
 Not yet. Packaging challenges:
@@ -127,6 +136,7 @@ These are solvable (portals exist for input simulation, Flatpak has NVIDIA exten
 
 ## Multi-user / security
 
+<a id="multi-user"></a>
 ### Multi-user safe?
 
 **Yes, since v1.3.0-beta1.** State files in `/dev/shm` are namespaced by UID:
@@ -138,12 +148,14 @@ These are solvable (portals exist for input simulation, Flatpak has NVIDIA exten
 
 Two users on the same machine can dictate in parallel without interference.
 
+<a id="llm-cloud"></a>
 ### Does LLM correction send text to the cloud?
 
 **No** — LLM correction uses your **local** Ollama instance (`http://localhost:11434` by default). The text never leaves your machine.
 
 Exception: if you point `DICTEE_OLLAMA_HOST` at a remote Ollama server, text goes over your LAN. But that's an explicit user choice.
 
+<a id="model-telemetry"></a>
 ### Does the ASR model phone home?
 
 **No.** ONNX models are static files. They do not execute arbitrary code and have no network access. The model weights you download from HuggingFace are cryptographically signed by NVIDIA/NeMo.
@@ -160,6 +172,7 @@ Nothing else.
 
 ## Comparison
 
+<a id="vs-nerd-dictation"></a>
 ### vs nerd-dictation
 
 [nerd-dictation](https://github.com/ideasman42/nerd-dictation) is a Vosk-based dictation tool with an elegant CLI.
@@ -176,6 +189,7 @@ Nothing else.
 **Pick nerd-dictation if:** you want a minimal Python-only setup with no desktop integration.
 **Pick dictee if:** you want a full dictation suite with GUI and modern models.
 
+<a id="vs-talon"></a>
 ### vs Talon
 
 [Talon](https://talonvoice.com/) is a proprietary voice control suite with excellent scripting.
@@ -191,6 +205,7 @@ Nothing else.
 **Pick Talon if:** you need voice control for navigation / mouse / complex scripting.
 **Pick dictee if:** you need open-source dictation in many languages.
 
+<a id="vs-whispercpp"></a>
 ### vs Whisper.cpp
 
 [Whisper.cpp](https://github.com/ggerganov/whisper.cpp) is a C++ Whisper runtime. dictee uses faster-whisper (CTranslate2) which is another Whisper runtime.
@@ -205,6 +220,7 @@ Both produce comparable Whisper output. Whisper.cpp is faster on CPU for some co
 
 ## Hardware
 
+<a id="minimum-hardware"></a>
 ### Minimum hardware?
 
 **Anything that runs modern Linux with a microphone.** Specifically:
@@ -216,6 +232,7 @@ Both produce comparable Whisper output. Whisper.cpp is faster on CPU for some co
 
 Tested minimum: Raspberry Pi 4 (4 GB RAM) with Vosk, ~2 s latency per utterance.
 
+<a id="amd-intel-gpus"></a>
 ### AMD / Intel GPUs?
 
 Not currently. dictee uses the CUDA execution provider of ONNX Runtime. Experimental providers exist for ROCm (AMD) and OpenVINO (Intel) but:
@@ -226,6 +243,7 @@ Not currently. dictee uses the CUDA execution provider of ONNX Runtime. Experime
 
 **AMD/Intel GPU users should use the CPU variant** — expect ~1 s warm latency for 5-second utterances.
 
+<a id="apple-silicon"></a>
 ### Apple Silicon?
 
 Via Asahi Linux: CPU-only. ONNX Runtime has a CoreML provider but Asahi doesn't expose it to Linux userspace.

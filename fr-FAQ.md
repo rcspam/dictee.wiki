@@ -38,6 +38,7 @@ Décisions de design, périmètre, et comparaisons. Pour des fixes pas-à-pas, v
 
 ## Design
 
+<a id="pourquoi-rust"></a>
 ### Pourquoi Rust ?
 
 Le moteur ASR (Parakeet, Canary, Sortformer, Nemotron) tourne en **Rust via ONNX Runtime**. Trois raisons :
@@ -48,12 +49,14 @@ Le moteur ASR (Parakeet, Canary, Sortformer, Nemotron) tourne en **Rust via ONNX
 
 L'UI (assistant de configuration, tray) reste en Python + PyQt6 car la vitesse d'itération GUI compte plus que la latence là.
 
+<a id="pourquoi-pas-de-whisper-streaming"></a>
 ### Pourquoi pas de Whisper streaming ?
 
 Whisper est un modèle **encoder-decoder**. L'encodeur a besoin de l'utterance complète (en chunks de 30 secondes) avant que le décodeur puisse émettre des tokens. Plusieurs projets approximent le streaming en faisant glisser une fenêtre et ré-exécutant l'encodeur toutes les ~1 s — ça gâche du GPU et produit du jitter.
 
 L'approche dictée : utiliser **Parakeet-TDT** (transducer, émet des tokens incrémentalement sans ré-exécuter l'encodeur) par défaut, et réserver Whisper pour sa force — large couverture linguistique sur transcription batch où la latence n'importe pas.
 
+<a id="pourquoi-pas-vosk-streaming"></a>
 ### Pourquoi pas Vosk pour le streaming ?
 
 Vosk **streame** nativement. Il est livré comme backend précisément pour cette raison. Compromis :
@@ -64,6 +67,7 @@ Vosk **streame** nativement. Il est livré comme backend précisément pour cett
 
 Si vous avez besoin de **transcription vraiment en direct** avec du texte qui apparaît en parlant, Vosk est la seule option. Le flux Parakeet-TDT par défaut transcrit après que vous ayez arrêté de parler (toggle / style push-to-talk) ce que la plupart des utilisateurs trouvent plus confortable.
 
+<a id="pourquoi-onnx-pas-pytorch"></a>
 ### Pourquoi ONNX, pas PyTorch ?
 
 - **Simplicité de déploiement** : un graphe ONNX compilé n'a pas besoin que Python + torch + CUDA toolkit soient installés
@@ -73,6 +77,7 @@ Si vous avez besoin de **transcription vraiment en direct** avec du texte qui ap
 
 Le compromis : plus difficile à déboguer les cas limites, pas d'autograd pour du fine-tuning custom. Pour du shipping inference-only, ONNX gagne.
 
+<a id="pourquoi-parakeet"></a>
 ### Pourquoi NeMo Parakeet ?
 
 La famille NeMo Parakeet de NVIDIA combine quatre propriétés qu'aucun autre modèle ouvert n'a toutes :
@@ -88,6 +93,7 @@ Les alternatives comme **Parakeet-CTC** (même encodeur, décodeur CTC) sont plu
 
 ## Fonctionnalités
 
+<a id="totalement-offline"></a>
 ### Totalement offline ?
 
 **Par défaut, oui** — avec Parakeet, Canary, faster-whisper ou Vosk, toute l'inférence est locale.
@@ -98,6 +104,7 @@ Vous choisissez le réseau seulement si vous prenez :
 
 L'audio **ne** quitte **jamais** votre machine dans aucune configuration.
 
+<a id="multiple-backends"></a>
 ### Puis-je faire tourner plusieurs backends ASR en même temps ?
 
 Non. Les fichiers d'unités systemd incluent des directives `Conflicts=` — un seul de `dictee.service` / `dictee-canary.service` / `dictee-whisper.service` / `dictee-vosk.service` peut être actif à la fois.
@@ -106,12 +113,14 @@ Raison : chaque backend se bind sur le même socket Unix. En lancer deux serait 
 
 **Le changement** est instantané (pas de latence de redémarrage service), vous pouvez donc alterner au milieu d'une session.
 
+<a id="wayland"></a>
 ### Wayland ?
 
 Oui, entièrement supporté. dictée utilise `dotool` pour simuler l'entrée clavier, ce qui marche sur Wayland (contrairement à `xdotool`). Notifications, plasmoid et tray marchent tous nativement sur les compositeurs Wayland.
 
 Testé : KDE Plasma 6 Wayland, GNOME 45+ Wayland, Sway, Hyprland.
 
+<a id="flatpak-snap"></a>
 ### Flatpak / Snap ?
 
 Pas encore. Défis de packaging :
@@ -127,6 +136,7 @@ Résolvables (les portals existent pour la simulation d'entrée, Flatpak a des e
 
 ## Multi-utilisateur / sécurité
 
+<a id="multi-utilisateur"></a>
 ### Multi-utilisateur ?
 
 **Oui, depuis v1.3.0-beta1.** Les fichiers d'état dans `/dev/shm` sont namespaces par UID :
@@ -138,12 +148,14 @@ Résolvables (les portals existent pour la simulation d'entrée, Flatpak a des e
 
 Deux utilisateurs sur la même machine peuvent dicter en parallèle sans interférence.
 
+<a id="llm-cloud"></a>
 ### La correction LLM envoie-t-elle du texte au cloud ?
 
 **Non** — la correction LLM utilise votre instance Ollama **locale** (`http://localhost:11434` par défaut). Le texte ne quitte jamais votre machine.
 
 Exception : si vous pointez `DICTEE_OLLAMA_HOST` vers un serveur Ollama distant, le texte va sur votre LAN. Mais c'est un choix utilisateur explicite.
 
+<a id="télémétrie-modèle"></a>
 ### Le modèle ASR phone home ?
 
 **Non.** Les modèles ONNX sont des fichiers statiques. Ils n'exécutent pas de code arbitraire et n'ont pas d'accès réseau. Les poids de modèles que vous téléchargez depuis HuggingFace sont signés cryptographiquement par NVIDIA/NeMo.
@@ -160,6 +172,7 @@ Rien d'autre.
 
 ## Comparaison
 
+<a id="vs-nerd-dictation"></a>
 ### vs nerd-dictation
 
 [nerd-dictation](https://github.com/ideasman42/nerd-dictation) est un outil de dictée basé Vosk avec une CLI élégante.
@@ -176,6 +189,7 @@ Rien d'autre.
 **Prendre nerd-dictation si :** vous voulez un setup Python-only minimal sans intégration bureau.
 **Prendre dictée si :** vous voulez une suite de dictée complète avec GUI et modèles modernes.
 
+<a id="vs-talon"></a>
 ### vs Talon
 
 [Talon](https://talonvoice.com/) est une suite propriétaire de contrôle vocal avec excellent scripting.
@@ -191,6 +205,7 @@ Rien d'autre.
 **Prendre Talon si :** vous avez besoin de contrôle vocal pour navigation / souris / scripting complexe.
 **Prendre dictée si :** vous avez besoin de dictée open-source dans plusieurs langues.
 
+<a id="vs-whispercpp"></a>
 ### vs Whisper.cpp
 
 [Whisper.cpp](https://github.com/ggerganov/whisper.cpp) est un runtime Whisper C++. dictée utilise faster-whisper (CTranslate2) qui est un autre runtime Whisper.
@@ -205,6 +220,7 @@ Les deux produisent une sortie Whisper comparable. Whisper.cpp est plus rapide s
 
 ## Matériel
 
+<a id="matériel-minimum"></a>
 ### Matériel minimum ?
 
 **N'importe quoi qui fait tourner un Linux moderne avec un microphone.** Spécifiquement :
@@ -216,6 +232,7 @@ Les deux produisent une sortie Whisper comparable. Whisper.cpp est plus rapide s
 
 Minimum testé : Raspberry Pi 4 (4 Go RAM) avec Vosk, ~2 s de latence par utterance.
 
+<a id="gpu-amd-intel"></a>
 ### GPU AMD / Intel ?
 
 Pas actuellement. dictée utilise l'execution provider CUDA d'ONNX Runtime. Des providers expérimentaux existent pour ROCm (AMD) et OpenVINO (Intel) mais :
@@ -226,6 +243,7 @@ Pas actuellement. dictée utilise l'execution provider CUDA d'ONNX Runtime. Des 
 
 **Les utilisateurs GPU AMD/Intel devraient utiliser la variante CPU** — attendez-vous à ~1 s de latence chaude pour utterances de 5 s.
 
+<a id="apple-silicon"></a>
 ### Apple Silicon ?
 
 Via Asahi Linux : CPU seul. ONNX Runtime a un provider CoreML mais Asahi ne l'expose pas au user-space Linux.
