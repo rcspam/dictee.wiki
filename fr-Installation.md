@@ -213,12 +213,30 @@ systemctl --user status dictee
 dictee-switch-backend status
 # → ASR: parakeet (dictee.service, active)
 # → Translate: google (trans)
-
-# Déclencher une transcription de test (micro requis)
-dictee
 ```
 
-Si le premier lancement de `dictee` déclenche l'assistant de configuration, complétez-le pour télécharger le modèle Parakeet-TDT (~2,5 Go) et associer votre raccourci clavier.
+## Lancer la configuration
+
+dictée ne s'ouvre pas automatiquement à l'installation. L'étape suivante est de lancer **`dictee-setup`** — au premier lancement, l'**[assistant de configuration](fr-Setup-Wizard)** guidé s'ouvre et vous fait passer en revue backend ASR, raccourcis, traduction, microphone, etc., puis écrit `~/.config/dictee/dictee.conf`.
+
+### Quatre façons de le lancer
+
+| Méthode | Commande / Action |
+|---|---|
+| **Terminal** | `dictee-setup` (ou `dictee-setup --wizard` pour forcer l'assistant) |
+| **Menu d'applications** | Chercher **« Configuration de Dictée »** dans le menu de votre bureau (Paramètres · Accessibilité) |
+| **Icône tray** | Clic droit sur l'icône dictée → **Configurer Dictée** |
+| **Widget plasmoid** | Clic droit sur le plasmoid dictée → **Configurer** (KDE Plasma 6 uniquement) |
+
+Le premier lancement (sans `dictee.conf` existant) ouvre l'assistant 8 étapes automatiquement. Une fois l'assistant terminé, la même commande ré-ouvre l'interface sidebar classique — voir le tour complet : **[Configuration](fr-Configuration)**.
+
+Après avoir complété l'assistant, associez votre raccourci clavier global et déclenchez une transcription de test :
+
+```bash
+# Test de transcription (micro requis, affichera une notification
+# "dictée démarrée" puis transcrira pendant votre durée par défaut)
+dictee
+```
 
 ---
 

@@ -49,7 +49,7 @@ Les sous-titres incrustés dans le GIF ci-dessus correspondent 1-pour-1 avec les
 
 Choisissez le moteur de reconnaissance vocale qui transformera votre voix en texte. dictée fournit **cinq backends** : Parakeet-TDT (recommandé par défaut), Canary, Vosk, faster-whisper et Nemotron. Chacun a un compromis différent sur couverture linguistique, latence, précision et VRAM.
 
-👉 Comparatif complet : [ASR-Backends](fr-ASR-Backends) · choix GPU : [GPU-Setup](fr-GPU-Setup).
+👉 Comparatif complet : [ASR-Backends](fr-ASR-Backends) · choix GPU : [GPU-Setup](fr-GPU-Setup) · captures des panneaux de config par backend (Parakeet, faster-whisper, Vosk) : [Configuration#backend-asr](fr-Configuration#backend-asr).
 
 ### 2. Configuration du backend ASR
 
@@ -59,7 +59,7 @@ Choisissez le moteur de reconnaissance vocale qui transformera votre voix en tex
 
 Une fois le backend choisi, l'assistant affiche ses options spécifiques — sélection du modèle (tiny/base/small/medium/large pour Whisper, v3/v2/multilingue pour Parakeet, etc.), langue, hotwords, et bascules propres au backend (VAD, beam size, compute type).
 
-👉 Parakeet en détail : [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive).
+👉 Parakeet en détail : [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive) · captures côte-à-côte des panneaux de config par backend : [Configuration#backend-asr](fr-Configuration#backend-asr).
 
 ### 3. Raccourcis clavier
 

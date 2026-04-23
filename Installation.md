@@ -213,12 +213,30 @@ systemctl --user status dictee
 dictee-switch-backend status
 # → ASR: parakeet (dictee.service, active)
 # → Translate: google (trans)
-
-# Trigger a test transcription (needs a working microphone)
-dictee
 ```
 
-If the first run of `dictee` triggers the setup wizard, complete it to download the Parakeet-TDT model (~2.5 GB) and bind your keyboard shortcut.
+## Launch the configuration
+
+dictee doesn't auto-open on install. Your next step is to launch **`dictee-setup`** — on first run it opens the guided **[Setup Wizard](Setup-Wizard)** that walks you through ASR backend, shortcuts, translation, microphone, etc., and writes `~/.config/dictee/dictee.conf`.
+
+### Four ways to launch it
+
+| Method | Command / Action |
+|---|---|
+| **Terminal** | `dictee-setup` (or `dictee-setup --wizard` to force the wizard flow) |
+| **App launcher** | Search your desktop menu for **« Dictee Configuration »** (Settings · Accessibility) |
+| **Tray icon** | Right-click the dictee tray icon → **Configure Dictée** |
+| **Plasmoid widget** | Right-click the dictee plasmoid → **Configure** (KDE Plasma 6 only) |
+
+The first launch (no existing `dictee.conf`) opens the 8-step wizard automatically. Once the wizard is complete, the same command re-opens the classic sidebar UI — see the full tour: **[Configuration](Configuration)**.
+
+After completing the wizard, bind your global keyboard shortcut and trigger a test transcription:
+
+```bash
+# Test transcription (needs a working microphone, will pop a notification
+# "dictee started" then transcribe for your default duration)
+dictee
+```
 
 ---
 

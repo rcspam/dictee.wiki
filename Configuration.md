@@ -11,6 +11,7 @@ This page is the **reference for the `dictee-setup` UI**. Every tab and sub-sect
 </p>
 
 ## Table of Contents
+- [Launching dictee-setup](#launching-dictee-setup)
 - [ASR backend](#asr-backend)
 - [Translation](#translation)
 - [Keyboard shortcuts](#keyboard-shortcuts)
@@ -27,6 +28,21 @@ This page is the **reference for the `dictee-setup` UI**. Every tab and sub-sect
   - [Test panel](#test-panel)
 - [About](#about)
 - [Where is the config file?](#where-is-the-config-file)
+
+---
+
+## Launching dictee-setup
+
+Four entry points, all open the same binary:
+
+| Method | Command / Action |
+|---|---|
+| **Terminal** | `dictee-setup` (classic sidebar) — `dictee-setup --wizard` (force the first-run flow) |
+| **App launcher** | Search for **« Dictee Configuration »** (Settings · Accessibility) |
+| **Tray icon** | Right-click the dictee tray icon → **Configure Dictée** |
+| **Plasmoid widget** | Right-click the dictee plasmoid → **Configure** (KDE Plasma 6) |
+
+The first time you launch it (no `~/.config/dictee/dictee.conf`) the guided **[Setup Wizard](Setup-Wizard)** opens automatically. After completion, the same command re-opens in sidebar mode documented below.
 
 ---
 

@@ -11,6 +11,7 @@ Cette page est la **référence de l'interface `dictee-setup`**. Chaque onglet e
 </p>
 
 ## Table des matières
+- [Lancer dictee-setup](#lancer-dictee-setup)
 - [Backend ASR](#backend-asr)
 - [Traduction](#traduction)
 - [Raccourcis clavier](#raccourcis-clavier)
@@ -27,6 +28,21 @@ Cette page est la **référence de l'interface `dictee-setup`**. Chaque onglet e
   - [Panneau de test](#panneau-de-test)
 - [À propos](#à-propos)
 - [Où se trouve le fichier de configuration ?](#où-se-trouve-le-fichier-de-configuration-)
+
+---
+
+## Lancer dictee-setup
+
+Quatre points d'entrée, tous ouvrent le même binaire :
+
+| Méthode | Commande / Action |
+|---|---|
+| **Terminal** | `dictee-setup` (sidebar classique) — `dictee-setup --wizard` (force l'assistant de première exécution) |
+| **Menu d'applications** | Chercher **« Configuration de Dictée »** (Paramètres · Accessibilité) |
+| **Icône tray** | Clic droit sur l'icône dictée → **Configurer Dictée** |
+| **Widget plasmoid** | Clic droit sur le plasmoid dictée → **Configurer** (KDE Plasma 6) |
+
+La première fois que vous lancez dictee-setup (sans `~/.config/dictee/dictee.conf`), l'**[assistant de configuration](fr-Setup-Wizard)** guidé s'ouvre automatiquement. Une fois terminé, la même commande ré-ouvre le mode sidebar documenté ci-dessous.
 
 ---
 

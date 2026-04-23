@@ -49,7 +49,7 @@ The captions overlaid on the GIF above correspond 1-to-1 with the sections below
 
 Pick the speech recognition engine that will turn your voice into text. dictee ships with **five backends**: Parakeet-TDT (recommended default), Canary, Vosk, faster-whisper, and Nemotron. Each has a different trade-off on language coverage, latency, accuracy, and VRAM usage.
 
-👉 Full comparison: [ASR-Backends](ASR-Backends) · GPU picks: [GPU-Setup](GPU-Setup).
+👉 Full comparison: [ASR-Backends](ASR-Backends) · GPU picks: [GPU-Setup](GPU-Setup) · per-backend config screens (Parakeet, faster-whisper, Vosk): [Configuration#asr-backend](Configuration#asr-backend).
 
 ### 2. Configure the ASR backend
 
@@ -59,7 +59,7 @@ Pick the speech recognition engine that will turn your voice into text. dictee s
 
 Once a backend is selected, the wizard shows its specific options — model choice (tiny/base/small/medium/large for Whisper, v3/v2/multilingual for Parakeet, etc.), language, hotwords, and backend-specific toggles (VAD, beam size, compute type).
 
-👉 Parakeet-specific deep dive: [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive).
+👉 Parakeet-specific deep dive: [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive) · side-by-side screenshots of each backend's config panel: [Configuration#asr-backend](Configuration#asr-backend).
 
 ### 3. Keyboard shortcuts
 
