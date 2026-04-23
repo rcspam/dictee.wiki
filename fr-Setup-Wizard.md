@@ -79,7 +79,7 @@ Assignez les raccourcis globaux qui démarrent / arrêtent la dictée, basculent
 
 La traduction est **optionnelle** et **désactivée par défaut**. Si vous voulez que dictée colle le texte traduit au lieu de l'original, choisissez parmi cinq backends : Google, Bing, LibreTranslate (Docker auto-hébergé), Ollama (LLM auto-hébergé), ou Canary (traduction ASR intégrée, pas de backend supplémentaire).
 
-👉 Comparatif + matrice de confidentialité : [Translation](fr-Translation).
+👉 Comparatif + matrice de confidentialité : [Translation](fr-Translation) · captures des panneaux par backend (Google, Bing, LibreTranslate, Ollama) : [Configuration#traduction](fr-Configuration#traduction).
 
 ### 5. Configuration de la traduction
 
@@ -89,7 +89,7 @@ La traduction est **optionnelle** et **désactivée par défaut**. Si vous voule
 
 Langues source / cible, choix du modèle (pour Ollama), URL LibreTranslate, ou paire de langues Canary. Si le backend n'est pas installé ou injoignable, l'assistant affiche un avertissement rouge et la commande CLI à exécuter pour le corriger.
 
-👉 Configuration traduction : [Translation](fr-Translation) · Ollama : [Ollama-Setup](fr-Ollama-Setup).
+👉 Configuration traduction : [Translation](fr-Translation) · Ollama : [Ollama-Setup](fr-Ollama-Setup) · panneaux backends côte-à-côte : [Configuration#traduction](fr-Configuration#traduction).
 
 ### 6. Installation image Docker / modèle Ollama (si nécessaire)
 
@@ -103,7 +103,7 @@ Si vous avez choisi LibreTranslate (Docker) ou Ollama, l'assistant propose de **
 
 Si le moteur lui-même n'est pas encore installé, l'assistant affiche la commande CLI d'installation (`curl -fsSL https://ollama.com/install.sh | sh` pour Ollama, commande spécifique à la distribution pour Docker) pour que vous puissiez installer dans un terminal puis revenir à l'assistant.
 
-👉 Configuration Ollama détaillée : [Ollama-Setup](fr-Ollama-Setup) · problèmes Docker : [Troubleshooting](fr-Troubleshooting).
+👉 Configuration Ollama détaillée : [Ollama-Setup](fr-Ollama-Setup) · les trois états Ollama côte-à-côte (modèle absent / téléchargement / prêt) : [Configuration#traduction](fr-Configuration#traduction) · problèmes Docker : [Troubleshooting](fr-Troubleshooting).
 
 ### 7. Microphone, visualisation et options
 

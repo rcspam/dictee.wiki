@@ -79,7 +79,7 @@ Bind the global hotkeys that start / stop dictation, toggle meeting mode, call t
 
 Translation is **optional** and **off by default**. If you want dictee to paste translated text instead of the original, pick one of five backends: Google, Bing, LibreTranslate (self-hosted Docker), Ollama (self-hosted LLM), or Canary (built-in ASR translation, no extra backend).
 
-👉 Comparison + privacy matrix: [Translation](Translation).
+👉 Comparison + privacy matrix: [Translation](Translation) · per-backend config screens (Google, Bing, LibreTranslate, Ollama): [Configuration#translation](Configuration#translation).
 
 ### 5. Configure the translation backend
 
@@ -89,7 +89,7 @@ Translation is **optional** and **off by default**. If you want dictee to paste 
 
 Source / target languages, model selection (for Ollama), LibreTranslate URL, or Canary target language pair. If the backend is not installed or not reachable, the wizard shows a red warning and the CLI command needed to fix it.
 
-👉 Translation-specific setup: [Translation](Translation) · Ollama: [Ollama-Setup](Ollama-Setup).
+👉 Translation-specific setup: [Translation](Translation) · Ollama: [Ollama-Setup](Ollama-Setup) · side-by-side backend panels: [Configuration#translation](Configuration#translation).
 
 ### 6. Install Docker image / Ollama model (if needed)
 
@@ -103,7 +103,7 @@ If you picked LibreTranslate (Docker) or Ollama, the wizard offers to **pull the
 
 If the engine itself isn't installed yet, the wizard shows the CLI install one-liner (`curl -fsSL https://ollama.com/install.sh | sh` for Ollama, distro-specific for Docker) so you can install in a terminal and come back to the wizard.
 
-👉 Detailed Ollama setup: [Ollama-Setup](Ollama-Setup) · Docker issues: [Troubleshooting](Troubleshooting).
+👉 Detailed Ollama setup: [Ollama-Setup](Ollama-Setup) · three Ollama states shown side-by-side (no model / downloading / ready): [Configuration#translation](Configuration#translation) · Docker issues: [Troubleshooting](Troubleshooting).
 
 ### 7. Microphone, visualization, and options
 
