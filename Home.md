@@ -8,9 +8,9 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 
 ## 🚀 Three entry paths
 
-**I want to install it** → [Installation](Installation) · [GPU-Setup](GPU-Setup)
+**I want to install it** → [Installation](Installation) · [Setup-Wizard](Setup-Wizard) · [GPU-Setup](GPU-Setup)
 
-**I want to understand how it works** → [ASR-Backends](ASR-Backends) · [Post-Processing-Overview](Post-Processing-Overview) · [Translation](Translation)
+**I want to understand how it works** → [ASR-Backends](ASR-Backends) · [Post-Processing-Overview](Post-Processing-Overview) · [Translation](Translation) · [Configuration](Configuration)
 
 **I want to contribute or build from source** → [Developer-Guide](Developer-Guide) · [Building from source](Developer-Guide#building-from-source) · [Testing](Developer-Guide#testing)
 
@@ -18,7 +18,11 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 
 ### Getting started
 - [Installation](Installation) — 1-liner, `.deb`/`.rpm`/AUR/tarball, aarch64/Jetson, non-packaged distros
+- [Setup-Wizard](Setup-Wizard) — first-run 8-step guided flow with end-to-end GIF walkthrough
 - [GPU-Setup](GPU-Setup) — CUDA prerequisites per distro, cuDNN, GPU detection, CPU fallback
+- [Plasmoid-Widget](Plasmoid-Widget) — KDE Plasma 6 widget, 5 animation styles, advanced settings
+- [Tray-Icon](Tray-Icon) — system tray menu, light/dark themes, GNOME/Ubuntu (AppIndicator)
+- [Keyboard-Shortcuts](Keyboard-Shortcuts) — KDE/GNOME shortcut capture, tiling WMs (Sway/i3/Hyprland), double shortcut
 
 ### Speech recognition (ASR)
 - [ASR-Backends](ASR-Backends) — comparison table, when to choose each backend
@@ -27,11 +31,6 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 ### Translation
 - [Translation](Translation) — 5 backends compared (Canary built-in, LibreTranslate, Ollama, Google, Bing)
 - [Ollama-Setup](Ollama-Setup) — install, recommended models (Gemma 3 4B), structured prompts
-
-### User interfaces
-- [Plasmoid-Widget](Plasmoid-Widget) — KDE Plasma 6 widget, 5 animation styles, advanced settings
-- [Tray-Icon](Tray-Icon) — system tray menu, light/dark themes, GNOME/Ubuntu (AppIndicator)
-- [Keyboard-Shortcuts](Keyboard-Shortcuts) — KDE/GNOME shortcut capture, tiling WMs (Sway/i3/Hyprland), double shortcut
 
 ### Post-processing pipeline
 - [Post-Processing-Overview](Post-Processing-Overview) — full pipeline, step ordering, diagram
@@ -44,6 +43,7 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 - [CLI-Reference](CLI-Reference) — every command: `dictee`, `dictee-switch-backend`, Rust binaries
 
 ### Reference
+- [Configuration](Configuration) — tab-by-tab reference of the dictee-setup UI
 - [Troubleshooting](Troubleshooting) — common errors, GPU OOM, logs, daemon socket
 - [FAQ](FAQ) — why Rust? why not Whisper streaming? multi-user support?
 - [Developer-Guide](Developer-Guide) — build, architecture, tests, contribution workflow
@@ -58,4 +58,4 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 
 ---
 
-> **Note:** This wiki is currently English-only. A French translation is planned after v1.3.0 final release. The [`README.fr.md`](https://github.com/rcspam/dictee/blob/master/README.fr.md) remains the canonical French documentation.
+> **Languages:** this wiki is available in **English** and **Français** — every page has a language switcher at the top. [`README.fr.md`](https://github.com/rcspam/dictee/blob/master/README.fr.md) is the canonical French documentation for the project overview.

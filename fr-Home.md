@@ -8,9 +8,9 @@ Ce wiki est le compagnon technique du [README](https://github.com/rcspam/dictee/
 
 ## 🚀 Trois parcours d'entrée
 
-**Je veux l'installer** → [Installation](fr-Installation) · [GPU-Setup](fr-GPU-Setup)
+**Je veux l'installer** → [Installation](fr-Installation) · [Setup-Wizard](fr-Setup-Wizard) · [GPU-Setup](fr-GPU-Setup)
 
-**Je veux comprendre son fonctionnement** → [ASR-Backends](fr-ASR-Backends) · [Post-Processing-Overview](fr-Post-Processing-Overview) · [Translation](fr-Translation)
+**Je veux comprendre son fonctionnement** → [ASR-Backends](fr-ASR-Backends) · [Post-Processing-Overview](fr-Post-Processing-Overview) · [Translation](fr-Translation) · [Configuration](fr-Configuration)
 
 **Je veux contribuer ou compiler depuis les sources** → [Developer-Guide](fr-Developer-Guide) · [Building from source](fr-Developer-Guide#compiler-depuis-les-sources) · [Testing](fr-Developer-Guide#tests)
 
@@ -18,7 +18,11 @@ Ce wiki est le compagnon technique du [README](https://github.com/rcspam/dictee/
 
 ### Premiers pas
 - [Installation](fr-Installation) — une ligne, `.deb`/`.rpm`/AUR/tarball, aarch64/Jetson, distros non packagées
+- [Setup-Wizard](fr-Setup-Wizard) — assistant guidé en 8 étapes au premier lancement, GIF complet du parcours
 - [GPU-Setup](fr-GPU-Setup) — prérequis CUDA par distribution, cuDNN, détection GPU, fallback CPU
+- [Plasmoid-Widget](fr-Plasmoid-Widget) — widget KDE Plasma 6, 5 styles d'animation, réglages avancés
+- [Tray-Icon](fr-Tray-Icon) — icône systray, thèmes clair/sombre, GNOME/Ubuntu (AppIndicator)
+- [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — capture KDE/GNOME, WM en mosaïque (Sway/i3/Hyprland)
 
 ### Reconnaissance vocale (ASR)
 - [ASR-Backends](fr-ASR-Backends) — table comparative, quand choisir chaque backend
@@ -27,11 +31,6 @@ Ce wiki est le compagnon technique du [README](https://github.com/rcspam/dictee/
 ### Traduction
 - [Translation](fr-Translation) — 5 backends comparés (Canary intégré, LibreTranslate, Ollama, Google, Bing)
 - [Ollama-Setup](fr-Ollama-Setup) — installation, modèles recommandés (Gemma 3 4B), prompts structurés
-
-### Interfaces utilisateur
-- [Plasmoid-Widget](fr-Plasmoid-Widget) — widget KDE Plasma 6, 5 styles d'animation, réglages avancés
-- [Tray-Icon](fr-Tray-Icon) — icône systray, thèmes clair/sombre, GNOME/Ubuntu (AppIndicator)
-- [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — capture KDE/GNOME, WM en mosaïque (Sway/i3/Hyprland)
 
 ### Pipeline de post-traitement
 - [Post-Processing-Overview](fr-Post-Processing-Overview) — pipeline complet, ordre des étapes, diagramme
@@ -44,6 +43,7 @@ Ce wiki est le compagnon technique du [README](https://github.com/rcspam/dictee/
 - [CLI-Reference](fr-CLI-Reference) — toutes les commandes : `dictee`, `dictee-switch-backend`, binaires Rust
 
 ### Référence
+- [Configuration](fr-Configuration) — référence onglet par onglet de l'interface dictee-setup
 - [Troubleshooting](fr-Troubleshooting) — erreurs communes, OOM GPU, logs, socket daemon
 - [FAQ](fr-FAQ) — pourquoi Rust ? pourquoi pas Whisper streaming ? multi-utilisateur ?
 - [Developer-Guide](fr-Developer-Guide) — build, architecture, tests, workflow de contribution
