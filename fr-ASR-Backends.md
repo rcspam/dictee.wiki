@@ -7,7 +7,7 @@ dictée supporte **5 backends de reconnaissance vocale**, chacun avec des compro
 Le changement de backend est instantané à l'exécution via `dictee-switch-backend` ou l'[assistant de configuration](fr-Installation). Tous les backends partagent le même pipeline audio (PipeWire → PulseAudio → ALSA en fallback) et alimentent le même pipeline de [post-traitement en 12 étapes](fr-Post-Processing-Overview).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/dictee-setup_1.3.png" alt="Wizard — sélection du backend ASR" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-asr.png" alt="Assistant — sélection du backend ASR" width="900">
 </p>
 
 ## Table des matières
