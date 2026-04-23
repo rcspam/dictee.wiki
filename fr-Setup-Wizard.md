@@ -49,7 +49,8 @@ Les sous-titres incrustés dans le GIF ci-dessus correspondent 1-pour-1 avec les
 
 Choisissez le moteur de reconnaissance vocale qui transformera votre voix en texte. dictée fournit **cinq backends** : Parakeet-TDT (recommandé par défaut), Canary, Vosk, faster-whisper et Nemotron. Chacun a un compromis différent sur couverture linguistique, latence, précision et VRAM.
 
-👉 Comparatif complet : [ASR-Backends](fr-ASR-Backends) · choix GPU : [GPU-Setup](fr-GPU-Setup) · captures des panneaux de config par backend (Parakeet, faster-whisper, Vosk) : [Configuration#backend-asr](fr-Configuration#backend-asr).
+👉 Comparatif complet : [ASR-Backends](fr-ASR-Backends) · choix GPU : [GPU-Setup](fr-GPU-Setup)
+👉 Config directe par backend : [Parakeet-TDT](fr-Configuration#parakeet-tdt) · [faster-whisper](fr-Configuration#faster-whisper) · [Vosk](fr-Configuration#vosk) · [Canary](fr-Configuration#canary) · [Nemotron](fr-Configuration#nemotron).
 
 ### 2. Configuration du backend ASR
 
@@ -59,7 +60,8 @@ Choisissez le moteur de reconnaissance vocale qui transformera votre voix en tex
 
 Une fois le backend choisi, l'assistant affiche ses options spécifiques — sélection du modèle (tiny/base/small/medium/large pour Whisper, v3/v2/multilingue pour Parakeet, etc.), langue, hotwords, et bascules propres au backend (VAD, beam size, compute type).
 
-👉 Parakeet en détail : [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive) · captures côte-à-côte des panneaux de config par backend : [Configuration#backend-asr](fr-Configuration#backend-asr).
+👉 Parakeet en détail : [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive)
+👉 Config directe par backend : [Parakeet-TDT](fr-Configuration#parakeet-tdt) · [faster-whisper](fr-Configuration#faster-whisper) · [Vosk](fr-Configuration#vosk) · [Canary](fr-Configuration#canary) · [Nemotron](fr-Configuration#nemotron).
 
 ### 3. Raccourcis clavier
 
@@ -79,7 +81,8 @@ Assignez les raccourcis globaux qui démarrent / arrêtent la dictée, basculent
 
 La traduction est **optionnelle** et **désactivée par défaut**. Si vous voulez que dictée colle le texte traduit au lieu de l'original, choisissez parmi cinq backends : Google, Bing, LibreTranslate (Docker auto-hébergé), Ollama (LLM auto-hébergé), ou Canary (traduction ASR intégrée, pas de backend supplémentaire).
 
-👉 Comparatif + matrice de confidentialité : [Translation](fr-Translation) · captures des panneaux par backend (Google, Bing, LibreTranslate, Ollama) : [Configuration#traduction](fr-Configuration#traduction).
+👉 Comparatif + matrice de confidentialité : [Translation](fr-Translation)
+👉 Config directe par backend : [Google](fr-Configuration#google) · [Bing](fr-Configuration#bing) · [LibreTranslate](fr-Configuration#libretranslate) · [Ollama](fr-Configuration#ollama) · [Canary intégré](fr-Configuration#canary-intégré).
 
 ### 5. Configuration de la traduction
 
@@ -89,7 +92,8 @@ La traduction est **optionnelle** et **désactivée par défaut**. Si vous voule
 
 Langues source / cible, choix du modèle (pour Ollama), URL LibreTranslate, ou paire de langues Canary. Si le backend n'est pas installé ou injoignable, l'assistant affiche un avertissement rouge et la commande CLI à exécuter pour le corriger.
 
-👉 Configuration traduction : [Translation](fr-Translation) · Ollama : [Ollama-Setup](fr-Ollama-Setup) · panneaux backends côte-à-côte : [Configuration#traduction](fr-Configuration#traduction).
+👉 Configuration traduction : [Translation](fr-Translation) · Ollama : [Ollama-Setup](fr-Ollama-Setup)
+👉 Config directe par backend : [Google](fr-Configuration#google) · [Bing](fr-Configuration#bing) · [LibreTranslate](fr-Configuration#libretranslate) · [Ollama](fr-Configuration#ollama) · [Canary intégré](fr-Configuration#canary-intégré).
 
 ### 6. Installation image Docker / modèle Ollama (si nécessaire)
 
@@ -103,7 +107,8 @@ Si vous avez choisi LibreTranslate (Docker) ou Ollama, l'assistant propose de **
 
 Si le moteur lui-même n'est pas encore installé, l'assistant affiche la commande CLI d'installation (`curl -fsSL https://ollama.com/install.sh | sh` pour Ollama, commande spécifique à la distribution pour Docker) pour que vous puissiez installer dans un terminal puis revenir à l'assistant.
 
-👉 Configuration Ollama détaillée : [Ollama-Setup](fr-Ollama-Setup) · les trois états Ollama côte-à-côte (modèle absent / téléchargement / prêt) : [Configuration#traduction](fr-Configuration#traduction) · problèmes Docker : [Troubleshooting](fr-Troubleshooting).
+👉 Configuration Ollama détaillée : [Ollama-Setup](fr-Ollama-Setup) · problèmes Docker : [Troubleshooting](fr-Troubleshooting)
+👉 Parcours d'installation directs : [Configuration#ollama](fr-Configuration#ollama) (3 états Ollama) · [Configuration#libretranslate](fr-Configuration#libretranslate) (image Docker).
 
 ### 7. Microphone, visualisation et options
 

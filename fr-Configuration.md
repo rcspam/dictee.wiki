@@ -13,7 +13,9 @@ Cette page est la **référence de l'interface `dictee-setup`**. Chaque onglet e
 ## Table des matières
 - [Lancer dictee-setup](#lancer-dictee-setup)
 - [Backend ASR](#backend-asr)
+  - [Parakeet-TDT](#parakeet-tdt) · [faster-whisper](#faster-whisper) · [Vosk](#vosk) · [Canary](#canary) · [Nemotron](#nemotron)
 - [Traduction](#traduction)
+  - [Google](#google) · [Bing](#bing) · [LibreTranslate](#libretranslate) · [Ollama](#ollama) · [Canary intégré](#canary-intégré)
 - [Raccourcis clavier](#raccourcis-clavier)
 - [Microphone](#microphone)
 - [Retour visuel](#retour-visuel)
@@ -48,37 +50,73 @@ La première fois que vous lancez dictee-setup (sans `~/.config/dictee/dictee.co
 
 ## Backend ASR
 
+Choisissez le moteur de reconnaissance vocale qui transforme votre voix en texte. dictée fournit **cinq backends**, chacun affiche ses options propres (variante du modèle, langue, hotwords, VAD, beam size, compute type) dans l'onglet ASR.
+
+### Parakeet-TDT
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-parakeet.png" alt="Backend ASR — configuration Parakeet-TDT" width="900">
 </p>
 
-Choisissez le moteur de reconnaissance vocale qui transforme votre voix en texte. dictée fournit **cinq backends** — Parakeet-TDT (défaut), Canary, Vosk, faster-whisper, Nemotron — chacun avec ses options propres révélées à la sélection (variante du modèle, langue, hotwords, VAD, compute type, beam size).
+Choix par défaut recommandé — 25 langues, ponctuation + capitalisation natives, meilleure précision sur GPU. Consommation VRAM raisonnable grâce au décodeur TDT (prédiction de durée factorisée). Couvre la plupart des langues européennes + asiatiques.
+
+👉 Détails : [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive).
+
+### faster-whisper
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-whisper.png" alt="Backend ASR — configuration faster-whisper" width="900">
-  <br>
+</p>
+
+Fait tourner les modèles OpenAI Whisper (tiny → large-v3) en local via ctranslate2. Expose VAD, beam size, hotwords, initial prompt, et compute type (int8 / float16). Parfait pour les langues hors de la couverture Parakeet.
+
+### Vosk
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-vosk.png" alt="Backend ASR — configuration Vosk" width="900">
 </p>
 
-👉 Comparatif complet : [ASR-Backends](fr-ASR-Backends) · Parakeet en détail : [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive) · réglages matériels : [GPU-Setup](fr-GPU-Setup).
+Backend léger, CPU-friendly, avec modèles par langue. Précision inférieure à Parakeet / Whisper mais tourne sur des appareils peu puissants (Raspberry Pi, SBC ARM, vieux portables).
+
+### Canary
+
+Canary utilise le **même moteur Rust et le même panneau de configuration que Parakeet**, avec une fonction en plus : **traduction intégrée** (48 paires de langues directement depuis l'ASR, sans backend de traduction séparé). Sélectionnez la langue cible dans l'onglet traduction — le modèle Canary fait les deux passes en une.
+
+### Nemotron
+
+Backend streaming, anglais uniquement. Meilleur choix pour des sous-titres temps-réel quand vous privilégiez la latence faible à la couverture multilingue. Utilise un binaire daemon séparé.
+
+👉 Comparatif complet + quand choisir lequel : [ASR-Backends](fr-ASR-Backends) · réglages GPU : [GPU-Setup](fr-GPU-Setup).
 
 ## Traduction
 
-La traduction est **optionnelle** et **désactivée par défaut**. Quand elle est activée, dictée transcrit d'abord avec votre backend ASR, puis traduit le résultat avant de coller. Cinq backends : Google, Bing, LibreTranslate, Ollama, et Canary (traduction ASR intégrée).
+La traduction est **optionnelle** et **désactivée par défaut**. Quand elle est activée, dictée transcrit d'abord avec votre backend ASR, puis traduit le résultat avant de coller. Cinq backends : deux cloud, trois auto-hébergés.
+
+### Google
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-google.png" alt="Traduction — backend Google" width="900">
-  <br>
+</p>
+
+Choix par défaut. Utilise `translate-shell` en arrière-plan, 100+ langues, pas de clé API requise. Nécessite une connexion internet et envoie chaque énoncé à Google.
+
+### Bing
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-bing.png" alt="Traduction — backend Bing" width="900">
 </p>
 
-LibreTranslate et Ollama sont **auto-hébergés** — dictée peut installer ou récupérer la ressource nécessaire depuis cette page.
+Également via `translate-shell`, couverture linguistique similaire à Google. À utiliser en fallback, ou si vous préférez les formulations Bing aux formulations Google.
+
+### LibreTranslate
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-libretranslate.png" alt="Traduction — LibreTranslate (Docker)" width="900">
 </p>
 
-Pour Ollama, l'UI vous guide à travers les trois états — modèle absent, en téléchargement, prêt — sans sortir de dictee-setup :
+**Auto-hébergé**, Docker-based, entièrement hors-ligne. Choisissez les packs de langues voulus — dictée lance le `docker run` correspondant pour vous et l'UI expose les boutons purge / stop / start pour gérer le cycle de vie.
+
+### Ollama
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-no-model.png" alt="Modèle Ollama pas encore récupéré" width="900">
@@ -88,7 +126,13 @@ Pour Ollama, l'UI vous guide à travers les trois états — modèle absent, en 
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-ok.png" alt="Modèle Ollama prêt" width="900">
 </p>
 
-👉 Comparatif des backends + matrice de confidentialité : [Translation](fr-Translation) · LLM auto-hébergé : [Ollama-Setup](fr-Ollama-Setup).
+**LLM auto-hébergé** (translategemma, aya, etc.) via Ollama. Les trois états ci-dessus — modèle absent, en téléchargement, prêt — sont tous gérés inline : le bouton **Download** récupère le modèle sélectionné sans sortir de la fenêtre.
+
+### Canary intégré
+
+Pas de backend supplémentaire : le modèle ASR Canary fait la traduction lui-même (48 paires de langues) en une seule passe. Choisissez la langue cible dans l'onglet traduction — voir [Canary](#canary) dans la section ASR ci-dessus.
+
+👉 Comparatif des backends + matrice de confidentialité : [Translation](fr-Translation) · installation Ollama détaillée : [Ollama-Setup](fr-Ollama-Setup).
 
 ## Raccourcis clavier
 

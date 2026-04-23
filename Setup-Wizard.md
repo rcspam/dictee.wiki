@@ -49,7 +49,8 @@ The captions overlaid on the GIF above correspond 1-to-1 with the sections below
 
 Pick the speech recognition engine that will turn your voice into text. dictee ships with **five backends**: Parakeet-TDT (recommended default), Canary, Vosk, faster-whisper, and Nemotron. Each has a different trade-off on language coverage, latency, accuracy, and VRAM usage.
 
-👉 Full comparison: [ASR-Backends](ASR-Backends) · GPU picks: [GPU-Setup](GPU-Setup) · per-backend config screens (Parakeet, faster-whisper, Vosk): [Configuration#asr-backend](Configuration#asr-backend).
+👉 Full comparison: [ASR-Backends](ASR-Backends) · GPU picks: [GPU-Setup](GPU-Setup)
+👉 Direct per-backend config: [Parakeet-TDT](Configuration#parakeet-tdt) · [faster-whisper](Configuration#faster-whisper) · [Vosk](Configuration#vosk) · [Canary](Configuration#canary) · [Nemotron](Configuration#nemotron).
 
 ### 2. Configure the ASR backend
 
@@ -59,7 +60,8 @@ Pick the speech recognition engine that will turn your voice into text. dictee s
 
 Once a backend is selected, the wizard shows its specific options — model choice (tiny/base/small/medium/large for Whisper, v3/v2/multilingual for Parakeet, etc.), language, hotwords, and backend-specific toggles (VAD, beam size, compute type).
 
-👉 Parakeet-specific deep dive: [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive) · side-by-side screenshots of each backend's config panel: [Configuration#asr-backend](Configuration#asr-backend).
+👉 Parakeet deep dive: [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive)
+👉 Direct per-backend config: [Parakeet-TDT](Configuration#parakeet-tdt) · [faster-whisper](Configuration#faster-whisper) · [Vosk](Configuration#vosk) · [Canary](Configuration#canary) · [Nemotron](Configuration#nemotron).
 
 ### 3. Keyboard shortcuts
 
@@ -79,7 +81,8 @@ Bind the global hotkeys that start / stop dictation, toggle meeting mode, call t
 
 Translation is **optional** and **off by default**. If you want dictee to paste translated text instead of the original, pick one of five backends: Google, Bing, LibreTranslate (self-hosted Docker), Ollama (self-hosted LLM), or Canary (built-in ASR translation, no extra backend).
 
-👉 Comparison + privacy matrix: [Translation](Translation) · per-backend config screens (Google, Bing, LibreTranslate, Ollama): [Configuration#translation](Configuration#translation).
+👉 Comparison + privacy matrix: [Translation](Translation)
+👉 Direct per-backend config: [Google](Configuration#google) · [Bing](Configuration#bing) · [LibreTranslate](Configuration#libretranslate) · [Ollama](Configuration#ollama) · [Canary built-in](Configuration#canary-built-in).
 
 ### 5. Configure the translation backend
 
@@ -89,7 +92,8 @@ Translation is **optional** and **off by default**. If you want dictee to paste 
 
 Source / target languages, model selection (for Ollama), LibreTranslate URL, or Canary target language pair. If the backend is not installed or not reachable, the wizard shows a red warning and the CLI command needed to fix it.
 
-👉 Translation-specific setup: [Translation](Translation) · Ollama: [Ollama-Setup](Ollama-Setup) · side-by-side backend panels: [Configuration#translation](Configuration#translation).
+👉 Translation setup: [Translation](Translation) · Ollama: [Ollama-Setup](Ollama-Setup)
+👉 Direct per-backend config: [Google](Configuration#google) · [Bing](Configuration#bing) · [LibreTranslate](Configuration#libretranslate) · [Ollama](Configuration#ollama) · [Canary built-in](Configuration#canary-built-in).
 
 ### 6. Install Docker image / Ollama model (if needed)
 
@@ -103,7 +107,8 @@ If you picked LibreTranslate (Docker) or Ollama, the wizard offers to **pull the
 
 If the engine itself isn't installed yet, the wizard shows the CLI install one-liner (`curl -fsSL https://ollama.com/install.sh | sh` for Ollama, distro-specific for Docker) so you can install in a terminal and come back to the wizard.
 
-👉 Detailed Ollama setup: [Ollama-Setup](Ollama-Setup) · three Ollama states shown side-by-side (no model / downloading / ready): [Configuration#translation](Configuration#translation) · Docker issues: [Troubleshooting](Troubleshooting).
+👉 Detailed Ollama setup: [Ollama-Setup](Ollama-Setup) · Docker issues: [Troubleshooting](Troubleshooting)
+👉 Direct install walkthroughs: [Configuration#ollama](Configuration#ollama) (3 Ollama states) · [Configuration#libretranslate](Configuration#libretranslate) (Docker image).
 
 ### 7. Microphone, visualization, and options
 
