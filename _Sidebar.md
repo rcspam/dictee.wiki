@@ -33,6 +33,7 @@
 - CLI-Reference · [🇬🇧](CLI-Reference) · [🇫🇷](fr-CLI-Reference)
 
 **Reference / Référence**
+- Configuration · [🇬🇧](Configuration) · [🇫🇷](fr-Configuration)
 - Troubleshooting · [🇬🇧](Troubleshooting) · [🇫🇷](fr-Troubleshooting)
 - FAQ · [🇬🇧](FAQ) · [🇫🇷](fr-FAQ)
 - Developer-Guide · [🇬🇧](Developer-Guide) · [🇫🇷](fr-Developer-Guide)
