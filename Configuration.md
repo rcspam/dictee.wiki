@@ -80,7 +80,11 @@ Lightweight CPU-friendly backend with per-language models. Lower accuracy than P
 
 ### Canary
 
-Canary uses the **same Rust engine and configuration panel as Parakeet**, with one extra feature: **built-in translation** (48 language pairs directly from ASR, no extra translation backend). Select your target language in the translation tab — the Canary model does both passes in one go.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-canary.png" alt="ASR backend — Canary 1B v2 configuration" width="900">
+</p>
+
+Same Rust engine as Parakeet, with one extra feature: **built-in translation** (48 language pairs directly from ASR, no extra translation backend). Select your target language in the translation tab — the Canary model does both ASR and translation passes in one go.
 
 ### Nemotron
 
@@ -130,7 +134,11 @@ Also via `translate-shell`, similar language coverage to Google. Use as a fallba
 
 ### Canary built-in
 
-No extra backend needed: Canary's ASR model does the translation itself (48 language pairs) in the same pass. Pick your target language in the translation tab — see [Canary](#canary) in the ASR section above.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-canary-translate.png" alt="Translation — Canary built-in translation tab" width="900">
+</p>
+
+No extra backend needed: Canary's ASR model does the translation itself (**48 language pairs**, 25 languages ↔ English) in the same pass. Pick your source and target languages in the translation tab — the panel shows a green notice reminding you that Canary handles this natively, and hides the backend picker (not applicable). For pairs outside the 48 supported ones, switch to a different ASR backend + cloud/self-hosted translation. See [Canary](#canary) in the ASR section above.
 
 👉 Full backend comparison + privacy matrix: [Translation](Translation) · detailed Ollama install: [Ollama-Setup](Ollama-Setup).
 

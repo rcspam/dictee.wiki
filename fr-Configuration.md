@@ -80,7 +80,11 @@ Backend léger, CPU-friendly, avec modèles par langue. Précision inférieure �
 
 ### Canary
 
-Canary utilise le **même moteur Rust et le même panneau de configuration que Parakeet**, avec une fonction en plus : **traduction intégrée** (48 paires de langues directement depuis l'ASR, sans backend de traduction séparé). Sélectionnez la langue cible dans l'onglet traduction — le modèle Canary fait les deux passes en une.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-canary.png" alt="Backend ASR — configuration Canary 1B v2" width="900">
+</p>
+
+Même moteur Rust que Parakeet, avec une fonction en plus : **traduction intégrée** (48 paires de langues directement depuis l'ASR, sans backend de traduction séparé). Sélectionnez la langue cible dans l'onglet traduction — le modèle Canary fait la passe ASR et la passe traduction en une seule.
 
 ### Nemotron
 
@@ -130,7 +134,11 @@ Choix par défaut. Utilise `translate-shell` en arrière-plan, 100+ langues, pas
 
 ### Canary intégré
 
-Pas de backend supplémentaire : le modèle ASR Canary fait la traduction lui-même (48 paires de langues) en une seule passe. Choisissez la langue cible dans l'onglet traduction — voir [Canary](#canary) dans la section ASR ci-dessus.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-canary-translate.png" alt="Traduction — onglet Canary intégré" width="900">
+</p>
+
+Pas de backend supplémentaire : le modèle ASR Canary fait la traduction lui-même (**48 paires de langues**, 25 langues ↔ anglais) en une seule passe. Choisissez la langue source et cible dans l'onglet traduction — le panneau affiche un bandeau vert rappelant que Canary gère ça nativement, et masque le sélecteur de backend (non applicable). Pour les paires hors des 48 supportées, passez à un autre backend ASR + une traduction cloud/auto-hébergée. Voir [Canary](#canary) dans la section ASR ci-dessus.
 
 👉 Comparatif des backends + matrice de confidentialité : [Translation](fr-Translation) · installation Ollama détaillée : [Ollama-Setup](fr-Ollama-Setup).
 
