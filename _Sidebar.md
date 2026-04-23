@@ -6,6 +6,7 @@
 
 **Getting started / Premiers pas**
 - Installation · [🇬🇧](Installation) · [🇫🇷](fr-Installation)
+- Setup-Wizard · [🇬🇧](Setup-Wizard) · [🇫🇷](fr-Setup-Wizard)
 - GPU-Setup · [🇬🇧](GPU-Setup) · [🇫🇷](fr-GPU-Setup)
 
 **Speech recognition / ASR**
