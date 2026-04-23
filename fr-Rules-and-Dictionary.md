@@ -7,7 +7,7 @@ Les **règles** et le **dictionnaire** sont des fichiers de données éditables 
 Les deux sont livrés avec des valeurs par défaut curées pour **7 langues** (anglais, français, allemand, espagnol, italien, portugais, ukrainien) et peuvent être personnalisés via l'onglet **Règles** de l'[assistant de configuration](fr-Installation). Les éditions utilisateur persistent dans `~/.config/dictee/rules.conf` et `~/.config/dictee/dictionary.conf`.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/vm-rules.png" alt="Éditeur de règles — visualisation pipeline + règles + panneau de test" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-regex.png" alt="Éditeur de règles — visualisation pipeline + règles + panneau de test" width="720">
 </p>
 
 ## Table des matières

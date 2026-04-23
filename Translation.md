@@ -90,7 +90,7 @@ DICTEE_LANG_SOURCE=fr DICTEE_LANG_TARGET=en dictee --translate
 ## LibreTranslate
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_LT.png" alt="Setup — LibreTranslate backend with language picker + purge/stop controls" width="880">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-libretranslate.png" alt="Setup — LibreTranslate backend with language picker + purge/stop controls" width="880">
 </p>
 
 [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) is a self-hosted MT service running Argos Translate models. dictee integrates with a local LibreTranslate instance (default `http://localhost:5000`).
@@ -132,7 +132,7 @@ dictee-switch-backend translate libretranslate
 ## Ollama
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_ollama.png" alt="Setup — Ollama backend with model picker and Force CPU toggle" width="880">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-ok.png" alt="Setup — Ollama backend with model picker and Force CPU toggle" width="880">
 </p>
 
 [Ollama](https://ollama.com) runs a local LLM (Gemma 3 4B by default) for translation via structured prompts. Since v1.3 the prompt is strictly JSON-structured to avoid hallucination.
@@ -180,7 +180,7 @@ Full setup guide: [Ollama-Setup](Ollama-Setup).
 ## Google Translate
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_google.png" alt="Setup — Google Translate backend (default)" width="880">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-google.png" alt="Setup — Google Translate backend (default)" width="880">
 </p>
 
 Google Translate is accessed via the `trans` command-line tool (package `translate-shell`). No API key needed — uses the public web endpoint.
@@ -202,7 +202,7 @@ dictee-switch-backend translate google
 ## Bing Translator
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/translate_page_bing.png" alt="Setup — Bing Translator backend" width="880">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-bing.png" alt="Setup — Bing Translator backend" width="880">
 </p>
 
 Same `translate-shell` tool, different backend:

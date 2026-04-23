@@ -7,7 +7,7 @@ The **rules** and **dictionary** are user-editable data files that power four of
 Both ship with curated defaults for **7 languages** (English, French, German, Spanish, Italian, Portuguese, Ukrainian) and can be customized via the [Setup Wizard](Installation) **Rules** tab. User edits persist in `~/.config/dictee/rules.conf` and `~/.config/dictee/dictionary.conf`.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/vm-rules.png" alt="Rules editor — pipeline visualization + rules + live test panel" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-regex.png" alt="Rules editor — pipeline visualization + rules + live test panel" width="720">
 </p>
 
 ## Table of Contents

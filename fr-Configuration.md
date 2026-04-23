@@ -7,7 +7,7 @@ Cette page est la **référence de l'interface `dictee-setup`**. Chaque onglet e
 `dictee-setup` est l'unique endroit où chaque option est réglable ; il écrit ses décisions dans `~/.config/dictee/dictee.conf`. L'**[assistant de configuration](fr-Setup-Wizard)** est le même binaire en mode premier lancement ; cette page couvre le mode sidebar classique que vous obtenez une fois le premier setup terminé.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-welcome.png" alt="Écran d'accueil de dictee-setup" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-welcome.png" alt="Écran d'accueil de dictee-setup" width="900">
 </p>
 
 ## Table des matières
@@ -33,15 +33,15 @@ Cette page est la **référence de l'interface `dictee-setup`**. Chaque onglet e
 ## Backend ASR
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-parakeet.png" alt="Backend ASR — configuration Parakeet-TDT" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-parakeet.png" alt="Backend ASR — configuration Parakeet-TDT" width="900">
 </p>
 
 Choisissez le moteur de reconnaissance vocale qui transforme votre voix en texte. dictée fournit **cinq backends** — Parakeet-TDT (défaut), Canary, Vosk, faster-whisper, Nemotron — chacun avec ses options propres révélées à la sélection (variante du modèle, langue, hotwords, VAD, compute type, beam size).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-whisper.png" alt="Backend ASR — configuration faster-whisper" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-whisper.png" alt="Backend ASR — configuration faster-whisper" width="900">
   <br>
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-vosk.png" alt="Backend ASR — configuration Vosk" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-vosk.png" alt="Backend ASR — configuration Vosk" width="900">
 </p>
 
 👉 Comparatif complet : [ASR-Backends](fr-ASR-Backends) · Parakeet en détail : [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive) · réglages matériels : [GPU-Setup](fr-GPU-Setup).
@@ -51,25 +51,25 @@ Choisissez le moteur de reconnaissance vocale qui transforme votre voix en texte
 La traduction est **optionnelle** et **désactivée par défaut**. Quand elle est activée, dictée transcrit d'abord avec votre backend ASR, puis traduit le résultat avant de coller. Cinq backends : Google, Bing, LibreTranslate, Ollama, et Canary (traduction ASR intégrée).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-google.png" alt="Traduction — backend Google" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-google.png" alt="Traduction — backend Google" width="900">
   <br>
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-bing.png" alt="Traduction — backend Bing" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-bing.png" alt="Traduction — backend Bing" width="900">
 </p>
 
 LibreTranslate et Ollama sont **auto-hébergés** — dictée peut installer ou récupérer la ressource nécessaire depuis cette page.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-libretranslate.png" alt="Traduction — LibreTranslate (Docker)" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-libretranslate.png" alt="Traduction — LibreTranslate (Docker)" width="900">
 </p>
 
 Pour Ollama, l'UI vous guide à travers les trois états — modèle absent, en téléchargement, prêt — sans sortir de dictee-setup :
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-no-model.png" alt="Modèle Ollama pas encore récupéré" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-no-model.png" alt="Modèle Ollama pas encore récupéré" width="900">
   <br>
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-model-downloading.png" alt="Modèle Ollama en téléchargement" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-model-downloading.png" alt="Modèle Ollama en téléchargement" width="900">
   <br>
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-ok.png" alt="Modèle Ollama prêt" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-ok.png" alt="Modèle Ollama prêt" width="900">
 </p>
 
 👉 Comparatif des backends + matrice de confidentialité : [Translation](fr-Translation) · LLM auto-hébergé : [Ollama-Setup](fr-Ollama-Setup).
@@ -77,7 +77,7 @@ Pour Ollama, l'UI vous guide à travers les trois états — modèle absent, en 
 ## Raccourcis clavier
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-shortcut.png" alt="Onglet raccourcis clavier" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-shortcut.png" alt="Onglet raccourcis clavier" width="900">
 </p>
 
 Assignez les raccourcis globaux qui démarrent / arrêtent la dictée, basculent en mode meeting, ouvrent le panneau de test post-traitement, annulent, etc. Cliquez sur une ligne pour capturer une nouvelle combinaison ; les valeurs par défaut sont F9 / Alt+F9 / Ctrl+F9.
@@ -87,7 +87,7 @@ Assignez les raccourcis globaux qui démarrent / arrêtent la dictée, basculent
 ## Microphone
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-micro.png" alt="Onglet microphone" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-micro.png" alt="Onglet microphone" width="900">
 </p>
 
 Choisissez le périphérique d'entrée, ajustez le seuil de détection de silence, activez l'auto-unmute (laisse dictée dé-muter le micro pendant la durée d'une dictée puis le re-mute ensuite), et configurez la pré-emphase.
@@ -95,7 +95,7 @@ Choisissez le périphérique d'entrée, ajustez le seuil de détection de silenc
 ## Retour visuel
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-visual-feedback.png" alt="Onglet retour visuel" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-visual-feedback.png" alt="Onglet retour visuel" width="900">
 </p>
 
 Choisissez comment dictée signale les états enregistrement / transcription / hors-ligne — icône tray, widget plasmoid, les deux, ou aucun. Plusieurs thèmes d'icônes disponibles (active, recording, transcribing…).
@@ -105,7 +105,7 @@ Choisissez comment dictée signale les états enregistrement / transcription / h
 ## Notifications
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-notification.png" alt="Onglet notifications" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-notification.png" alt="Onglet notifications" width="900">
 </p>
 
 Basculez les notifications desktop pour succès / échec / dictée longue / résultat de traduction. Utilise la stack de notifications native de votre bureau (KDE, GNOME, etc.).
@@ -113,7 +113,7 @@ Basculez les notifications desktop pour succès / échec / dictée longue / rés
 ## Options
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-options.png" alt="Onglet options" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-options.png" alt="Onglet options" width="900">
 </p>
 
 Options diverses qui ne rentrent pas dans les autres onglets : logs de debug, auto-démarrage à l'ouverture de session, canal de mise à jour, comportement du mode meeting sur silence, auto-démarrage du daemon, et autres bascules similaires.
@@ -121,7 +121,7 @@ Options diverses qui ne rentrent pas dans les autres onglets : logs de debug, au
 ## Post-traitement
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp.png" alt="Post-traitement — vue d'ensemble avec pipeline SVG" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp.png" alt="Post-traitement — vue d'ensemble avec pipeline SVG" width="900">
 </p>
 
 Vue d'ensemble du **pipeline de post-traitement en 12 étapes** avec diagramme SVG interactif. Deux voies : **dictée normale** (bleu) et **traduction** (orange) — chaque étape peut être activée/désactivée indépendamment. Cliquez sur une étape dans le SVG pour aller directement à son sous-onglet dédié.
@@ -131,7 +131,7 @@ Vue d'ensemble du **pipeline de post-traitement en 12 étapes** avec diagramme S
 ### Règles regex
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-regex.png" alt="Post-traitement — éditeur de règles regex" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-regex.png" alt="Post-traitement — éditeur de règles regex" width="900">
 </p>
 
 Transformations de texte basées sur des patterns (ex. « virgule » → `,`). Éditeur live avec coloration syntaxique, bascule d'activation par ligne, ordre de priorité, et garde anti-ReDoS. Les règles vivent dans `~/.config/dictee/rules.conf`.
@@ -141,7 +141,7 @@ Transformations de texte basées sur des patterns (ex. « virgule » → `,`). �
 ### Continuation
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-continuation.png" alt="Post-traitement — continuation" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-continuation.png" alt="Post-traitement — continuation" width="900">
 </p>
 
 Rappelle la dernière dictée pour éviter de capitaliser le premier mot d'une nouvelle dictée quand elle continue la phrase précédente. Couvre également la normalisation des nombres et dates (`quarante-deux` → `42`).
@@ -151,7 +151,7 @@ Rappelle la dernière dictée pour éviter de capitaliser le premier mot d'une n
 ### Règles par langue
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-lang-rules.png" alt="Post-traitement — règles spécifiques à la langue" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-lang-rules.png" alt="Post-traitement — règles spécifiques à la langue" width="900">
 </p>
 
 Overrides par langue au-dessus des règles regex génériques — typiquement des différences de ponctuation (guillemets français vs. guillemets anglais, tréma allemand, etc.).
@@ -161,7 +161,7 @@ Overrides par langue au-dessus des règles regex génériques — typiquement de
 ### Dictionnaire
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-dict.png" alt="Post-traitement — dictionnaire utilisateur" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-dict.png" alt="Post-traitement — dictionnaire utilisateur" width="900">
 </p>
 
 Corrections au niveau mot (ex. erreurs ASR récurrentes sur des noms propres), mapping de variantes ASR, et hotwords / biasing pour les moteurs qui le supportent.
@@ -171,7 +171,7 @@ Corrections au niveau mot (ex. erreurs ASR récurrentes sur des noms propres), m
 ### Correction LLM
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-llm.png" alt="Post-traitement — correction LLM" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-llm.png" alt="Post-traitement — correction LLM" width="900">
 </p>
 
 Polissage LLM optionnel appliqué en position **first**, **last**, ou **hybrid** dans le pipeline. Utilise une instance Ollama locale. Bouton Download inline : récupère le modèle choisi sans sortir de l'UI.
@@ -181,7 +181,7 @@ Polissage LLM optionnel appliqué en position **first**, **last**, ou **hybrid**
 ### Panneau de test
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-test.png" alt="Post-traitement — panneau de test live" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp-test.png" alt="Post-traitement — panneau de test live" width="900">
 </p>
 
 Bac à sable interactif : tapez ou dictez une phrase, voyez comment chaque étape du pipeline la transforme, basculez les étapes en solo pour isoler les effets, et itérez sur vos règles sans avoir à lancer une vraie dictée.
@@ -189,7 +189,7 @@ Bac à sable interactif : tapez ou dictez une phrase, voyez comment chaque étap
 ## À propos
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-about.png" alt="Onglet à propos" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-about.png" alt="Onglet à propos" width="900">
 </p>
 
 Version, licence, crédits, liens vers le dépôt et les notes de release.
