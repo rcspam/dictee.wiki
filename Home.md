@@ -19,6 +19,7 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 ### Getting started
 - [Installation](Installation) — 1-liner, `.deb`/`.rpm`/AUR/tarball, aarch64/Jetson, non-packaged distros
 - [Setup-Wizard](Setup-Wizard) — first-run 8-step guided flow with end-to-end GIF walkthrough
+- [Configuration](Configuration) — tab-by-tab reference of the dictee-setup UI (all backends, PP, UI options)
 - [GPU-Setup](GPU-Setup) — CUDA prerequisites per distro, cuDNN, GPU detection, CPU fallback
 - [Plasmoid-Widget](Plasmoid-Widget) — KDE Plasma 6 widget, 5 animation styles, advanced settings
 - [Tray-Icon](Tray-Icon) — system tray menu, light/dark themes, GNOME/Ubuntu (AppIndicator)
@@ -43,7 +44,6 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 - [CLI-Reference](CLI-Reference) — every command: `dictee`, `dictee-switch-backend`, Rust binaries
 
 ### Reference
-- [Configuration](Configuration) — tab-by-tab reference of the dictee-setup UI
 - [Troubleshooting](Troubleshooting) — common errors, GPU OOM, logs, daemon socket
 - [FAQ](FAQ) — why Rust? why not Whisper streaming? multi-user support?
 - [Developer-Guide](Developer-Guide) — build, architecture, tests, contribution workflow
