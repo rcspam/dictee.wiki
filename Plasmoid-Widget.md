@@ -163,9 +163,9 @@ Each style has its own settings (sensitivity, colors, size, speed) — tweak the
 
 Three switches in the popup:
 
-- 🤖 **LLM** — bypass Ollama post-processing when off (grammar + spell correction)
-- 🎧 **Context** — accumulate audio from previous dictations to improve recognition of short or technical words
-- 🔒 **Short** — keepcaps for acronyms (applies to both normal and translation pipelines)
+- 🤖 **LLM** — adds a post-processing pass using the LLM configured in `dictee-setup`
+- 🎧 **Context** — tries to respect the context of the previous sentences, helps avoid homophones
+- 🔒 **Short** — keeps lowercase for phrases shorter than 3 words (configurable) — handy when you dictate a correction, for example
 
 Toggle them anywhere (plasmoid, tray, `dictee` CLI) and the change propagates instantly to the other interfaces.
 

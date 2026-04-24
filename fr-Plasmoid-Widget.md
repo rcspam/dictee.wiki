@@ -163,9 +163,9 @@ Chaque style a ses propres réglages (sensibilité, couleurs, taille, vitesse) �
 
 Trois interrupteurs dans le popup :
 
-- 🤖 **LLM** — contourne le post-traitement Ollama quand désactivé (correction grammaticale et orthographique)
-- 🎧 **Contexte** — accumule l'audio des dictées précédentes pour améliorer la reconnaissance des mots courts ou techniques
-- 🔒 **Short** — conserve la casse utilisateur pour les acronymes (s'applique aux pipelines normal et traduction)
+- 🤖 **LLM** — ajoute un post-traitement avec le LLM configuré dans `dictee-setup`
+- 🎧 **Contexte** — essaie de respecter le contexte des phrases précédentes, aide à éviter les homophones
+- 🔒 **Short** — conserve les minuscules pour les phrases de moins de 3 mots (configurable) — pratique quand on dicte une correction, par exemple
 
 Basculez-les depuis n'importe où (plasmoid, tray, CLI `dictee`) et le changement se propage instantanément aux autres interfaces.
 
