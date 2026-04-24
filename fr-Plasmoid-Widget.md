@@ -29,28 +29,34 @@ Le **plasmoid KDE Plasma 6** de dictée est un widget natif que vous ajoutez à 
 
 ## Installation
 
-Le plasmoid est livré avec le paquet principal de dictée — si vous avez déjà installé dictée, il est là :
+Le plasmoid est livré avec le paquet principal de dictée — si vous avez déjà installé dictée, il est là. Chaque paquet principal existe en variante **CUDA** (GPU NVIDIA) et **CPU** (pas de GPU) :
 
 ```bash
-# Debian / Ubuntu
+# Debian / Ubuntu — CUDA
 sudo apt install ./dictee-cuda_1.3.0_amd64.deb
+# Debian / Ubuntu — CPU
+sudo apt install ./dictee-cpu_1.3.0_amd64.deb
 
-# Fedora
+# Fedora — CUDA
 sudo dnf install ./dictee-cuda-1.3.0-1.x86_64.rpm
+# Fedora — CPU
+sudo dnf install ./dictee-cpu-1.3.0-1.x86_64.rpm
 
-# Arch
+# Arch (CPU ou CUDA selon votre environnement)
 makepkg -si
 ```
 
-Plasmoid seul, sans le reste de dictée (RPM Fedora, ou le fichier `.plasmoid` brut utilisable sur n'importe quelle distro avec Plasma 6) :
+Plasmoid seul, sans le reste de dictée — deux options :
 
 ```bash
-# Fedora
+# Fedora : RPM standalone
 sudo dnf install ./dictee-plasmoid-1.3.0-1.noarch.rpm
 
-# Toute distro avec KDE Plasma 6
+# Toute distro avec KDE Plasma 6 : le fichier .plasmoid brut
 kpackagetool6 -t Plasma/Applet -i ./dictee.plasmoid
 ```
+
+> Il n'y a pas de `.deb` standalone pour le plasmoid — sur Debian/Ubuntu, prenez le paquet principal (cuda/cpu) ou le `.plasmoid` brut.
 
 Pour désinstaller le plasmoid standalone :
 

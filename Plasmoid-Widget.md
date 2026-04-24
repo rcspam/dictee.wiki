@@ -29,28 +29,34 @@ The dictee **KDE Plasma 6 plasmoid** is a native widget you add to a panel or de
 
 ## Install
 
-The plasmoid is bundled with the main dictee package — if you've already installed dictee, it's there:
+The plasmoid is bundled with the main dictee package — if you've already installed dictee, it's there. Each main package comes in **CUDA** (NVIDIA GPU) and **CPU** (no GPU) variants:
 
 ```bash
-# Debian / Ubuntu
+# Debian / Ubuntu — CUDA
 sudo apt install ./dictee-cuda_1.3.0_amd64.deb
+# Debian / Ubuntu — CPU
+sudo apt install ./dictee-cpu_1.3.0_amd64.deb
 
-# Fedora
+# Fedora — CUDA
 sudo dnf install ./dictee-cuda-1.3.0-1.x86_64.rpm
+# Fedora — CPU
+sudo dnf install ./dictee-cpu-1.3.0-1.x86_64.rpm
 
-# Arch
+# Arch (CPU or CUDA depending on your setup)
 makepkg -si
 ```
 
-Plasmoid only, without the rest of dictee (Fedora RPM, or the raw `.plasmoid` file usable on any distro with Plasma 6):
+Plasmoid only, without the rest of dictee — two options:
 
 ```bash
-# Fedora
+# Fedora: standalone RPM
 sudo dnf install ./dictee-plasmoid-1.3.0-1.noarch.rpm
 
-# Any distro with KDE Plasma 6
+# Any distro with KDE Plasma 6: the raw .plasmoid file
 kpackagetool6 -t Plasma/Applet -i ./dictee.plasmoid
 ```
+
+> There is no standalone `.deb` for the plasmoid — on Debian/Ubuntu, use the main package (cuda/cpu) or the raw `.plasmoid`.
 
 To uninstall the standalone plasmoid:
 
