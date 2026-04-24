@@ -167,10 +167,6 @@ Trois interrupteurs dans le popup :
 - 🎧 **Contexte** — essaie de respecter le contexte des phrases précédentes, aide à éviter les homophones
 - 🔒 **Short** — conserve les minuscules pour les phrases de moins de 3 mots (configurable) — pratique quand on dicte une correction, par exemple
 
-Basculez-les depuis n'importe où (plasmoid, tray, CLI `dictee`) et le changement se propage instantanément aux autres interfaces.
-
-La diarisation (Meeting) n'est **pas** un toggle — elle se déclenche via le bouton d'action Meeting pour une seule session d'enregistrement.
-
 ---
 
 ## Configuration

@@ -167,10 +167,6 @@ Three switches in the popup:
 - 🎧 **Context** — tries to respect the context of the previous sentences, helps avoid homophones
 - 🔒 **Short** — keeps lowercase for phrases shorter than 3 words (configurable) — handy when you dictate a correction, for example
 
-Toggle them anywhere (plasmoid, tray, `dictee` CLI) and the change propagates instantly to the other interfaces.
-
-Diarization (Meeting) is **not** a toggle — it's triggered via the Meeting action button for a single recording.
-
 ---
 
 ## Configuration
