@@ -5,7 +5,7 @@
 The dictee **KDE Plasma 6 plasmoid** is a native widget you add to a panel or desktop. It gives you one-click dictation, real-time audio visualization with **5 animation styles**, quick selectors for audio source / ASR backend / translation engine / target language, three action buttons (dictation / translation / meeting) and three toggles (LLM / Context / Short).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_1.3.png" alt="Plasmoid — panel and popup" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_1.3.png" alt="Plasmoid — panel and popup" width="960">
 </p>
 
 ## Table of Contents
@@ -99,7 +99,7 @@ Interactions:
 ### Full representation (popup)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_icon.png" alt="Plasmoid popup" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_icon.png" alt="Plasmoid popup" width="960">
 </p>
 
 The popup is organized top-to-bottom, with a microphone volume strip on the right side:
@@ -185,7 +185,7 @@ Two entry points, doing different things:
 - **Right-click on the widget → Configure Dictée…** opens the widget's own settings dialog, where you tune the behaviour and look of the plasmoid itself.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Plasmoid settings dialog" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Plasmoid settings dialog" width="960">
 </p>
 
 The widget settings dialog has a **General** page (below) plus the standard Plasma **Keyboard Shortcuts** and **About** pages.
@@ -223,7 +223,7 @@ Changes apply live — the preview updates as you drag a slider, and the panel i
 ## Animated demo
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/demo-plasmoid-v2.gif" alt="Plasmoid in action" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/demo-plasmoid-v2.gif" alt="Plasmoid in action" width="960">
 </p>
 
 ## Troubleshooting

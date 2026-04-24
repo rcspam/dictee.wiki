@@ -5,7 +5,7 @@
 The **dictee tray icon** (`dictee-tray`) is a small icon that sits in your system tray and lets you start / stop a dictation in one click. It works anywhere you have a system tray — GNOME, KDE Plasma, XFCE, Cinnamon, MATE, Sway + Waybar, Hyprland + Waybar, LXQt — and is the go-to UI when the [Plasmoid-Widget](Plasmoid-Widget) is not an option (non-KDE, or KDE Plasma 5).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/tray_1.3.png" alt="Tray icon with menu open" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/tray_1.3.png" alt="Tray icon with menu open" width="960">
 </p>
 
 ## Table of Contents
@@ -48,7 +48,7 @@ See [Installation](Installation) for the package commands (CUDA / CPU × deb / r
 Easiest way: open `dictee-setup` → **Visual feedback** tab → turn on **Show notification area icon** → **Apply**. The tray starts immediately and comes back automatically at every login.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-tray-toggle.png" alt="Show notification area icon toggle in dictee-setup" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-tray-toggle.png" alt="Show notification area icon toggle in dictee-setup" width="960">
 </p>
 
 To disable the tray, do the reverse in the same tab (or click **Quit icon** in the tray menu for a one-off close — it'll come back at the next login).

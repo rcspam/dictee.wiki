@@ -44,7 +44,7 @@ The captions overlaid on the GIF above correspond 1-to-1 with the sections below
 ### 1. Choose an ASR backend
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step1_asr_choice.png" alt="Wizard — ASR backend selection" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step1_asr_choice.png" alt="Wizard — ASR backend selection" width="960">
 </p>
 
 Pick the speech recognition engine that will turn your voice into text. dictee ships with **five backends**: Parakeet-TDT (recommended default), Canary, Vosk, faster-whisper, and Nemotron. Each has a different trade-off on language coverage, latency, accuracy, and VRAM usage.
@@ -55,7 +55,7 @@ Pick the speech recognition engine that will turn your voice into text. dictee s
 ### 2. Configure the ASR backend
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step2_asr_config.png" alt="Wizard — ASR backend configuration" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step2_asr_config.png" alt="Wizard — ASR backend configuration" width="960">
 </p>
 
 Once a backend is selected, the wizard shows its specific options — model choice (tiny/base/small/medium/large for Whisper, v3/v2/multilingual for Parakeet, etc.), language, hotwords, and backend-specific toggles (VAD, beam size, compute type).
@@ -66,7 +66,7 @@ Once a backend is selected, the wizard shows its specific options — model choi
 ### 3. Keyboard shortcuts
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step3_shortcuts.png" alt="Wizard — keyboard shortcut binding" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step3_shortcuts.png" alt="Wizard — keyboard shortcut binding" width="960">
 </p>
 
 Bind the global hotkeys that start / stop dictation, toggle meeting mode, call the post-processing test panel, etc. The wizard pre-fills sensible defaults (F9 / Alt+F9 / Ctrl+F9) and lets you capture new combos by clicking the shortcut row.
@@ -76,7 +76,7 @@ Bind the global hotkeys that start / stop dictation, toggle meeting mode, call t
 ### 4. Choose a translation backend
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step4_translation_choice.png" alt="Wizard — translation backend selection" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step4_translation_choice.png" alt="Wizard — translation backend selection" width="960">
 </p>
 
 Translation is **optional** and **off by default**. If you want dictee to paste translated text instead of the original, pick one of five backends: Google, Bing, LibreTranslate (self-hosted Docker), Ollama (self-hosted LLM), or Canary (built-in ASR translation, no extra backend).
@@ -87,7 +87,7 @@ Translation is **optional** and **off by default**. If you want dictee to paste 
 ### 5. Configure the translation backend
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step5_translation_config.png" alt="Wizard — translation backend configuration" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step5_translation_config.png" alt="Wizard — translation backend configuration" width="960">
 </p>
 
 Source / target languages, model selection (for Ollama), LibreTranslate URL, or Canary target language pair. If the backend is not installed or not reachable, the wizard shows a red warning and the CLI command needed to fix it.
@@ -98,7 +98,7 @@ Source / target languages, model selection (for Ollama), LibreTranslate URL, or 
 ### 6. Install Docker image / Ollama model (if needed)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step6_docker_ollama.png" alt="Wizard — Docker image / Ollama model install" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step6_docker_ollama.png" alt="Wizard — Docker image / Ollama model install" width="960">
 </p>
 
 If you picked LibreTranslate (Docker) or Ollama, the wizard offers to **pull the required resources for you**:
@@ -113,7 +113,7 @@ If the engine itself isn't installed yet, the wizard shows the CLI install one-l
 ### 7. Microphone, visualization, and options
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step7_microphone.png" alt="Wizard — microphone, visualization and options" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step7_microphone.png" alt="Wizard — microphone, visualization and options" width="960">
 </p>
 
 Last configuration step: pick your input device, choose the visual feedback (tray icon only, plasmoid widget, or both), enable auto-unmute, auto-start, meeting mode, and optional services (daemon autostart, passthrough loopback).
@@ -123,7 +123,7 @@ Last configuration step: pick your input device, choose the visual feedback (tra
 ### 8. Tests
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step8_tests.png" alt="Wizard — live test panel" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step8_tests.png" alt="Wizard — live test panel" width="960">
 </p>
 
 The wizard ends with a short **live-test panel**: speak a sentence, see what dictee transcribes, verify post-processing rules, and confirm the pipeline end-to-end. If anything looks off, the back button takes you to the relevant section without losing your answers.

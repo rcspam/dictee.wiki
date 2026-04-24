@@ -7,7 +7,7 @@ dictee ships as **pre-built packages** for the major Linux distributions, plus a
 The recommended path is the **one-liner installer**: it auto-detects your distribution and GPU, adds the NVIDIA CUDA repository if needed, then pulls the right package from the latest GitHub release.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3.png" alt="First-run setup wizard" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3.png" alt="First-run setup wizard" width="960">
 </p>
 
 ## Table of Contents

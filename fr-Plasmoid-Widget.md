@@ -5,7 +5,7 @@
 Le **plasmoid KDE Plasma 6** de dictée est un widget natif que vous ajoutez à un panneau ou au bureau. Il offre une dictée en un clic, une visualisation audio en temps réel avec **5 styles d'animation**, des sélecteurs rapides pour la source audio / le backend ASR / le moteur de traduction / la langue cible, trois boutons d'action (dictée / traduction / meeting) et trois toggles (LLM / Contexte / Short).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_1.3.png" alt="Plasmoid — panneau et popup" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_1.3.png" alt="Plasmoid — panneau et popup" width="960">
 </p>
 
 ## Table des matières
@@ -99,7 +99,7 @@ Interactions :
 ### Représentation complète (popup)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_icon.png" alt="Popup plasmoid" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_icon.png" alt="Popup plasmoid" width="960">
 </p>
 
 Le popup est organisé de haut en bas, avec une bande volume micro sur le côté droit :
@@ -185,7 +185,7 @@ Deux points d'entrée, qui font des choses différentes :
 - **Clic droit sur le widget → Configurer Dictée…** ouvre la boîte de réglages propre au widget, où vous ajustez son comportement et son apparence.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Boîte de réglages du plasmoid" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Boîte de réglages du plasmoid" width="960">
 </p>
 
 La boîte de réglages du widget a une page **General** (ci-dessous) plus les pages Plasma standards **Keyboard Shortcuts** et **About**.
@@ -223,7 +223,7 @@ Les changements s'appliquent en direct — l'aperçu se met à jour quand vous b
 ## Démo animée
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/demo-plasmoid-v2.gif" alt="Plasmoid en action" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/demo-plasmoid-v2.gif" alt="Plasmoid en action" width="960">
 </p>
 
 ## Dépannage

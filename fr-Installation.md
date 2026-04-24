@@ -7,7 +7,7 @@ dictée est distribuée sous forme de **paquets pré-compilés** pour les distri
 Le chemin recommandé est l'**installeur une ligne** : il détecte automatiquement votre distribution et votre GPU, ajoute le dépôt CUDA NVIDIA si nécessaire, puis récupère le bon paquet depuis la dernière release GitHub.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3.png" alt="Assistant de premier lancement" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3.png" alt="Assistant de premier lancement" width="960">
 </p>
 
 ## Table des matières

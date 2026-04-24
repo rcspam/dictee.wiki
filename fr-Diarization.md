@@ -7,7 +7,7 @@ La **diarisation** est la tâche qui répond à *« qui a parlé et quand ? »* 
 La diarisation est idéale pour les **comptes rendus de réunion**, les **interviews** et les **podcasts**. Elle est activée via le toggle **Mode Meeting** du plasmoid/tray, ou avec `dictee --meeting`. Contrairement à la dictée temps-réel, la sortie de diarisation **contourne entièrement le [pipeline de post-traitement](fr-Post-Processing-Overview)** par design — les frontières de locuteurs sont préservées verbatim.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-1_1.3.png" alt="Sortie diarisation avec labels de locuteurs" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-1_1.3.png" alt="Sortie diarisation avec labels de locuteurs" width="960">
 </p>
 
 ## Table des matières

@@ -5,7 +5,7 @@
 L'**icône systray** de Dictée (`dictee-tray`) est une petite icône qui s'installe dans la barre système et qui vous permet de lancer / arrêter une dictée en un clic. Elle fonctionne partout où vous avez une barre système — GNOME, KDE Plasma, XFCE, Cinnamon, MATE, Sway + Waybar, Hyprland + Waybar, LXQt — et c'est l'UI de choix quand le [Plasmoid](fr-Plasmoid-Widget) n'est pas disponible (hors KDE, ou KDE Plasma 5).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/tray_1.3.png" alt="Icône systray avec menu ouvert" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/tray_1.3.png" alt="Icône systray avec menu ouvert" width="960">
 </p>
 
 ## Table des matières
@@ -50,7 +50,7 @@ Voir [Installation](fr-Installation) pour les commandes de paquet (CUDA / CPU ×
 Le plus simple : lancer `dictee-setup` → onglet **Visual feedback** → activer le toggle **Show notification area icon** → **Apply**. Le tray démarre immédiatement et se relance automatiquement à chaque connexion.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-tray-toggle.png" alt="Toggle Show notification area icon dans dictee-setup" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-tray-toggle.png" alt="Toggle Show notification area icon dans dictee-setup" width="960">
 </p>
 
 Pour désactiver le tray, refaites le chemin inverse dans le même onglet (ou cliquez **Quitter l'icône** dans le menu du tray pour une fermeture ponctuelle — il reviendra à la prochaine connexion).

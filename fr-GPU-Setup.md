@@ -65,7 +65,7 @@ nvidia-smi
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/nvidia-smi.png" alt="Sortie nvidia-smi sur RTX 4070 / pilote 590 / CUDA 13.1" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/nvidia-smi.png" alt="Sortie nvidia-smi sur RTX 4070 / pilote 590 / CUDA 13.1" width="960">
 </p>
 
 Si `nvidia-smi` est absent ou signale « no devices found », installez le pilote propriétaire NVIDIA via l'outillage habituel de votre distribution (voir sections par distro ci-dessous).

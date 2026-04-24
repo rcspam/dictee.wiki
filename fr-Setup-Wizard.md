@@ -44,7 +44,7 @@ Les sous-titres incrustés dans le GIF ci-dessus correspondent 1-pour-1 avec les
 ### 1. Choix du backend ASR
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step1_asr_choice.png" alt="Assistant — sélection du backend ASR" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step1_asr_choice.png" alt="Assistant — sélection du backend ASR" width="960">
 </p>
 
 Choisissez le moteur de reconnaissance vocale qui transformera votre voix en texte. dictée fournit **cinq backends** : Parakeet-TDT (recommandé par défaut), Canary, Vosk, faster-whisper et Nemotron. Chacun a un compromis différent sur couverture linguistique, latence, précision et VRAM.
@@ -55,7 +55,7 @@ Choisissez le moteur de reconnaissance vocale qui transformera votre voix en tex
 ### 2. Configuration du backend ASR
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step2_asr_config.png" alt="Assistant — configuration du backend ASR" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step2_asr_config.png" alt="Assistant — configuration du backend ASR" width="960">
 </p>
 
 Une fois le backend choisi, l'assistant affiche ses options spécifiques — sélection du modèle (tiny/base/small/medium/large pour Whisper, v3/v2/multilingue pour Parakeet, etc.), langue, hotwords, et bascules propres au backend (VAD, beam size, compute type).
@@ -66,7 +66,7 @@ Une fois le backend choisi, l'assistant affiche ses options spécifiques — sé
 ### 3. Raccourcis clavier
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step3_shortcuts.png" alt="Assistant — attribution des raccourcis clavier" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step3_shortcuts.png" alt="Assistant — attribution des raccourcis clavier" width="960">
 </p>
 
 Assignez les raccourcis globaux qui démarrent / arrêtent la dictée, basculent en mode meeting, ouvrent le panneau de test post-traitement, etc. L'assistant pré-remplit des valeurs par défaut raisonnables (F9 / Alt+F9 / Ctrl+F9) et permet de capturer une nouvelle combinaison en cliquant sur la ligne du raccourci.
@@ -76,7 +76,7 @@ Assignez les raccourcis globaux qui démarrent / arrêtent la dictée, basculent
 ### 4. Choix du backend de traduction
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step4_translation_choice.png" alt="Assistant — sélection du backend de traduction" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step4_translation_choice.png" alt="Assistant — sélection du backend de traduction" width="960">
 </p>
 
 La traduction est **optionnelle** et **désactivée par défaut**. Si vous voulez que dictée colle le texte traduit au lieu de l'original, choisissez parmi cinq backends : Google, Bing, LibreTranslate (Docker auto-hébergé), Ollama (LLM auto-hébergé), ou Canary (traduction ASR intégrée, pas de backend supplémentaire).
@@ -87,7 +87,7 @@ La traduction est **optionnelle** et **désactivée par défaut**. Si vous voule
 ### 5. Configuration de la traduction
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step5_translation_config.png" alt="Assistant — configuration du backend de traduction" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step5_translation_config.png" alt="Assistant — configuration du backend de traduction" width="960">
 </p>
 
 Langues source / cible, choix du modèle (pour Ollama), URL LibreTranslate, ou paire de langues Canary. Si le backend n'est pas installé ou injoignable, l'assistant affiche un avertissement rouge et la commande CLI à exécuter pour le corriger.
@@ -98,7 +98,7 @@ Langues source / cible, choix du modèle (pour Ollama), URL LibreTranslate, ou p
 ### 6. Installation image Docker / modèle Ollama (si nécessaire)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step6_docker_ollama.png" alt="Assistant — installation image Docker / modèle Ollama" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step6_docker_ollama.png" alt="Assistant — installation image Docker / modèle Ollama" width="960">
 </p>
 
 Si vous avez choisi LibreTranslate (Docker) ou Ollama, l'assistant propose de **récupérer les ressources nécessaires pour vous** :
@@ -113,7 +113,7 @@ Si le moteur lui-même n'est pas encore installé, l'assistant affiche la comman
 ### 7. Microphone, visualisation et options
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step7_microphone.png" alt="Assistant — microphone, visualisation et options" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step7_microphone.png" alt="Assistant — microphone, visualisation et options" width="960">
 </p>
 
 Dernière étape de configuration : choix du périphérique d'entrée, du retour visuel (tray uniquement, widget plasmoid, ou les deux), activation de l'auto-unmute, de l'auto-démarrage, du mode meeting, et des services optionnels (daemon au démarrage, passthrough loopback).
@@ -123,7 +123,7 @@ Dernière étape de configuration : choix du périphérique d'entrée, du retour
 ### 8. Tests
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step8_tests.png" alt="Assistant — panneau de test en direct" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3_step8_tests.png" alt="Assistant — panneau de test en direct" width="960">
 </p>
 
 L'assistant se termine par un **panneau de test en direct** : prononcez une phrase, voyez ce que dictée transcrit, vérifiez les règles de post-traitement, et confirmez le pipeline de bout en bout. Si quelque chose cloche, le bouton Précédent vous ramène à la section concernée sans perdre vos réponses.

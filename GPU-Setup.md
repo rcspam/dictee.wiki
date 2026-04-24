@@ -65,7 +65,7 @@ nvidia-smi
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/nvidia-smi.png" alt="nvidia-smi output on RTX 4070 / driver 590 / CUDA 13.1" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/nvidia-smi.png" alt="nvidia-smi output on RTX 4070 / driver 590 / CUDA 13.1" width="960">
 </p>
 
 If `nvidia-smi` is missing or reports "no devices found", install the proprietary NVIDIA driver via your distribution's usual tooling (see the per-distro sections below).

@@ -7,7 +7,7 @@
 Diarization is ideal for **meeting notes**, **interviews**, and **podcasts**. It is enabled via the **Meeting mode** toggle in the plasmoid/tray, or with `dictee --meeting`. Unlike real-time dictation, diarization output **bypasses the entire [post-processing pipeline](Post-Processing-Overview)** by design — speaker boundaries are preserved verbatim.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-1_1.3.png" alt="Diarization output with speaker labels" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-1_1.3.png" alt="Diarization output with speaker labels" width="960">
 </p>
 
 ## Table of Contents
