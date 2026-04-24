@@ -109,7 +109,7 @@ The popup is organized top-to-bottom, with a microphone volume strip on the righ
 | Icon | Label | Meaning |
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-offline.svg" width="32"> | *Stopped* / *Not installed* / *Not configured* | Daemon offline |
-| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-transcribing.svg" width="32"> | *Active* | Daemon ready, no dictation in progress |
+| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-idle.svg" width="32"> | *Active* | Daemon ready, no dictation in progress |
 | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-recording.svg" width="32"> | *Recording…* | Currently capturing audio |
 | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-transcribing.svg" width="32"> | *Transcribing…* | Processing captured audio |
 | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-switching.svg" width="32"> | *Switching…* | Switching ASR backend |

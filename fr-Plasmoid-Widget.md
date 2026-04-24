@@ -109,7 +109,7 @@ Le popup est organisé de haut en bas, avec une bande volume micro sur le côté
 | Icône | Label | Signification |
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-offline.svg" width="32"> | *Arrêté* / *Non installé* / *Non configuré* | Daemon offline |
-| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-transcribing.svg" width="32"> | *Actif* | Daemon prêt, pas de dictée en cours |
+| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-idle.svg" width="32"> | *Actif* | Daemon prêt, pas de dictée en cours |
 | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-recording.svg" width="32"> | *Enregistrement…* | Capture audio en cours |
 | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-transcribing.svg" width="32"> | *Transcription…* | Traitement de l'audio capturé |
 | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-switching.svg" width="32"> | *Changement…* | Changement de backend ASR |
