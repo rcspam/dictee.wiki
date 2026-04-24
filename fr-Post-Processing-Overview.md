@@ -7,7 +7,7 @@ La sortie ASR brute est rarement parfaite. dictée exécute un **pipeline config
 Chaque étape est configurable via l'onglet **Post-traitement** de l'[assistant de configuration](fr-Installation), et peut être testée en direct via le **panneau de test** intégré sans lancer de dictée réelle. Cette page donne une vue à vol d'oiseau ; des pages dédiées couvrent chaque sous-système majeur ([Rules-and-Dictionary](fr-Rules-and-Dictionary), [LLM-Correction](fr-LLM-Correction), [Numbers-Dates-Continuation](fr-Numbers-Dates-Continuation)).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp.png" alt="Onglet Post-traitement avec sidebar de navigation" width="960">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/pp_pipeline.gif" alt="Parcours des pages Post-traitement de dictee-setup" width="960">
 </p>
 
 ## Table des matières
@@ -189,12 +189,6 @@ Signification : 🎙 **micro** (entrée audio) → **ASR** (transcription) → �
 **Config** : réglage "Méthode de collage" du wizard. Défaut : `dotool type`.
 
 ---
-
-## Démo animée du pipeline
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/postprocess.gif" alt="Pipeline post-traitement en action" width="900">
-</p>
 
 ## Panneau de test en direct
 

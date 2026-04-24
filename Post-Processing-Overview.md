@@ -7,7 +7,7 @@ Raw ASR output is rarely perfect. dictee runs a **configurable 12-step pipeline*
 Every step is configurable via the [Setup Wizard](Installation) **Post-processing** tab, and can be tested live via the integrated **Test panel** without running real dictation. This page gives a bird's-eye view; dedicated pages cover each major subsystem ([Rules-and-Dictionary](Rules-and-Dictionary), [LLM-Correction](LLM-Correction), [Numbers-Dates-Continuation](Numbers-Dates-Continuation)).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-pp.png" alt="Post-processing tab with sidebar navigation" width="960">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/pp_pipeline.gif" alt="Walk-through of the dictee-setup Post-processing pages" width="960">
 </p>
 
 ## Table of Contents
@@ -189,12 +189,6 @@ Read it as: 🎙 **mic** (audio input) → **ASR** (transcription) → 🔤 **tr
 **Config**: wizard's "Paste method" setting. Default: `dotool type`.
 
 ---
-
-## Animated pipeline demo
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/postprocess.gif" alt="Post-processing pipeline in action" width="900">
-</p>
 
 ## Live test panel
 
