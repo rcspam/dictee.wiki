@@ -79,18 +79,14 @@ The widget appears in a **compact** form on panels (circular icon with status co
 
 The panel icon is a live **audio waveform** that reacts to the microphone in real time. It's animated during recording and transcription, and static (stylized waveform) when idle.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_icon.png" alt="Compact icon colors by state" width="360">
-</p>
-
 Colors follow the active Plasma theme:
 
-| State | Color | Meaning |
+| State | Icon | Meaning |
 |---|---|---|
-| Idle | theme text color (black on light, white on dark) | Daemon ready, waiting for dictation |
-| Recording | theme highlight color (blue on Breeze) | Recording in progress |
-| Transcribing | theme positive color (green on Breeze) | Daemon is processing audio — icon pulses softly |
-| Offline | theme negative color (red on Breeze) | Daemon stopped or not installed — icon dims to 70% |
+| Idle | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-idle.svg" width="48"> | Daemon ready, waiting for dictation — theme text color (black on light, white on dark) |
+| Recording | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-recording.svg" width="48"> | Recording in progress — theme highlight color |
+| Transcribing | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-transcribing.svg" width="48"> | Daemon is processing audio — theme positive color, icon pulses softly |
+| Offline | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-offline.svg" width="48"> | Daemon stopped or not installed — theme negative color, icon dims to 70 % |
 
 Interactions:
 
@@ -100,39 +96,43 @@ Interactions:
 
 ### Full representation (popup)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_icon.png" alt="Plasmoid popup" width="720">
+</p>
+
 The popup is organized top-to-bottom, with a microphone volume strip on the right side:
 
 **Header** — "Dictée" title + 📌 pin button (keeps the popup open instead of closing on click-outside).
 
 **Daemon status row** — a framed group with a colored dot and a status label, plus a small ▶ / ■ button to start or stop the daemon:
 
-| Dot color | Label | Meaning |
+| Icon | Label | Meaning |
 |---|---|---|
-| 🔴 Red | *Stopped* / *Not installed* / *Not configured* | Daemon offline |
-| 🟢 Green | *Active* | Daemon ready, no dictation in progress |
-| 🔵 Blue | *Recording…* | Currently capturing audio |
-| 🟢 Green | *Transcribing…* | Processing captured audio |
-| 🟠 Orange | *Switching…* | Switching ASR backend |
-| 🟣 Purple | *Preparing…* / *Diarize ready* / *Diarizing…* | Meeting mode states |
+| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-offline.svg" width="32"> | *Stopped* / *Not installed* / *Not configured* | Daemon offline |
+| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-transcribing.svg" width="32"> | *Active* | Daemon ready, no dictation in progress |
+| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-recording.svg" width="32"> | *Recording…* | Currently capturing audio |
+| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-transcribing.svg" width="32"> | *Transcribing…* | Processing captured audio |
+| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-switching.svg" width="32"> | *Switching…* | Switching ASR backend |
+| <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/plasmoid-icon-diarize.svg" width="32"> | *Preparing…* / *Diarize ready* / *Diarizing…* | Meeting mode states |
 
 Next to the status, a small **Dictée banner** logo and the **Audio source** combo (mic / monitor / app).
 
-**Three main action buttons** (each with a state-dependent label and a red pulsing dot when active):
+**Three main action buttons**:
 
-- 🎙 **Dictation** → **Stop** while recording
-- 🔤 **Translate** → **Stop** while recording
-- 👥 **Meeting** → **Start meeting** when ready → **Stop meeting** while recording (requires Sortformer model)
+- 🎙 **Dictation** — start / stop a dictation
+- 🔤 **Translate** — start / stop a dictation with translation
+- 👥 **Meeting** — *Active* → **Start meeting** → **Stop meeting** (requires Sortformer model)
 
 **Backend + toggles row**:
 
 - **ASR** combo — Parakeet / Canary / Vosk / Whisper (greyed-out if not installed)
 - 🤖 **LLM** / 🎧 **Context** / 🔒 **Short** checkboxes (see [toggles section](#llm--context--short-toggles))
 - **Translation** combo — Google / Bing / Ollama / LibreTranslate (disabled when ASR is Canary, which translates natively)
-- **Target language** combo — the language the 🔤 Translate button translates into (the ASR **source** language is set in `dictee-setup`, not here)
+- **Target language** combo — the translation target language
 
 **Footer row**:
 
-- 📁 **Transcribe file** — open an audio file for transcription
+- 📁 **Transcribe file** — opens the transcription window (see [Transcribe-Files](Transcribe-Files) for the full walkthrough)
 - ⚙ **Configure Dictée** — launches `dictee-setup` (orange border when not yet configured)
 - ↻ **Reset** (red) — stop all processes and restart the daemon
 - 👁 **Preview** toggle — live microphone animation preview (so you can tune sensitivity without recording)
