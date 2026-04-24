@@ -121,7 +121,7 @@ Le popup est organisé de haut en bas, avec une bande volume micro sur le côté
 
 - 🎙 **Dictée** — démarre / stop une dictée
 - 🔤 **Traduire** — démarre / stop une dictée avec traduction
-- 👥 **Meeting** — *Actif* → **Démarrer meeting** → **Arrêter meeting** (nécessite le modèle Sortformer)
+- 👥 **Meeting** — active puis démarre et arrête (nécessite le modèle Sortformer)
 
 **Rangée backend + toggles** :
 

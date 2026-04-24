@@ -121,7 +121,7 @@ Next to the status, a small **Dictée banner** logo and the **Audio source** com
 
 - 🎙 **Dictation** — start / stop a dictation
 - 🔤 **Translate** — start / stop a dictation with translation
-- 👥 **Meeting** — *Active* → **Start meeting** → **Stop meeting** (requires Sortformer model)
+- 👥 **Meeting** — activates, then starts and stops (requires Sortformer model)
 
 **Backend + toggles row**:
 
