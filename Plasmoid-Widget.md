@@ -16,7 +16,6 @@ Any change you make in the plasmoid is mirrored instantly in the [Tray-Icon](Tra
 - [Add to panel or desktop](#add-to-panel-or-desktop)
 - [Compact vs full representation](#compact-vs-full-representation)
 - [5 animation styles](#5-animation-styles)
-- [Selectors: audio / ASR / translation / language](#selectors)
 - [LLM / Context / Short toggles](#llm--context--short-toggles)
 - [Configuration](#configuration)
 - [Troubleshooting](#troubleshooting)
@@ -76,45 +75,71 @@ The widget appears in a **compact** form on panels (circular icon with status co
 
 ## Compact vs full representation
 
-### Compact representation
+### Compact representation (panel icon)
 
-- **Circular icon** (microphone) with color coding:
-  - Gray: idle (daemon ready, no dictation)
-  - Green: recording
-  - Blue: transcribing
-  - Orange: setup needed (first run)
-  - Red: daemon offline
-- **Tooltip** on hover shows current backend and shortcut
-- **Click** → opens the full popup
+The panel icon is a live **audio waveform** that reacts to the microphone in real time. It's animated during recording and transcription, and static (stylized waveform) when idle.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_icon.png" alt="Compact icon colors by state" width="360">
+</p>
+
+Colors follow the active Plasma theme:
+
+| State | Color | Meaning |
+|---|---|---|
+| Idle | theme text color (black on light, white on dark) | Daemon ready, waiting for dictation |
+| Recording | theme highlight color (blue on Breeze) | Recording in progress |
+| Transcribing | theme positive color (green on Breeze) | Daemon is processing audio — icon pulses softly |
+| Offline | theme negative color (red on Breeze) | Daemon stopped or not installed — icon dims to 70% |
+
+Interactions:
+
+- **Left click** → open / close the popup
+- **Middle click** → start / stop dictation directly without opening the popup
+- **Hover** → tooltip showing current backend and shortcut
 
 ### Full representation (popup)
 
-Three main **action buttons** (each with a state-dependent label and a red pulsing dot when active):
+The popup is organized top-to-bottom, with a microphone volume strip on the right side:
+
+**Header** — "Dictée" title + 📌 pin button (keeps the popup open instead of closing on click-outside).
+
+**Daemon status row** — a framed group with a colored dot and a status label, plus a small ▶ / ■ button to start or stop the daemon:
+
+| Dot color | Label | Meaning |
+|---|---|---|
+| 🔴 Red | *Stopped* / *Not installed* / *Not configured* | Daemon offline |
+| 🟢 Green | *Active* | Daemon ready, no dictation in progress |
+| 🔵 Blue | *Recording…* | Currently capturing audio |
+| 🟢 Green | *Transcribing…* | Processing captured audio |
+| 🟠 Orange | *Switching…* | Switching ASR backend |
+| 🟣 Purple | *Preparing…* / *Diarize ready* / *Diarizing…* | Meeting mode states |
+
+Next to the status, a small **Dictée banner** logo and the **Audio source** combo (mic / monitor / app).
+
+**Three main action buttons** (each with a state-dependent label and a red pulsing dot when active):
 
 - 🎙 **Dictation** → **Stop** while recording
-- 🌐 **Translate** → **Stop** while recording
-- 👥 **Meeting** → **Start meeting** when ready → **Stop meeting** while recording (requires Sortformer model for speaker diarization)
+- 🔤 **Translate** → **Stop** while recording
+- 👥 **Meeting** → **Start meeting** when ready → **Stop meeting** while recording (requires Sortformer model)
 
-Three **toggles** (see [section below](#llm--context--short-toggles) for details):
+**Backend + toggles row**:
 
-- 🤖 **LLM** — enable/disable Ollama post-processing (grammar + spell correction)
-- 🎧 **Context** — accumulate audio from previous dictations to improve recognition of short or technical words
-- 🔒 **Short** — keepcaps for acronyms
+- **ASR** combo — Parakeet / Canary / Vosk / Whisper (greyed-out if not installed)
+- 🤖 **LLM** / 🎧 **Context** / 🔒 **Short** checkboxes (see [toggles section](#llm--context--short-toggles))
+- **Translation** combo — Google / Bing / Ollama / LibreTranslate (disabled when ASR is Canary, which translates natively)
+- **Target language** combo — the language the 🔤 Translate button translates into (the ASR **source** language is set in `dictee-setup`, not here)
 
-Additional controls in the popup:
+**Footer row**:
 
-- Large animated status indicator with the selected [animation style](#5-animation-styles)
-- **Audio source** combo — pick the mic, monitor or app to record from
-- **ASR backend** combo — Parakeet / Canary / Vosk / Whisper (greyed-out if not installed)
-- **Translation engine** combo — Google / Bing / Ollama / LibreTranslate (disabled when ASR is Canary, which translates natively)
-- **Target language** combo — only used by the 🌐 Translate button
 - 📁 **Transcribe file** — open an audio file for transcription
-- ⚙ **Configure Dictée** — launches `dictee-setup` (orange border if not yet configured)
+- ⚙ **Configure Dictée** — launches `dictee-setup` (orange border when not yet configured)
 - ↻ **Reset** (red) — stop all processes and restart the daemon
-- 👁 **Preview** toggle — live microphone animation preview
-- Microphone **volume slider** and mute indicator on the right side
+- 👁 **Preview** toggle — live microphone animation preview (so you can tune sensitivity without recording)
 
-The popup closes automatically when you trigger dictation, or when you click outside it.
+**Right column** (microphone strip): mic mute indicator at the top, vertical volume slider with a live level meter.
+
+The popup closes automatically when you trigger dictation, or when you click outside (unless pinned).
 
 ---
 
@@ -131,20 +156,6 @@ During recording, the widget shows a real-time audio visualization. Five styles 
 | **Waveform** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-waveform.svg" width="80"> | Scrolling amplitude waveform (oscilloscope-style) | |
 
 Each style has its own settings (sensitivity, colors, size, speed) — tweak them via right-click → **Configure Dictée…**.
-
----
-
-<a id="selectors"></a>
-## Selectors: audio / ASR / translation / language
-
-The popup exposes four combo boxes, all changing settings on the fly (no restart):
-
-- **Audio source** — picks the recording device. The list comes from PipeWire/PulseAudio and includes physical mics, monitor sources (to capture system audio) and individual apps.
-- **ASR backend** — Parakeet, Canary, Vosk or Whisper. Only installed backends are enabled; the others appear greyed-out. Each backend has its own language coverage (25 languages for Parakeet, 4 for Canary, 99 for Whisper, 20+ for Vosk).
-- **Translation engine** — Google, Bing, Ollama or LibreTranslate. Disabled when the ASR backend is Canary (Canary translates natively, so no external engine is needed). Red border if LibreTranslate or Ollama isn't running.
-- **Target language** — the language the 🌐 Translate button translates *into*. The list is refreshed to match the active translation engine.
-
-The source language used by the ASR backend follows the combo in `dictee-setup`, not this popup.
 
 ---
 
