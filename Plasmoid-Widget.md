@@ -23,7 +23,7 @@ The dictee **KDE Plasma 6 plasmoid** is a native widget you add to a panel or de
 ## Requirements
 
 - **KDE Plasma 6** (6.0 or later) — Plasma 5 is not supported; use the [Tray-Icon](Tray-Icon) instead
-- `dictee` main binary installed (see [Installation](Installation))
+- Dictée app installed (see [Installation](Installation))
 
 ---
 

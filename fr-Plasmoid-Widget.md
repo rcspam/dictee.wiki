@@ -23,7 +23,7 @@ Le **plasmoid KDE Plasma 6** de dictée est un widget natif que vous ajoutez à 
 ## Prérequis
 
 - **KDE Plasma 6** (6.0 ou plus récent) — Plasma 5 n'est pas supporté ; utilisez l'[icône systray](fr-Tray-Icon) à la place
-- Binaire principal `dictee` installé (voir [Installation](fr-Installation))
+- L'applicatif Dictée installé (voir [Installation](fr-Installation))
 
 ---
 
