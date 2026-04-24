@@ -145,17 +145,25 @@ Le mel-spectrogramme complet est chargé d'un bloc dans l'encodeur — pas de ch
 
 Sur **RTX 4070 Laptop (8 Go)** — mesures réelles via `nvidia-smi` :
 
-- Daemon démarré, modèle chargé : **~5 Go VRAM**
-- Pic pendant inférence sur utterance 5 s : **~5,1 Go**
-- Audio context buffer (si activé) : n/a (Canary ne l'utilise pas)
+- Daemon démarré, modèle chargé : **~5,3 Go VRAM**
+- Pic pendant inférence sur utterance 5 s : **~5,3 Go** (stable)
+- Pic pendant inférence sur utterance 60 s : **~6,3 Go** (+1 Go pour les matrices d'attention)
 
-**Limite pratique** : Canary ne fait **pas de chunking interne**. Au-delà d'environ **10-15 s d'audio par appel**, le décodeur part en boucle de hallucination ou tronque abruptement la sortie. Nos mesures (voir [Benchmarks](#benchmarks)) :
+**L'attention de l'encodeur FastConformer est quadratique en longueur de séquence** — la VRAM nécessaire au pic grandit avec la durée. Sur une 4070 Laptop de 8 Go, les limites pratiques dépendent de la **VRAM libre au moment de l'appel** :
 
-- 3-10 s : transcription propre
-- 30 s : hallucination (loop jusqu'au plafond de tokens, ~30 s d'inférence pour un texte répété)
-- 60 s+ : sortie tronquée, souvent vide
+| Durée audio | Pic VRAM estimé | Besoin de VRAM libre (min) | Résultat |
+|---|---|---|---|
+| 3-10 s | ~5,3 Go | ~200 Mo | Propre |
+| 30 s | ~5,3 Go | ~300 Mo | Propre (voir benchs) |
+| 60 s | ~6,3 Go | ~1 Go | Sortie **tronquée** (~780 chars) |
+| 300 s (5 min) | OOM silencieux | — | Sortie **vide** (~340 chars) |
 
-**Recommandation** : utiliser Canary pour des dictées courtes (tweets, messages, corrections, phrases isolées). Pour des fichiers longs, utiliser Parakeet ou Whisper qui gèrent le chunking.
+**Cas piégeux** : si d'autres processus GPU tournent (Ollama, jeu, navigateur avec accélération, etc.) et mordent sur la VRAM disponible, Canary peut partir en **boucle d'hallucination** sur une durée qui passerait normalement. Observé sur un bench 30 s avec seulement ~4,2 Go libres au départ : latence 30,4 s et sortie répétée jusqu'au plafond de tokens (~2 432 chars). Le même bench avec ~2,5 Go libres au départ (Ollama arrêté) : latence 1,55 s, sortie propre.
+
+**Recommandations** :
+- Sur 8 Go VRAM : Canary est fiable **jusqu'à 30 s** si rien d'autre ne tape sur le GPU
+- Au-delà : passer sur Parakeet (chunking interne, pas de plafond tangible) ou Whisper
+- Pour transcrire de longs fichiers audio (réunion, podcast), toujours utiliser Parakeet — Canary n'est pas conçu pour ça
 
 ---
 
@@ -224,18 +232,20 @@ Mesurés sur TUXEDO InfinityBook Pro Gen8 (MK2) — Intel Core i7-13700H, RTX 40
 
 ### Latence chaude par durée d'utterance
 
-5 runs par durée + 1 warm-up discardé, clips générés par concaténation LibriSpeech dev-clean :
+5 runs par durée + 1 warm-up discardé, clips générés par concaténation LibriSpeech dev-clean. **Canary chargé seul** (Parakeet stoppé) pour maximiser la VRAM libre au moment de l'appel.
 
 | Longueur audio | Canary (RTX 4070) | Parakeet (RTX 4070) | Observation Canary |
 |---|---|---|---|
-| 3 s | **0,140 s** (min 0,138 · max 0,143) | 0,039 s | Propre |
-| 5 s | **0,177 s** (min 0,171 · max 0,185) | 0,045 s | Propre |
-| 10 s | **0,355 s** (min 0,346 · max 0,366) | 0,081 s | Propre |
-| 30 s | **30,4 s** (min 26,6 · max 33,6) ⚠ | 0,414 s | Hallucination loop |
-| 60 s | 5,3 s | 0,711 s | Sortie tronquée (~780 chars) |
-| 300 s | 1,06 s | 5,58 s | Sortie quasi vide (~340 chars) |
+| 3 s | **0,203 s** (min 0,200 · max 0,213) | 0,039 s | Propre |
+| 5 s | **0,219 s** (min 0,219 · max 0,237) | 0,045 s | Propre |
+| 10 s | **0,401 s** (min 0,396 · max 0,431) | 0,081 s | Propre |
+| 30 s | **1,554 s** (min 1,538 · max 1,566) | 0,414 s | Propre (721 chars) |
+| 60 s | 4,05 s | 0,711 s | **Tronqué** (~780 chars) |
+| 300 s (5 min) | 0,26 s | 5,58 s | **Vide** (~340 chars, OOM silencieux) |
 
-Au-delà de 10-15 s, Canary décroche : le décodeur boucle jusqu'au plafond de tokens (30 s) ou bail early (60+ s). Parakeet reste linéaire sur toute la plage grâce à son chunking interne.
+Parakeet reste linéaire sur toute la plage grâce à son chunking interne (RTF ~54× temps-réel même sur 5 min). Canary reste fiable jusqu'à 30 s puis décroche — l'encodeur a besoin de plus de VRAM que disponible pour faire rentrer toute l'attention.
+
+> **Note sur la sensibilité à la VRAM** : un premier bench avec seulement ~4,2 Go libres au départ (Ollama + Chrome actifs) donnait **30,4 s** sur le clip 30 s (hallucination loop, 2 432 chars répétés). Avec Ollama arrêté (~2,5 Go libres au minimum pendant l'inférence), le même clip est traité proprement en 1,55 s. Sur une machine chargée, Canary peut basculer en mode dégradé bien avant d'atteindre sa « vraie » limite.
 
 ### WER & CER (Mozilla Common Voice / LibriSpeech, 20 clips par langue)
 
