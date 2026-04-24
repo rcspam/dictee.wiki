@@ -12,7 +12,6 @@ The **dictee tray icon** (`dictee-tray`) is a small icon that sits in your syste
 - [When to use tray vs plasmoid](#when-to-use-tray-vs-plasmoid)
 - [Install](#install)
 - [Launch it](#launch-it)
-- [Start on login](#start-on-login)
 - [How to use it](#how-to-use-it)
   - [Clicks](#clicks)
   - [Right-click menu](#right-click-menu)
@@ -46,28 +45,27 @@ See [Installation](Installation) for the package commands (CUDA / CPU × deb / r
 
 ## Launch it
 
-From a terminal:
+Easiest way: open `dictee-setup` → **Visual feedback** tab → turn on **Show notification area icon** → **Apply**. The tray starts immediately and comes back automatically at every login.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-tray-toggle.png" alt="Show notification area icon toggle in dictee-setup" width="720">
+</p>
+
+To disable the tray, do the reverse in the same tab (or click **Quit icon** in the tray menu for a one-off close — it'll come back at the next login).
+
+### Command line (optional)
+
+If you prefer to manage the service yourself:
 
 ```bash
-dictee-tray &
-```
-
-Close it: right-click the icon → **Quit icon**, or press `Ctrl+C` in the terminal that launched it.
-
----
-
-## Start on login
-
-To have the tray appear automatically after every login:
-
-```bash
+# Start now + autostart on login
 systemctl --user enable --now dictee-tray
-```
 
-To stop auto-start:
-
-```bash
+# Stop + remove autostart
 systemctl --user disable --now dictee-tray
+
+# One-off launch, no autostart
+dictee-tray &
 ```
 
 The tray waits for the graphical session to be ready before showing up, so there's no race with your panel or shell.

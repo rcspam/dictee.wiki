@@ -12,7 +12,6 @@ L'**icône systray** de Dictée (`dictee-tray`) est une petite icône qui s'inst
 - [Tray vs plasmoid — lequel choisir ?](#tray-vs-plasmoid)
 - [Installation](#installation)
 - [Lancer l'icône](#lancer-licone)
-- [Démarrer à la connexion](#démarrer-à-la-connexion)
 - [Utilisation](#utilisation)
   - [Clics](#clics)
   - [Menu clic-droit](#menu-clic-droit)
@@ -48,28 +47,27 @@ Voir [Installation](fr-Installation) pour les commandes de paquet (CUDA / CPU ×
 <a id="lancer-licone"></a>
 ## Lancer l'icône
 
-Depuis un terminal :
+Le plus simple : lancer `dictee-setup` → onglet **Visual feedback** → activer le toggle **Show notification area icon** → **Apply**. Le tray démarre immédiatement et se relance automatiquement à chaque connexion.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-tray-toggle.png" alt="Toggle Show notification area icon dans dictee-setup" width="720">
+</p>
+
+Pour désactiver le tray, refaites le chemin inverse dans le même onglet (ou cliquez **Quitter l'icône** dans le menu du tray pour une fermeture ponctuelle — il reviendra à la prochaine connexion).
+
+### Ligne de commande (optionnel)
+
+Si vous préférez gérer le service à la main :
 
 ```bash
-dictee-tray &
-```
-
-Pour la fermer : clic droit sur l'icône → **Quitter l'icône**, ou `Ctrl+C` dans le terminal qui l'a lancée.
-
----
-
-## Démarrer à la connexion
-
-Pour que le tray apparaisse automatiquement à chaque connexion :
-
-```bash
+# Démarrage immédiat + auto-start à la connexion
 systemctl --user enable --now dictee-tray
-```
 
-Pour désactiver le démarrage auto :
-
-```bash
+# Arrêt + suppression de l'auto-start
 systemctl --user disable --now dictee-tray
+
+# Lancement ponctuel sans auto-start
+dictee-tray &
 ```
 
 Le tray attend que la session graphique soit prête avant de s'afficher, donc pas de course avec votre panneau ou votre shell.
