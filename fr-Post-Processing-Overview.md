@@ -27,15 +27,14 @@ Chaque étape est configurable via l'onglet **Post-traitement** de l'[assistant 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/microphone-symbolic-dark.svg" alt="micro" width="48" title="Entrée microphone">
   &nbsp;→&nbsp;
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/asr-symbolic-dark.svg" alt="ASR" width="48" title="Backend ASR">
-  &nbsp;→&nbsp;
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/workspacelistentryicon-pencilandpaper-symbolic-dark.svg" alt="post-traitement" width="48" title="Pipeline de post-traitement">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/asr-symbolic-dark.svg" alt="ASR" width="48" title="Transcription ASR">
   &nbsp;→&nbsp;
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/translate-symbolic-orange-dark.svg" alt="traduction (optionnelle)" width="48" title="Traduction (optionnelle)">
-  &nbsp;→&nbsp;<b>collage</b>
+  &nbsp;→&nbsp;
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/workspacelistentryicon-pencilandpaper-symbolic-dark.svg" alt="texte final" width="48" title="Texte final saisi dans l'application active">
 </p>
 
-Le même jeu d'icônes est utilisé par la visualisation du pipeline en haut de l'onglet Post-traitement dans `dictee-setup`.
+Signification : 🎙 **micro** (entrée audio) → **ASR** (transcription) → 🔤 **traduction** *optionnelle* → ✏️ **texte final** saisi dans l'application active. Les étapes de post-traitement (détaillées plus bas) s'intercalent entre l'ASR et le texte final. C'est exactement le même jeu d'icônes que la visualisation en haut de l'onglet Post-traitement dans `dictee-setup`.
 
 ```
 ┌─────────────────────────────────┐

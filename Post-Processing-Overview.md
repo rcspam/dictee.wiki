@@ -27,15 +27,14 @@ Every step is configurable via the [Setup Wizard](Installation) **Post-processin
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/microphone-symbolic-dark.svg" alt="mic" width="48" title="Microphone input">
   &nbsp;→&nbsp;
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/asr-symbolic-dark.svg" alt="ASR" width="48" title="ASR backend">
-  &nbsp;→&nbsp;
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/workspacelistentryicon-pencilandpaper-symbolic-dark.svg" alt="post-processing" width="48" title="Post-processing pipeline">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/asr-symbolic-dark.svg" alt="ASR" width="48" title="ASR transcription">
   &nbsp;→&nbsp;
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/translate-symbolic-orange-dark.svg" alt="translate (optional)" width="48" title="Translation (optional)">
-  &nbsp;→&nbsp;<b>paste</b>
+  &nbsp;→&nbsp;
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/icons/workspacelistentryicon-pencilandpaper-symbolic-dark.svg" alt="final text" width="48" title="Final text typed into the active application">
 </p>
 
-The same icon set is used by the pipeline visualization at the top of the Post-processing tab in `dictee-setup`.
+Read it as: 🎙 **mic** (audio input) → **ASR** (transcription) → 🔤 **translate** *optional* → ✏️ **final text** typed into the active application (by default via `dotool type` — clipboard paste is an alternative). The post-processing steps (detailed below) sit between ASR and the final text. It's the same icon set as the pipeline visualization at the top of the Post-processing tab in `dictee-setup`.
 
 ```
 ┌─────────────────────────────────┐
