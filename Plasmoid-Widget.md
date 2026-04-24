@@ -175,7 +175,7 @@ Two entry points, doing different things:
 - **Right-click on the widget → Configure Dictée…** opens the widget's own settings dialog, where you tune the behaviour and look of the plasmoid itself.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Plasmoid settings dialog" width="560">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Plasmoid settings dialog" width="720">
 </p>
 
 The widget settings dialog has a **General** page (below) plus the standard Plasma **Keyboard Shortcuts** and **About** pages.

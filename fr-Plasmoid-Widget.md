@@ -175,7 +175,7 @@ Deux points d'entrée, qui font des choses différentes :
 - **Clic droit sur le widget → Configurer Dictée…** ouvre la boîte de réglages propre au widget, où vous ajustez son comportement et son apparence.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Boîte de réglages du plasmoid" width="560">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Boîte de réglages du plasmoid" width="720">
 </p>
 
 La boîte de réglages du widget a une page **General** (ci-dessous) plus les pages Plasma standards **Keyboard Shortcuts** et **About**.
