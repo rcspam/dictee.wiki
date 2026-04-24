@@ -110,7 +110,7 @@ DICTEE_LANG_SOURCE=fr dictee
 DICTEE_LANG_SOURCE=fr DICTEE_LANG_TARGET=en dictee --translate
 ```
 
-The Rust Canary implementation (in `src/canary.rs`) was originally ported from [onnx-asr](https://github.com/istupakov/onnx-asr) and is now fully self-contained.
+The Rust Canary implementation (in `src/canary.rs`) was originally ported from [onnx-asr](https://github.com/istupakov/onnx-asr) and **is now fully self-contained**.
 
 ---
 
