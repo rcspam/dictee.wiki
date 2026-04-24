@@ -8,10 +8,10 @@
 - Installation · [🇬🇧](Installation) · [🇫🇷](fr-Installation)
 - Setup-Wizard · [🇬🇧](Setup-Wizard) · [🇫🇷](fr-Setup-Wizard)
 - Configuration · [🇬🇧](Configuration) · [🇫🇷](fr-Configuration)
-- GPU-Setup · [🇬🇧](GPU-Setup) · [🇫🇷](fr-GPU-Setup)
 - Plasmoid-Widget · [🇬🇧](Plasmoid-Widget) · [🇫🇷](fr-Plasmoid-Widget)
 - Tray-Icon · [🇬🇧](Tray-Icon) · [🇫🇷](fr-Tray-Icon)
 - Keyboard-Shortcuts · [🇬🇧](Keyboard-Shortcuts) · [🇫🇷](fr-Keyboard-Shortcuts)
+- GPU-Setup · [🇬🇧](GPU-Setup) · [🇫🇷](fr-GPU-Setup)
 
 **Speech recognition / ASR**
 - ASR-Backends · [🇬🇧](ASR-Backends) · [🇫🇷](fr-ASR-Backends)

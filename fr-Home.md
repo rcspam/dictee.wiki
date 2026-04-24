@@ -20,10 +20,10 @@ Ce wiki est le compagnon technique du [README](https://github.com/rcspam/dictee/
 - [Installation](fr-Installation) — une ligne, `.deb`/`.rpm`/AUR/tarball, aarch64/Jetson, distros non packagées
 - [Setup-Wizard](fr-Setup-Wizard) — assistant guidé en 8 étapes au premier lancement, GIF complet du parcours
 - [Configuration](fr-Configuration) — référence onglet par onglet de l'interface dictee-setup (tous les backends, PP, options UI)
-- [GPU-Setup](fr-GPU-Setup) — prérequis CUDA par distribution, cuDNN, détection GPU, fallback CPU
 - [Plasmoid-Widget](fr-Plasmoid-Widget) — widget KDE Plasma 6, 5 styles d'animation, réglages avancés
 - [Tray-Icon](fr-Tray-Icon) — icône systray, thèmes clair/sombre, GNOME/Ubuntu (AppIndicator)
 - [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — capture KDE/GNOME, WM en mosaïque (Sway/i3/Hyprland)
+- [GPU-Setup](fr-GPU-Setup) — prérequis CUDA par distribution, cuDNN, détection GPU, fallback CPU
 
 ### Reconnaissance vocale (ASR)
 - [ASR-Backends](fr-ASR-Backends) — table comparative, quand choisir chaque backend
