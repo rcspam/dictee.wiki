@@ -46,19 +46,13 @@ sudo dnf install ./dictee-cpu-1.3.0-1.x86_64.rpm
 makepkg -si
 ```
 
-Plasmoid only, without the rest of dictee — two options:
+Plasmoid only, without the rest of dictee — Fedora RPM only:
 
 ```bash
-# Fedora: standalone RPM
 sudo dnf install ./dictee-plasmoid-1.3.0-1.noarch.rpm
-
-# Any distro with KDE Plasma 6: the raw .plasmoid file
-kpackagetool6 -t Plasma/Applet -i ./dictee.plasmoid
 ```
 
-> There is no standalone `.deb` for the plasmoid — on Debian/Ubuntu, use the main package (cuda/cpu) or the raw `.plasmoid`.
-
-To uninstall the standalone plasmoid:
+To uninstall:
 
 ```bash
 kpackagetool6 -t Plasma/Applet -r com.github.rcspam.dictee
