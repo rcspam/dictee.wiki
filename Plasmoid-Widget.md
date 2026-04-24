@@ -100,7 +100,7 @@ Interactions:
 
 The popup is organized top-to-bottom, with a microphone volume strip on the right side:
 
-**Header** — "Dictée" title + <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/window-pin.svg" width="16" align="middle"> pin button (keeps the popup open instead of closing on click-outside).
+**Header** — "Dictée" title + <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/window-pin.svg" width="22" height="22" style="vertical-align: middle;"> pin button (keeps the popup open instead of closing on click-outside).
 
 **Daemon status row** — a framed group with a colored dot and a status label, plus a small ▶ / ■ button to start or stop the daemon:
 

@@ -100,7 +100,7 @@ Interactions :
 
 Le popup est organisé de haut en bas, avec une bande volume micro sur le côté droit :
 
-**En-tête** — titre « Dictée » + bouton <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/window-pin.svg" width="16" align="middle"> pin (garde le popup ouvert au lieu de se fermer au clic extérieur).
+**En-tête** — titre « Dictée » + bouton <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/window-pin.svg" width="22" height="22" style="vertical-align: middle;"> pin (garde le popup ouvert au lieu de se fermer au clic extérieur).
 
 **Rangée statut daemon** — un groupe encadré avec un rond coloré et un label d'état, plus un petit bouton ▶ / ■ pour démarrer ou arrêter le daemon :
 
