@@ -78,9 +78,9 @@ The tray waits for the graphical session to be ready before showing up, so there
 
 | Click | Action |
 |---|---|
-| Left click | Start a dictation (click again, or use the menu, to stop) |
+| Left click | Start or stop a dictation (or use the menu) |
 | **Ctrl + left click** | Start a dictation with translation |
-| Middle click | Cancel the current recording / transcription |
+| Middle click or **ESC** | Cancel the current recording / transcription |
 | Right click | Open the menu (see below) |
 
 ### Right-click menu

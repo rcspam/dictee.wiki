@@ -80,9 +80,9 @@ Le tray attend que la session graphique soit prête avant de s'afficher, donc pa
 
 | Clic | Action |
 |---|---|
-| Clic gauche | Démarre une dictée (recliquez, ou utilisez le menu, pour l'arrêter) |
+| Clic gauche | Démarre ou arrête une dictée (ou utilisez le menu) |
 | **Ctrl + clic gauche** | Démarre une dictée avec traduction |
-| Clic molette | Annule l'enregistrement / la transcription en cours |
+| Clic molette ou **ESC** | Annule l'enregistrement / la transcription en cours |
 | Clic droit | Ouvre le menu (ci-dessous) |
 
 <a id="menu-clic-droit"></a>
