@@ -153,7 +153,13 @@ During recording, the widget shows a real-time audio visualization. Five styles 
 | **Dots** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-dots.svg" width="80"> | Row of dots with individual brightness | |
 | **Waveform** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-waveform.svg" width="80"> | Scrolling amplitude waveform (oscilloscope-style) | |
 
-Each style has its own settings (sensitivity, colors, size, speed) — tweak them via right-click → **Configure Dictée…**.
+Each style has its own parameter block (only the active style's block is shown in the [settings dialog](#configuration)):
+
+- **Bars** — Sensitivity (2.0×), Number of bars (15), Bar spacing (2 px), Bar corner radius (1), Min height (20 %), Idle breathing animation, Animation speed (300 ms)
+- **Wave** — Sensitivity, Width (80 px), Line thickness (3 px), Wave frequency (2.0), Amplitude (80 %), Wave speed (400 ms), Fill under wave
+- **Pulse** — Sensitivity, Number of rings (3), Ring thickness (2 px), Pulse speed (800 ms)
+- **Dots** — Sensitivity, Number of dots (9), Dot size (6 px), Dot spacing (3 px), Bounce amplitude (40 %), Bounce speed (400 ms)
+- **Waveform** — Sensitivity, Number of bars (17), Bar spacing (2 px), Bar corner radius (2), Min height (10 %)
 
 ---
 
@@ -204,15 +210,7 @@ The widget settings dialog has a **General** page (below) plus the standard Plas
 | Start hue / End hue | 0° / 270° | Hue range when Rainbow colors is on |
 | Preview | — | Live preview of the current style |
 
-### Style-specific settings
-
-Each animation style has its own parameter block (only the active style's block is shown):
-
-- **Bars**: Sensitivity (2.0×), Number of bars (15), Bar spacing (2 px), Bar corner radius (1), Min height (20 %), Idle breathing animation, Animation speed (300 ms)
-- **Wave**: Sensitivity, Width (80 px), Line thickness (3 px), Wave frequency (2.0), Amplitude (80 %), Wave speed (400 ms), Fill under wave
-- **Pulse**: Sensitivity, Number of rings (3), Ring thickness (2 px), Pulse speed (800 ms)
-- **Dots**: Sensitivity, Number of dots (9), Dot size (6 px), Dot spacing (3 px), Bounce amplitude (40 %), Bounce speed (400 ms)
-- **Waveform**: Sensitivity, Number of bars (17), Bar spacing (2 px), Bar corner radius (2), Min height (10 %)
+The parameters specific to each style (Bars, Wave, Pulse, Dots, Waveform) are listed in the [5 animation styles](#5-animation-styles) section above.
 
 Changes apply live — the preview updates as you drag a slider, and the panel icon picks up the new look as soon as you click **Apply**.
 

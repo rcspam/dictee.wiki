@@ -153,7 +153,13 @@ Pendant l'enregistrement, le widget affiche une visualisation audio en temps ré
 | **Dots** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-dots.svg" width="80"> | Rangée de points avec luminosités individuelles | |
 | **Waveform** | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/plasmoid/assets/anim-waveform.svg" width="80"> | Forme d'onde d'amplitude défilante (style oscilloscope) | |
 
-Chaque style a ses propres réglages (sensibilité, couleurs, taille, vitesse) — ajustez-les via clic droit → **Configurer Dictée…**.
+Chaque style a son propre bloc de paramètres (seul celui du style actif s'affiche dans la [boîte de réglages](#configuration)) :
+
+- **Bars** — Sensitivity (2,0×), Number of bars (15), Bar spacing (2 px), Bar corner radius (1), Min height (20 %), Idle breathing animation, Animation speed (300 ms)
+- **Wave** — Sensitivity, Width (80 px), Line thickness (3 px), Wave frequency (2,0), Amplitude (80 %), Wave speed (400 ms), Fill under wave
+- **Pulse** — Sensitivity, Number of rings (3), Ring thickness (2 px), Pulse speed (800 ms)
+- **Dots** — Sensitivity, Number of dots (9), Dot size (6 px), Dot spacing (3 px), Bounce amplitude (40 %), Bounce speed (400 ms)
+- **Waveform** — Sensitivity, Number of bars (17), Bar spacing (2 px), Bar corner radius (2), Min height (10 %)
 
 ---
 
@@ -204,15 +210,7 @@ La boîte de réglages du widget a une page **General** (ci-dessous) plus les pa
 | Start hue / End hue | 0° / 270° | Plage de teintes quand Rainbow colors est activé |
 | Preview | — | Aperçu direct du style actuel |
 
-### Réglages spécifiques au style
-
-Chaque style d'animation a son propre bloc de paramètres (seul le bloc du style actif est affiché) :
-
-- **Bars** : Sensitivity (2,0×), Number of bars (15), Bar spacing (2 px), Bar corner radius (1), Min height (20 %), Idle breathing animation, Animation speed (300 ms)
-- **Wave** : Sensitivity, Width (80 px), Line thickness (3 px), Wave frequency (2,0), Amplitude (80 %), Wave speed (400 ms), Fill under wave
-- **Pulse** : Sensitivity, Number of rings (3), Ring thickness (2 px), Pulse speed (800 ms)
-- **Dots** : Sensitivity, Number of dots (9), Dot size (6 px), Dot spacing (3 px), Bounce amplitude (40 %), Bounce speed (400 ms)
-- **Waveform** : Sensitivity, Number of bars (17), Bar spacing (2 px), Bar corner radius (2), Min height (10 %)
+Les paramètres propres à chaque style (Bars, Wave, Pulse, Dots, Waveform) sont détaillés dans la section [5 styles d'animation](#5-styles-danimation).
 
 Les changements s'appliquent en direct — l'aperçu se met à jour quand vous bougez un slider, et l'icône du panneau reprend le nouveau look dès que vous cliquez sur **Apply**.
 
