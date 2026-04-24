@@ -77,7 +77,7 @@ Le widget apparaît sous forme **compacte** sur les panneaux (icône circulaire 
 
 ### Représentation compacte (icône du panneau)
 
-L'icône du panneau est une **forme d'onde audio** qui réagit au microphone en temps réel. Elle est animée pendant l'enregistrement et la transcription, et statique (forme d'onde stylisée) au repos.
+L'icône du panneau est un **visualiseur audio** qui réagit au microphone en temps réel. Sa forme suit le [style d'animation](#5-styles-danimation) choisi dans les réglages du widget (par défaut : **Bars**, mais on peut basculer sur Wave, Pulse, Dots ou Waveform). Elle est animée pendant l'enregistrement et la transcription, et statique au repos.
 
 Les couleurs suivent le thème Plasma actif :
 

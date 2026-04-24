@@ -77,7 +77,7 @@ The widget appears in a **compact** form on panels (circular icon with status co
 
 ### Compact representation (panel icon)
 
-The panel icon is a live **audio waveform** that reacts to the microphone in real time. It's animated during recording and transcription, and static (stylized waveform) when idle.
+The panel icon is a live **audio visualizer** that reacts to the microphone in real time. Its shape follows the [animation style](#5-animation-styles) you pick in the widget settings (default: **Bars**, but you can switch to Wave, Pulse, Dots or Waveform). It's animated during recording and transcription, and static when idle.
 
 Colors follow the active Plasma theme:
 
