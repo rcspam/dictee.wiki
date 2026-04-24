@@ -16,6 +16,7 @@
 **Speech recognition / ASR**
 - ASR-Backends · [🇬🇧](ASR-Backends) · [🇫🇷](fr-ASR-Backends)
 - Parakeet-TDT-Deep-Dive · [🇬🇧](Parakeet-TDT-Deep-Dive) · [🇫🇷](fr-Parakeet-TDT-Deep-Dive)
+- Canary-1B-Deep-Dive · [🇬🇧](Canary-1B-Deep-Dive) · [🇫🇷](fr-Canary-1B-Deep-Dive)
 
 **Translation / Traduction**
 - Translation · [🇬🇧](Translation) · [🇫🇷](fr-Translation)

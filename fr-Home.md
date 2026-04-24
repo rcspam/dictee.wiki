@@ -28,6 +28,7 @@ Ce wiki est le compagnon technique du [README](https://github.com/rcspam/dictee/
 ### Reconnaissance vocale (ASR)
 - [ASR-Backends](fr-ASR-Backends) — table comparative, quand choisir chaque backend
 - [Parakeet-TDT-Deep-Dive](fr-Parakeet-TDT-Deep-Dive) — modèle principal, 25 langues, limites VRAM, plafond 10–15 min
+- [Canary-1B-Deep-Dive](fr-Canary-1B-Deep-Dive) — encoder-decoder avec traduction intégrée, 7 langues, meilleure précision
 
 ### Traduction
 - [Translation](fr-Translation) — 5 backends comparés (Canary intégré, LibreTranslate, Ollama, Google, Bing)
