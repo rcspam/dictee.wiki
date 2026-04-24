@@ -172,9 +172,49 @@ Trois interrupteurs dans le popup :
 Deux points d'entrée, qui font des choses différentes :
 
 - Le bouton **⚙ Configurer Dictée** dans le popup lance `dictee-setup` — c'est là qu'on configure le backend ASR, le moteur de traduction, le modèle LLM et le raccourci clavier.
-- **Clic droit sur le widget → Configurer Dictée…** ouvre la page de réglages propre au widget, où vous choisissez le style d'animation et ajustez son apparence (couleurs, taille, sensibilité, vitesse).
+- **Clic droit sur le widget → Configurer Dictée…** ouvre la boîte de réglages propre au widget, où vous ajustez son comportement et son apparence.
 
-Les changements s'appliquent en direct dans les deux cas — pas de redémarrage nécessaire.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Boîte de réglages du plasmoid" width="560">
+</p>
+
+La boîte de réglages du widget a une page **General** (ci-dessous) plus les pages Plasma standards **Keyboard Shortcuts** et **About**.
+
+### Section General
+
+| Option | Défaut | Rôle |
+|---|---|---|
+| Polling interval (ms) | 1500 | Fréquence de relecture du fichier d'état du daemon |
+| Show last transcription | ✓ | Affiche la dernière transcription dans le popup |
+| Preview mode (test with mic) | ✗ | Anime l'icône à partir du micro en direct sans lancer de dictée — pratique pour régler la sensibilité |
+| Audio context buffer | ✗ | Équivalent du toggle **Contexte** dans le popup (voir [toggles](#toggles-llm--contexte--short)) |
+| Microphone volume | — | Slider de volume en direct, miroir de la bande volume du popup |
+| Noise floor | — | Bouton **Calibrate** : échantillonne le bruit ambiant pour fixer un seuil automatique |
+| Noise gate | 5 % | Les valeurs sous ce seuil sont mises à zéro dans l'animation |
+| Envelope shape | Normal | Puissance de la fenêtre Hanning — plat / normal / pointu |
+| Envelope center | 566 Hz | Fréquence où l'enveloppe atteint son pic (basse / centre / haute) |
+
+### Section Animation
+
+| Option | Défaut | Rôle |
+|---|---|---|
+| Reset icon settings | — | Bouton **Reset to defaults** — remet tous les paramètres d'animation à zéro |
+| Animation style | Bars | Liste déroulante : Bars (défaut), Wave, Pulse, Dots, Waveform |
+| Rainbow colors | ✗ | Dégradé de teintes au lieu de la couleur du thème |
+| Start hue / End hue | 0° / 270° | Plage de teintes quand Rainbow colors est activé |
+| Preview | — | Aperçu direct du style actuel |
+
+### Réglages spécifiques au style
+
+Chaque style d'animation a son propre bloc de paramètres (seul le bloc du style actif est affiché) :
+
+- **Bars** : Sensitivity (2,0×), Number of bars (15), Bar spacing (2 px), Bar corner radius (1), Min height (20 %), Idle breathing animation, Animation speed (300 ms)
+- **Wave** : Sensitivity, Width (80 px), Line thickness (3 px), Wave frequency (2,0), Amplitude (80 %), Wave speed (400 ms), Fill under wave
+- **Pulse** : Sensitivity, Number of rings (3), Ring thickness (2 px), Pulse speed (800 ms)
+- **Dots** : Sensitivity, Number of dots (9), Dot size (6 px), Dot spacing (3 px), Bounce amplitude (40 %), Bounce speed (400 ms)
+- **Waveform** : Sensitivity, Number of bars (17), Bar spacing (2 px), Bar corner radius (2), Min height (10 %)
+
+Les changements s'appliquent en direct — l'aperçu se met à jour quand vous bougez un slider, et l'icône du panneau reprend le nouveau look dès que vous cliquez sur **Apply**.
 
 ---
 

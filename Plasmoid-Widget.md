@@ -172,9 +172,49 @@ Three switches in the popup:
 Two entry points, doing different things:
 
 - The **⚙ Configure Dictée** button inside the popup launches `dictee-setup` — that's where you configure the ASR backend, translation engine, LLM model and keyboard shortcut.
-- **Right-click on the widget → Configure Dictée…** opens the widget's own settings page, where you pick the animation style and tune its look (colors, size, sensitivity, speed).
+- **Right-click on the widget → Configure Dictée…** opens the widget's own settings dialog, where you tune the behaviour and look of the plasmoid itself.
 
-Changes apply live in both cases — no widget restart needed.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/config_plasmoid.png" alt="Plasmoid settings dialog" width="560">
+</p>
+
+The widget settings dialog has a **General** page (below) plus the standard Plasma **Keyboard Shortcuts** and **About** pages.
+
+### General section
+
+| Option | Default | What it does |
+|---|---|---|
+| Polling interval (ms) | 1500 | How often the widget re-reads the daemon state file |
+| Show last transcription | ✓ | Display the last transcribed text in the popup |
+| Preview mode (test with mic) | ✗ | Animate the icon from live mic input without starting a dictation — handy for tuning sensitivity |
+| Audio context buffer | ✗ | Same as the **Context** toggle in the popup (see [toggles](#llm--context--short-toggles)) |
+| Microphone volume | — | Live slider mirroring the popup's volume strip |
+| Noise floor | — | **Calibrate** button: samples ambient noise to set an automatic threshold |
+| Noise gate | 5 % | Values below this threshold are zeroed in the animation |
+| Envelope shape | Normal | Hanning window power — flat / normal / peaked |
+| Envelope center | 566 Hz | Frequency where the envelope peaks (low / center / high) |
+
+### Animation section
+
+| Option | Default | What it does |
+|---|---|---|
+| Reset icon settings | — | **Reset to defaults** button — restores every animation parameter |
+| Animation style | Bars | Dropdown: Bars (default), Wave, Pulse, Dots, Waveform |
+| Rainbow colors | ✗ | Cycle hues across the animation instead of using the theme color |
+| Start hue / End hue | 0° / 270° | Hue range when Rainbow colors is on |
+| Preview | — | Live preview of the current style |
+
+### Style-specific settings
+
+Each animation style has its own parameter block (only the active style's block is shown):
+
+- **Bars**: Sensitivity (2.0×), Number of bars (15), Bar spacing (2 px), Bar corner radius (1), Min height (20 %), Idle breathing animation, Animation speed (300 ms)
+- **Wave**: Sensitivity, Width (80 px), Line thickness (3 px), Wave frequency (2.0), Amplitude (80 %), Wave speed (400 ms), Fill under wave
+- **Pulse**: Sensitivity, Number of rings (3), Ring thickness (2 px), Pulse speed (800 ms)
+- **Dots**: Sensitivity, Number of dots (9), Dot size (6 px), Dot spacing (3 px), Bounce amplitude (40 %), Bounce speed (400 ms)
+- **Waveform**: Sensitivity, Number of bars (17), Bar spacing (2 px), Bar corner radius (2), Min height (10 %)
+
+Changes apply live — the preview updates as you drag a slider, and the panel icon picks up the new look as soon as you click **Apply**.
 
 ---
 
