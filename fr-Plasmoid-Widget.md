@@ -2,7 +2,7 @@
 
 # Widget Plasmoid
 
-Le **plasmoid KDE Plasma 6** de dictée est un widget natif que vous ajoutez à un panneau ou au bureau. Il offre une dictée en un clic, une visualisation audio en temps réel avec **5 styles d'animation**, un sélecteur de langue, trois boutons d'action (dictée / traduction / meeting) et trois toggles (LLM / Contexte / Short).
+Le **plasmoid KDE Plasma 6** de dictée est un widget natif que vous ajoutez à un panneau ou au bureau. Il offre une dictée en un clic, une visualisation audio en temps réel avec **5 styles d'animation**, des sélecteurs rapides pour la source audio / le backend ASR / le moteur de traduction / la langue cible, trois boutons d'action (dictée / traduction / meeting) et trois toggles (LLM / Contexte / Short).
 
 Tout changement fait dans le plasmoid est répercuté instantanément dans l'[icône systray](fr-Tray-Icon) et dans la commande shell `dictee` — choisissez l'interface que vous préférez, elles restent synchronisées.
 
@@ -16,7 +16,7 @@ Tout changement fait dans le plasmoid est répercuté instantanément dans l'[ic
 - [Ajouter au panneau ou au bureau](#ajouter-au-panneau-ou-au-bureau)
 - [Représentation compacte vs complète](#représentation-compacte-vs-complète)
 - [5 styles d'animation](#5-styles-danimation)
-- [Sélecteur de langue](#sélecteur-de-langue)
+- [Sélecteurs : audio / ASR / traduction / langue](#selectors)
 - [Toggles LLM / Contexte / Short](#toggles-llm--contexte--short)
 - [Configuration](#configuration)
 - [Dépannage](#dépannage)
@@ -104,7 +104,10 @@ Trois **toggles** (voir la [section dédiée](#toggles-llm--contexte--short) plu
 Contrôles additionnels dans le popup :
 
 - Grand indicateur d'état animé avec le [style d'animation](#5-styles-danimation) choisi
-- Combo box **langue courante** (langue source du backend ASR)
+- Combo **source audio** — choisit le micro, le monitor ou l'application à enregistrer
+- Combo **backend ASR** — Parakeet / Canary / Vosk / Whisper (grisé si non installé)
+- Combo **moteur de traduction** — Google / Bing / Ollama / LibreTranslate (désactivé quand l'ASR est Canary, qui traduit nativement)
+- Combo **langue cible** — utilisée uniquement par le bouton 🌐 Traduire
 - 📁 **Transcrire un fichier** — ouvre un fichier audio à transcrire
 - ⚙ **Configurer Dictée** — lance `dictee-setup` (bordure orange si pas encore configuré)
 - ↻ **Reset** (rouge) — arrête tous les processus et redémarre le daemon
@@ -131,13 +134,17 @@ Chaque style a ses propres réglages (sensibilité, couleurs, taille, vitesse) �
 
 ---
 
-## Sélecteur de langue
+<a id="selectors"></a>
+## Sélecteurs : audio / ASR / traduction / langue
 
-Une combo box compacte dans le popup permet de changer la **langue source** à la volée :
+Le popup expose quatre combos, tous appliquant leurs changements à la volée (pas de redémarrage) :
 
-- Les changements prennent effet à la prochaine dictée, pas de redémarrage nécessaire
-- 25 langues pour Parakeet, 4 pour Canary (EN/DE/ES/FR), 99 pour Whisper, 20+ pour Vosk
-- La liste s'adapte au backend ASR actif — elle rétrécit automatiquement sur Canary, s'étend sur Whisper
+- **Source audio** — choisit le périphérique d'enregistrement. La liste vient de PipeWire/PulseAudio et inclut les micros physiques, les sources monitor (pour capturer le son système) et les applications individuelles.
+- **Backend ASR** — Parakeet, Canary, Vosk ou Whisper. Seuls les backends installés sont activés ; les autres sont grisés. Chaque backend a sa propre couverture linguistique (25 langues pour Parakeet, 4 pour Canary, 99 pour Whisper, 20+ pour Vosk).
+- **Moteur de traduction** — Google, Bing, Ollama ou LibreTranslate. Désactivé quand le backend ASR est Canary (Canary traduit nativement, aucun moteur externe n'est nécessaire). Bordure rouge si LibreTranslate ou Ollama n'est pas démarré.
+- **Langue cible** — la langue dans laquelle le bouton 🌐 Traduire traduit. La liste est rafraîchie en fonction du moteur de traduction actif.
+
+La langue source utilisée par le backend ASR se règle via la combo de `dictee-setup`, pas par ce popup.
 
 ---
 

@@ -2,7 +2,7 @@
 
 # Plasmoid Widget
 
-The dictee **KDE Plasma 6 plasmoid** is a native widget you add to a panel or desktop. It gives you one-click dictation, real-time audio visualization with **5 animation styles**, a language selector, three action buttons (dictation / translation / meeting) and three toggles (LLM / Context / Short).
+The dictee **KDE Plasma 6 plasmoid** is a native widget you add to a panel or desktop. It gives you one-click dictation, real-time audio visualization with **5 animation styles**, quick selectors for audio source / ASR backend / translation engine / target language, three action buttons (dictation / translation / meeting) and three toggles (LLM / Context / Short).
 
 Any change you make in the plasmoid is mirrored instantly in the [Tray-Icon](Tray-Icon) and in the `dictee` shell command — pick whichever interface you prefer, they stay in sync.
 
@@ -16,7 +16,7 @@ Any change you make in the plasmoid is mirrored instantly in the [Tray-Icon](Tra
 - [Add to panel or desktop](#add-to-panel-or-desktop)
 - [Compact vs full representation](#compact-vs-full-representation)
 - [5 animation styles](#5-animation-styles)
-- [Language selector](#language-selector)
+- [Selectors: audio / ASR / translation / language](#selectors)
 - [LLM / Context / Short toggles](#llm--context--short-toggles)
 - [Configuration](#configuration)
 - [Troubleshooting](#troubleshooting)
@@ -104,7 +104,10 @@ Three **toggles** (see [section below](#llm--context--short-toggles) for details
 Additional controls in the popup:
 
 - Large animated status indicator with the selected [animation style](#5-animation-styles)
-- **Current language** combo box (source language for the ASR backend)
+- **Audio source** combo — pick the mic, monitor or app to record from
+- **ASR backend** combo — Parakeet / Canary / Vosk / Whisper (greyed-out if not installed)
+- **Translation engine** combo — Google / Bing / Ollama / LibreTranslate (disabled when ASR is Canary, which translates natively)
+- **Target language** combo — only used by the 🌐 Translate button
 - 📁 **Transcribe file** — open an audio file for transcription
 - ⚙ **Configure Dictée** — launches `dictee-setup` (orange border if not yet configured)
 - ↻ **Reset** (red) — stop all processes and restart the daemon
@@ -131,13 +134,17 @@ Each style has its own settings (sensitivity, colors, size, speed) — tweak the
 
 ---
 
-## Language selector
+<a id="selectors"></a>
+## Selectors: audio / ASR / translation / language
 
-A compact combo box in the popup lets you switch the **source language** on the fly:
+The popup exposes four combo boxes, all changing settings on the fly (no restart):
 
-- Changes take effect on the next dictation, no restart needed
-- 25 languages for Parakeet, 4 for Canary (EN/DE/ES/FR), 99 for Whisper, 20+ for Vosk
-- The list adapts to the active ASR backend — it shrinks automatically on Canary, expands on Whisper
+- **Audio source** — picks the recording device. The list comes from PipeWire/PulseAudio and includes physical mics, monitor sources (to capture system audio) and individual apps.
+- **ASR backend** — Parakeet, Canary, Vosk or Whisper. Only installed backends are enabled; the others appear greyed-out. Each backend has its own language coverage (25 languages for Parakeet, 4 for Canary, 99 for Whisper, 20+ for Vosk).
+- **Translation engine** — Google, Bing, Ollama or LibreTranslate. Disabled when the ASR backend is Canary (Canary translates natively, so no external engine is needed). Red border if LibreTranslate or Ollama isn't running.
+- **Target language** — the language the 🌐 Translate button translates *into*. The list is refreshed to match the active translation engine.
+
+The source language used by the ASR backend follows the combo in `dictee-setup`, not this popup.
 
 ---
 
