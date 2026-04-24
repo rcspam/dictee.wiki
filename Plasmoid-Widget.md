@@ -4,8 +4,6 @@
 
 The dictee **KDE Plasma 6 plasmoid** is a native widget you add to a panel or desktop. It gives you one-click dictation, real-time audio visualization with **5 animation styles**, quick selectors for audio source / ASR backend / translation engine / target language, three action buttons (dictation / translation / meeting) and three toggles (LLM / Context / Short).
 
-Any change you make in the plasmoid is mirrored instantly in the [Tray-Icon](Tray-Icon) and in the `dictee` shell command — pick whichever interface you prefer, they stay in sync.
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_1.3.png" alt="Plasmoid — panel and popup" width="720">
 </p>
@@ -102,7 +100,7 @@ Interactions:
 
 The popup is organized top-to-bottom, with a microphone volume strip on the right side:
 
-**Header** — "Dictée" title + 📌 pin button (keeps the popup open instead of closing on click-outside).
+**Header** — "Dictée" title + <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/window-pin.svg" width="16" align="middle"> pin button (keeps the popup open instead of closing on click-outside).
 
 **Daemon status row** — a framed group with a colored dot and a status label, plus a small ▶ / ■ button to start or stop the daemon:
 

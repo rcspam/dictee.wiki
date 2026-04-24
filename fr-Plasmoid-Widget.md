@@ -4,8 +4,6 @@
 
 Le **plasmoid KDE Plasma 6** de dictée est un widget natif que vous ajoutez à un panneau ou au bureau. Il offre une dictée en un clic, une visualisation audio en temps réel avec **5 styles d'animation**, des sélecteurs rapides pour la source audio / le backend ASR / le moteur de traduction / la langue cible, trois boutons d'action (dictée / traduction / meeting) et trois toggles (LLM / Contexte / Short).
 
-Tout changement fait dans le plasmoid est répercuté instantanément dans l'[icône systray](fr-Tray-Icon) et dans la commande shell `dictee` — choisissez l'interface que vous préférez, elles restent synchronisées.
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_1.3.png" alt="Plasmoid — panneau et popup" width="720">
 </p>
@@ -102,7 +100,7 @@ Interactions :
 
 Le popup est organisé de haut en bas, avec une bande volume micro sur le côté droit :
 
-**En-tête** — titre « Dictée » + bouton 📌 pin (garde le popup ouvert au lieu de se fermer au clic extérieur).
+**En-tête** — titre « Dictée » + bouton <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/window-pin.svg" width="16" align="middle"> pin (garde le popup ouvert au lieu de se fermer au clic extérieur).
 
 **Rangée statut daemon** — un groupe encadré avec un rond coloré et un label d'état, plus un petit bouton ▶ / ■ pour démarrer ou arrêter le daemon :
 
