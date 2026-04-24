@@ -46,9 +46,13 @@ sudo dnf install ./dictee-cpu-1.3.0-1.x86_64.rpm
 makepkg -si
 ```
 
-Plasmoid seul, sans le reste de dictée — RPM Fedora uniquement :
+Plasmoid seul, sans le reste de dictée :
 
 ```bash
+# Debian / Ubuntu
+sudo apt install ./dictee-plasmoid_1.3.0_all.deb
+
+# Fedora
 sudo dnf install ./dictee-plasmoid-1.3.0-1.noarch.rpm
 ```
 
