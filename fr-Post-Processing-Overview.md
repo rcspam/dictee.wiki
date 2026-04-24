@@ -2,7 +2,7 @@
 
 # Vue d'ensemble du post-traitement
 
-La sortie ASR brute est rarement parfaite. dictée exécute un **pipeline configurable en 12 étapes** pour corriger les erreurs de reconnaissance courantes, appliquer les règles utilisateur, convertir les nombres et dates, invoquer optionnellement un LLM pour un polissage de fluidité, et finalement coller le résultat dans l'application active.
+La sortie ASR brute est rarement parfaite. dictée exécute un **pipeline configurable** qui corrige les erreurs de reconnaissance courantes, applique les règles utilisateur, convertit les nombres et dates, invoque optionnellement un LLM pour un polissage de fluidité, et finalement saisit le résultat dans l'application active.
 
 Chaque étape est configurable via l'onglet **Post-traitement** de l'[assistant de configuration](fr-Installation), et peut être testée en direct via le **panneau de test** intégré sans lancer de dictée réelle. Cette page donne une vue à vol d'oiseau ; des pages dédiées couvrent chaque sous-système majeur ([Rules-and-Dictionary](fr-Rules-and-Dictionary), [LLM-Correction](fr-LLM-Correction), [Numbers-Dates-Continuation](fr-Numbers-Dates-Continuation)).
 
@@ -12,7 +12,7 @@ Chaque étape est configurable via l'onglet **Post-traitement** de l'[assistant 
 
 ## Table des matières
 - [Diagramme du pipeline](#diagramme-du-pipeline)
-- [12 étapes en détail](#12-étapes-en-détail)
+- [Les étapes en détail](#les-étapes-en-détail)
 - [Panneau de test en direct](#panneau-de-test-en-direct)
 - [Activer / désactiver les étapes](#activer--désactiver-les-étapes)
 - [Jeux de règles par langue](#jeux-de-règles-par-langue)
@@ -37,134 +37,132 @@ Chaque étape est configurable via l'onglet **Post-traitement** de l'[assistant 
 Signification : 🎙 **micro** (entrée audio) → **ASR** (transcription) → 🔤 **traduction** *optionnelle* → ✏️ **texte final** saisi dans l'application active. Les étapes de post-traitement (détaillées plus bas) s'intercalent entre l'ASR et le texte final. C'est exactement le même jeu d'icônes que la visualisation en haut de l'onglet Post-traitement dans `dictee-setup`.
 
 ```
-┌─────────────────────────────────┐
-│ Sortie ASR (texte brut + lang)  │
-└──────────────┬──────────────────┘
-               ↓
-┌─────────────────────────────────┐
-│ 1. Normalisation variantes ASR  │
-│ 2. Substitution dictionnaire    │
-│ 3. Conversion nombres & dates   │
-│ 4. Fusion tampon continuation   │
-└──────────────┬──────────────────┘
-               ↓
-┌─────────────────────────────────┐
-│ 5. Règles regex (pré-LLM)       │
-└──────────────┬──────────────────┘
-               ↓
-         ┌─────┴─────┐
-         │ LLM on ?  │
-         └──┬──────┬─┘
-           oui    non
-            ↓      ↓
+┌──────────────────────────────────┐
+│ Sortie ASR (texte brut + lang)   │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 1. Règles regex (rules.conf)     │
+│    • variantes ASR               │
+│    • annotations non-parole      │
+│    • hésitations (euh, um…)      │
+│    • commandes vocales           │
+│    • dedup, ponctuation, cleanup │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 2. Rejet langue incorrecte       │
+│    (abort si script ≠ langue)    │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 3. Continuation (fusion tampon)  │
+└───────────────┬──────────────────┘
+                ↓
+        ┌───────┴───────┐
+        │ LLM on ?      │ ← positions : first / hybrid / last
+        └───────┬───────┘
+                ↓
+┌──────────────────────────────────┐
+│ 4. Règles linguistiques          │
+│    élisions fr/it, allemand,     │
+│    portugais, néerlandais,       │
+│    roumain, typographie fr       │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 5. Nombres & dates → chiffres    │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 6. Dictionnaire (match exact)    │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 7. Capitalisation                │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 8. Short-text keepcaps           │
+└───────────────┬──────────────────┘
+                ↓
+        ┌───────┴───────┐
+        │ Traduire ?    │
+        └──┬─────────┬──┘
+          oui       non
+           ↓         ↓
 ┌──────────────────────────┐
-│ 6. Correction LLM        │
-│    (Ollama, pos first)   │
-└──────────────┬───────────┘
-               ↓
-┌─────────────────────────────────┐
-│ 7. Règles regex (post-LLM)      │
-│ 8. Short-text keepcaps          │
-│ 9. Mode correspondance étendu   │
-│ 10. Capitalisation finale       │
-└──────────────┬──────────────────┘
-               ↓
-         ┌─────┴─────┐
-         │ Traduire ?│
-         └──┬──────┬─┘
-           oui    non
-            ↓      ↓
-┌──────────────────────────┐
-│ 11. Traduction           │
-│     (backend choisi)     │
-└──────────────┬───────────┘
-               ↓
-┌─────────────────────────────────┐
-│ 12. Coller / injecter (dotool)  │
-└─────────────────────────────────┘
+│ 9. Traduction + TRPP     │
+│    (mêmes étapes 1-8 sur │
+│     le texte traduit)    │
+└───────────────┬──────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 10. Saisie dans l'application    │
+│     (dotool type par défaut)     │
+└──────────────────────────────────┘
 ```
 
 ---
 
-## 12 étapes en détail
+## Les étapes en détail
 
-### 1. Normalisation variantes ASR
+### 1. Règles regex (`rules.conf`)
 
-**Quoi** : mappe différentes variantes textuelles du même mot produites par différents backends ASR vers une forme canonique. Exemple : `(?i)\b(cant|can not|can't)\b → can't`.
+**Quoi** : un bloc monolithique de regex qui couvre plusieurs transformations :
+- **Variantes ASR** — mappe les variantes textuelles produites par différents backends vers une forme canonique (`(?i)\b(cant|can not|can't)\b → can't`).
+- **Annotations non-parole** — nettoie les marqueurs Whisper/Parakeet (`(rires)`, `[musique]`, `<unk>`).
+- **Hésitations** — supprime les tics (français `euh`, anglais `uh/um`, allemand `äh`, etc.).
+- **Commandes vocales** — convertit les énoncés en symboles (« à la ligne » → `\n`, « virgule » → `,`).
+- **Dedup / ponctuation / cleanup** — espaces multiples, ponctuation orpheline en tête de phrase.
 
-**Pourquoi** : les règles pattern-based et les lookups du dictionnaire en aval attendent une forme canonique unique. Sans cette étape, vous auriez besoin de N variantes par règle.
+**Config** : `rules.conf` (système) et `~/.config/dictee/rules.conf` (utilisateur). Voir [Rules-and-Dictionary](fr-Rules-and-Dictionary#syntaxe-règles). 7 langues × ~50 règles chacune livrées par défaut.
 
-**Config** : section `[variants]` de `rules.conf`. 7 langues × ~50 règles chacune livrées par défaut.
+### 2. Rejet langue incorrecte
 
-### 2. Substitution dictionnaire
+**Quoi** : si la langue déclarée est latine (fr/en/de/es…) mais que le texte contient plus de 50 % de Cyrillique, ou l'inverse, la transcription est rejetée silencieusement. Empêche une mauvaise détection de langue (fréquente sur dictée très courte avec Parakeet) de coller un texte non-sens.
 
-**Quoi** : substitutions littérales mot-pour-mot (mots mal reconnus, noms propres, vocabulaire technique).
+**Pourquoi** : plutôt qu'injecter du Cyrillique à la place d'un « oui » français, on préfère ne rien coller et laisser l'utilisateur recommencer.
 
-**Pourquoi** : les modèles ASR se trompent sur les termes spécifiques au domaine (noms de vos collègues, noms de code produits, acronymes comme GPT/SDK/API).
+### 3. Continuation (fusion tampon)
 
-**Config** : `dictionary.conf`. Voir [Rules-and-Dictionary](fr-Rules-and-Dictionary#syntaxe-dictionnaire).
+**Quoi** : si la dictée commence par le **mot déclencheur de continuation** (français `minuscule`, anglais `continue`, etc.), fusionne avec le tampon de dernier-mot de la dictée précédente pour continuer la phrase sans capitalisation intempestive.
 
-### 3. Conversion nombres & dates
+**Pourquoi** : les modèles ASR ne voient pas le contexte entre enregistrements séparés. La continuation permet de faire une pause en milieu de phrase et de reprendre naturellement.
 
-**Quoi** : nombres parlés → chiffres. `"vingt-trois"` → `"23"`, `"one point three"` → `"1.3"`, `"quatorze heures trente"` → `"14 h 30"`.
-
-**Pourquoi** : la plupart des apps attendent des chiffres dans les champs. La conversion texte→nombre est aware de la langue (français utilise virgule pour décimales, anglais utilise point).
-
-**Config** : toggle via wizard. Implémentation dans `dictee-postprocess` (Python, utilise `text2num`).
-
-**Détails** : [Numbers-Dates-Continuation](fr-Numbers-Dates-Continuation).
-
-### 4. Fusion tampon continuation
-
-**Quoi** : si la dictée commence par le **mot déclencheur de continuation** (français `minuscule`, anglais `continue`, etc.), fusionne avec le tampon de dernier-mot de la dictée précédente.
-
-**Pourquoi** : les modèles ASR ne voient pas le contexte entre enregistrements séparés. La continuation vous permet de faire une pause en milieu de phrase et de reprendre naturellement.
-
-**Config** : mot déclencheur par langue dans `rules.conf`. Tampon persisté dans `/dev/shm/.dictee_continuation`.
+**Config** : mot déclencheur par langue dans `rules.conf`. Tampon persisté dans `/dev/shm/.dictee_last_word`.
 
 **Détails** : [Numbers-Dates-Continuation#tampon-de-continuation](fr-Numbers-Dates-Continuation#tampon-de-continuation).
 
-### 5. Règles regex (pré-LLM)
+### 4. Règles linguistiques
 
-**Quoi** : patterns regex Python définis par l'utilisateur appliqués avant la correction LLM.
+**Quoi** : transformations spécifiques à la langue qui ne tiennent pas dans des regex simples :
+- **Français** : élisions (`de le` → `du`, `je ai` → `j'ai`), typographie (espace insécable avant `:` `;` `?` `!`)
+- **Italien** : élisions (`lo amico` → `l'amico`)
+- **Espagnol** : `¿…?` `¡…!` en début de question/exclamation
+- **Portugais / allemand / néerlandais / roumain** : contractions et règles propres à chaque langue
 
-**Pourquoi** : transformations déterministes que vous ne voulez pas que le LLM touche (commandes vocales comme "à la ligne" → `\n`, "virgule" → `,`).
+**Config** : toggles individuels dans l'onglet **Post-traitement** → **Language rules**.
 
-**Config** : section `[rules_pre]` de `rules.conf`. Voir [Rules-and-Dictionary#syntaxe-règles](fr-Rules-and-Dictionary#syntaxe-règles).
+### 5. Nombres & dates → chiffres
 
-### 6. Correction LLM (optionnel)
+**Quoi** : nombres parlés → chiffres. `« vingt-trois »` → `23`, `« one point three »` → `1.3`, `« quatorze heures trente »` → `14 h 30`.
 
-**Quoi** : Ollama polit l'orthographe, la ponctuation, la grammaire et la fluidité sans changer le sens.
+**Pourquoi** : la plupart des applications attendent des chiffres dans les champs. La conversion est consciente de la langue (virgule décimale en français, point en anglais).
 
-**Pourquoi** : attrape des erreurs que les règles regex ne peuvent pas exprimer (accord sujet-verbe, accents manquants en français, etc.).
+**Config** : toggle via wizard. Implémentation dans `dictee-postprocess` (utilise `text2num`).
 
-**Position** : configurable — first (avant règles post-LLM), last (après tout), ou hybrid (les deux).
+**Détails** : [Numbers-Dates-Continuation](fr-Numbers-Dates-Continuation).
 
-**Config** : toggle wizard + sélecteur de position. Voir [LLM-Correction](fr-LLM-Correction).
+### 6. Dictionnaire (match exact)
 
-### 7. Règles regex (post-LLM)
+**Quoi** : substitutions littérales mot-à-mot, match exact sur les frontières de mot, **préserve la casse**. Exemple : `api → API`, `chat gpt → ChatGPT`.
 
-**Quoi** : identique à l'étape 5 mais tourne **après** le LLM (ou juste après l'étape 5 si le LLM est off).
+**Pourquoi** : les modèles ASR se trompent sur les termes spécifiques au domaine (noms de collègues, noms de code produits, acronymes GPT/SDK/API). Le dictionnaire corrige mot par mot ce que les regex ne couvrent pas.
 
-**Pourquoi** : règles qui entreraient en conflit avec la sortie LLM (p. ex. forcer une capitalisation spécifique que le LLM annulerait).
+**Config** : `dictionary.conf`. Voir [Rules-and-Dictionary](fr-Rules-and-Dictionary#syntaxe-dictionnaire).
 
-### 8. Short-text keepcaps (nouveau en v1.3)
-
-**Quoi** : préserve la capitalisation définie par l'utilisateur sur les utterances courtes (< 4 mots). Empêche la mise en minuscules automatique de dictées comme "GPT-4" ou "SDK" que la capitalisation finale normaliserait sinon.
-
-**Pourquoi** : liste d'exceptions par langue pour acronymes, noms de produits, identifiants de code.
-
-**Config** : dialogue "Exceptions keepcaps" wizard par langue.
-
-### 9. Mode correspondance étendu (nouveau en v1.3)
-
-**Quoi** : toggle pour appliquer la logique keepcaps au-delà du seuil des 4 mots short-text.
-
-**Pourquoi** : pour les dictées chargées de code où préserver les identifiants importe toujours.
-
-**Config** : toggle wizard.
-
-### 10. Capitalisation finale
+### 7. Capitalisation
 
 **Quoi** : capitalise la première lettre de la sortie. Optionnel : capitalise après `.` `!` `?` de fin de phrase.
 
@@ -172,21 +170,45 @@ Signification : 🎙 **micro** (entrée audio) → **ASR** (transcription) → �
 
 **Config** : toggle wizard.
 
-### 11. Traduction (optionnelle)
+### 8. Short-text keepcaps
 
-**Quoi** : si `--translate` a été utilisé, envoie le texte entièrement post-traité au [backend de traduction](fr-Translation) choisi et remplace la sortie par la traduction.
+**Quoi** : sur les dictées de **moins de 3 mots** (configurable), deux choses :
+- Retire la ponctuation finale automatique (pas de point sur « oui » isolé)
+- Conserve la casse utilisateur — permet de dicter une correction sans que la capitalisation finale la transforme
 
-**Pourquoi** : après post-traitement, le texte est plus propre → la qualité de traduction est meilleure.
+Une liste d'**exceptions keepcaps** (configurable par langue) empêche aussi la mise en minuscules de termes comme `GPT-4` ou `SDK` quelle que soit la longueur de la phrase.
 
-**Config** : flag `dictee --translate` + choix du backend de traduction.
+**Config** : toggle wizard + seuil de mots + dialogue « Exceptions keepcaps » par langue.
 
-### 12. Coller / injecter
+### 9. Traduction (optionnelle) + TRPP
+
+**Quoi** : si `--translate` a été utilisé, envoie le texte entièrement post-traité au [backend de traduction](fr-Translation) choisi, puis relance les étapes 1 à 8 (avec les règles `pp_translate_*` dédiées) sur le texte traduit — ce sous-pipeline s'appelle **TRPP**.
+
+**Pourquoi** : après post-traitement, le texte source est plus propre → la qualité de traduction est meilleure. Et le texte traduit bénéficie des mêmes corrections (dictionnaire, capitalisation, keepcaps) dans la langue cible.
+
+**Config** : flag `dictee --translate` + choix du backend de traduction + bloc **TRPP** séparé dans l'onglet Post-traitement.
+
+### 10. Saisie dans l'application
 
 **Quoi** : simule l'entrée clavier via `dotool` pour taper le texte final dans l'application active.
 
 **Pourquoi** : fonctionne avec **n'importe quelle** application, n'importe quel WM, n'importe quel champ de saisie — pas besoin de copier/coller via presse-papiers (bien que le paste clipboard soit une route alternative).
 
-**Config** : réglage "Méthode de collage" du wizard. Défaut : `dotool type`.
+**Config** : réglage « Méthode de collage » du wizard. Défaut : `dotool type`.
+
+---
+
+### Correction LLM — position variable (optionnelle)
+
+La correction LLM (Ollama) peut s'insérer à **trois positions** au choix dans le pipeline :
+
+- **first** — juste après la sortie ASR brute, avant toutes les règles déterministes
+- **hybrid** — après les étapes 1-3 (règles + continuation), avant les règles linguistiques
+- **last** — tout à la fin, après short-text keepcaps
+
+Le LLM polit l'orthographe, la ponctuation, la grammaire et la fluidité sans changer le sens. Il rattrape des erreurs que les règles regex ne peuvent pas exprimer (accord sujet-verbe, accents manquants, homophones contextuels).
+
+**Config** : toggle wizard + sélecteur de position. Détails : [LLM-Correction](fr-LLM-Correction).
 
 ---
 
@@ -195,7 +217,7 @@ Signification : 🎙 **micro** (entrée audio) → **ASR** (transcription) → �
 L'onglet Post-traitement de l'assistant de configuration inclut un **panneau de test** où vous pouvez :
 
 1. Coller n'importe quel texte ASR brut
-2. Voir comment il se transforme à chacune des 12 étapes
+2. Voir comment il se transforme à chaque étape
 3. Surligner la règle qui a matché (index de règle cliquable)
 4. Tweaker les règles et voir l'effet instantanément (pas de dictée nécessaire)
 
@@ -210,7 +232,7 @@ Captures d'écran dans le [README du projet](https://github.com/rcspam/dictee/bl
 
 ## Activer / désactiver les étapes
 
-Les 12 étapes sont individuellement basculables depuis l'assistant de configuration. Cas utiles :
+Toutes les étapes sont individuellement basculables depuis l'assistant de configuration. Cas utiles :
 
 - **Mode diarisation** : le pipeline est entièrement contourné (voir ci-dessous)
 - **Déboguer une étape spécifique** : désactivez tout le reste pour isoler
@@ -253,7 +275,7 @@ Voir [Rules-and-Dictionary](fr-Rules-and-Dictionary).
 
 ## Bypass diarisation
 
-Quand la [diarisation](fr-Diarization) est activée (mode Meeting), le **pipeline en 12 étapes est entièrement contourné par design** :
+Quand la [diarisation](fr-Diarization) est activée (mode Meeting), **tout le pipeline de post-traitement est contourné par design** :
 
 - Les labels de locuteurs (`Speaker 1 :`, `Speaker 2 :`) doivent être préservés tels quels
 - Les frontières inter-locuteurs seraient cassées par les règles regex ou le reflow LLM
@@ -271,7 +293,7 @@ Le pipeline est implémenté dans `pkg/dictee/usr/bin/dictee-postprocess` (Pytho
 - Le panneau de test de `dictee-setup`
 - CLI directe : `echo "texte brut" | dictee-postprocess --lang fr --llm-position first`
 
-L'exécution du pipeline est séquentielle, pas parallèle. Les 12 étapes tournent en ~50–80 ms sans LLM, 2–3 s avec LLM.
+L'exécution du pipeline est séquentielle, pas parallèle. Le pipeline tourne en ~50–80 ms sans LLM, 2–3 s avec LLM.
 
 ---
 

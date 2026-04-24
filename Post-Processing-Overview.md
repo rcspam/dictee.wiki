@@ -2,7 +2,7 @@
 
 # Post-Processing Overview
 
-Raw ASR output is rarely perfect. dictee runs a **configurable 12-step pipeline** to fix common recognition errors, apply user-defined rules, correct numbers and dates, optionally invoke an LLM for fluency polish, and finally paste the result into the active application.
+Raw ASR output is rarely perfect. dictee runs a **configurable pipeline** that fixes common recognition errors, applies user-defined rules, converts numbers and dates, optionally invokes an LLM for fluency polish, and finally types the result into the active application.
 
 Every step is configurable via the [Setup Wizard](Installation) **Post-processing** tab, and can be tested live via the integrated **Test panel** without running real dictation. This page gives a bird's-eye view; dedicated pages cover each major subsystem ([Rules-and-Dictionary](Rules-and-Dictionary), [LLM-Correction](LLM-Correction), [Numbers-Dates-Continuation](Numbers-Dates-Continuation)).
 
@@ -12,7 +12,7 @@ Every step is configurable via the [Setup Wizard](Installation) **Post-processin
 
 ## Table of Contents
 - [Pipeline diagram](#pipeline-diagram)
-- [12 steps in detail](#12-steps-in-detail)
+- [Steps in detail](#steps-in-detail)
 - [Live test panel](#live-test-panel)
 - [Enabling / disabling steps](#enabling--disabling-steps)
 - [Per-language rule sets](#per-language-rule-sets)
@@ -37,134 +37,132 @@ Every step is configurable via the [Setup Wizard](Installation) **Post-processin
 Read it as: 🎙 **mic** (audio input) → **ASR** (transcription) → 🔤 **translate** *optional* → ✏️ **final text** typed into the active application (by default via `dotool type` — clipboard paste is an alternative). The post-processing steps (detailed below) sit between ASR and the final text. It's the same icon set as the pipeline visualization at the top of the Post-processing tab in `dictee-setup`.
 
 ```
-┌─────────────────────────────────┐
-│  ASR output (raw text + lang)   │
-└──────────────┬──────────────────┘
-               ↓
-┌─────────────────────────────────┐
-│ 1. ASR variants normalization   │
-│ 2. Dictionary substitution      │
-│ 3. Numbers & dates conversion   │
-│ 4. Continuation buffer merge    │
-└──────────────┬──────────────────┘
-               ↓
-┌─────────────────────────────────┐
-│ 5. Regex rules (pre-LLM)        │
-└──────────────┬──────────────────┘
-               ↓
-         ┌─────┴─────┐
-         │ LLM on?   │
-         └──┬──────┬─┘
-          yes      no
-            ↓      ↓
+┌──────────────────────────────────┐
+│  ASR output (raw text + lang)    │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 1. Regex rules (rules.conf)      │
+│    • ASR variants                │
+│    • non-speech annotations      │
+│    • fillers (uh, um…)           │
+│    • voice commands              │
+│    • dedup, punctuation, cleanup │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 2. Bad language rejection        │
+│    (abort if script ≠ lang)      │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 3. Continuation (buffer merge)   │
+└───────────────┬──────────────────┘
+                ↓
+        ┌───────┴───────┐
+        │ LLM on?       │ ← positions: first / hybrid / last
+        └───────┬───────┘
+                ↓
+┌──────────────────────────────────┐
+│ 4. Language-specific rules       │
+│    fr/it elisions, German,       │
+│    Portuguese, Dutch, Romanian,  │
+│    French typography             │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 5. Numbers & dates → digits      │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 6. Dictionary (exact match)      │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 7. Capitalization                │
+└───────────────┬──────────────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 8. Short-text keepcaps           │
+└───────────────┬──────────────────┘
+                ↓
+        ┌───────┴───────┐
+        │ Translate?    │
+        └──┬─────────┬──┘
+          yes       no
+           ↓         ↓
 ┌──────────────────────────┐
-│ 6. LLM correction        │
-│    (Ollama, first pos)   │
-└──────────────┬───────────┘
-               ↓
-┌─────────────────────────────────┐
-│ 7. Regex rules (post-LLM)       │
-│ 8. Short-text keepcaps          │
-│ 9. Extended match mode          │
-│ 10. Final capitalization        │
-└──────────────┬──────────────────┘
-               ↓
-         ┌─────┴─────┐
-         │ Translate?│
-         └──┬──────┬─┘
-          yes      no
-            ↓      ↓
-┌──────────────────────────┐
-│ 11. Translation          │
-│     (selected backend)   │
-└──────────────┬───────────┘
-               ↓
-┌─────────────────────────────────┐
-│ 12. Paste / inject (dotool)     │
-└─────────────────────────────────┘
+│ 9. Translation + TRPP    │
+│    (steps 1-8 rerun on   │
+│     the translated text) │
+└───────────────┬──────────┘
+                ↓
+┌──────────────────────────────────┐
+│ 10. Type into active application │
+│     (dotool type by default)     │
+└──────────────────────────────────┘
 ```
 
 ---
 
-## 12 steps in detail
+## Steps in detail
 
-### 1. ASR variants normalization
+### 1. Regex rules (`rules.conf`)
 
-**What**: maps different textual variants of the same word produced by different ASR backends to a canonical form. Example: `(?i)\b(cant|can not|can't)\b → can't`.
+**What**: a single monolithic block of regex that covers several transformations:
+- **ASR variants** — maps textual variants produced by different backends to a canonical form (`(?i)\b(cant|can not|can't)\b → can't`).
+- **Non-speech annotations** — strips Whisper/Parakeet markers (`(laughs)`, `[music]`, `<unk>`).
+- **Fillers** — removes hesitations (English `uh/um`, French `euh`, German `äh`, etc.).
+- **Voice commands** — maps spoken tokens to symbols ("new line" → `\n`, "comma" → `,`).
+- **Dedup / punctuation / cleanup** — multiple spaces, orphan leading punctuation.
 
-**Why**: pattern-based rules and dictionary lookups downstream expect a single canonical form. Without this step, you'd need N variants of every rule.
+**Config**: `rules.conf` (system) and `~/.config/dictee/rules.conf` (user). See [Rules-and-Dictionary](Rules-and-Dictionary#rules-syntax). 7 languages × ~50 rules each shipped by default.
 
-**Config**: `rules.conf` section `[variants]`. 7 languages × ~50 rules each shipped by default.
+### 2. Bad language rejection
 
-### 2. Dictionary substitution
+**What**: if the declared language is Latin-script (fr/en/de/es…) but the text contains more than 50 % Cyrillic characters, or the other way around, the transcription is silently dropped. Prevents a bad language detection (frequent on very short Parakeet dictations) from pasting nonsense text.
 
-**What**: literal word-for-word substitutions (misrecognized words, proper nouns, technical vocabulary).
+**Why**: better to paste nothing and let the user retry than to inject Cyrillic in place of a French "oui".
 
-**Why**: ASR models mis-recognize domain-specific terms (names of your colleagues, product codenames, acronyms like GPT/SDK/API).
+### 3. Continuation (buffer merge)
 
-**Config**: `dictionary.conf`. See [Rules-and-Dictionary](Rules-and-Dictionary#dictionary-syntax).
-
-### 3. Numbers & dates conversion
-
-**What**: spoken numbers → digits. `"twenty-three"` → `"23"`, `"one point five"` → `"1.5"`, and French-specific forms like `"quatorze heures trente"` → `"14 h 30"`.
-
-**Why**: most apps expect digits in fields. Text-to-number conversion is language-aware (French uses comma for decimals, English uses period).
-
-**Config**: toggle via wizard. Implementation in `dictee-postprocess` (Python, uses `text2num`).
-
-**Details**: [Numbers-Dates-Continuation](Numbers-Dates-Continuation).
-
-### 4. Continuation buffer merge
-
-**What**: if the dictation starts with the **continuation trigger word** (French `minuscule`, English `continue`, etc.), merges with the last-word buffer from the previous dictation.
+**What**: if the dictation starts with the **continuation trigger word** (French `minuscule`, English `continue`, etc.), merges with the last-word buffer from the previous dictation so the new text flows without unwanted capitalization.
 
 **Why**: ASR models don't see context across separate recordings. Continuation lets you pause mid-sentence and resume naturally.
 
-**Config**: per-language trigger word in `rules.conf`. Buffer persists in `/dev/shm/.dictee_continuation`.
+**Config**: per-language trigger word in `rules.conf`. Buffer persists in `/dev/shm/.dictee_last_word`.
 
 **Details**: [Numbers-Dates-Continuation#continuation-buffer](Numbers-Dates-Continuation#continuation-buffer).
 
-### 5. Regex rules (pre-LLM)
+### 4. Language-specific rules
 
-**What**: user-defined Python regex patterns applied before LLM correction.
+**What**: language-bound transformations that don't fit in simple regex:
+- **French**: elisions (`de le` → `du`, `je ai` → `j'ai`), typography (non-breaking space before `:` `;` `?` `!`)
+- **Italian**: elisions (`lo amico` → `l'amico`)
+- **Spanish**: `¿…?` `¡…!` at the start of questions/exclamations
+- **Portuguese / German / Dutch / Romanian**: contractions and language-specific rules
 
-**Why**: deterministic transformations you don't want the LLM to mess with (voice commands like "new line" → `\n`, "comma" → `,`).
+**Config**: individual toggles in the **Post-processing** tab → **Language rules**.
 
-**Config**: `rules.conf` section `[rules_pre]`. See [Rules-and-Dictionary#rules-syntax](Rules-and-Dictionary#rules-syntax).
+### 5. Numbers & dates → digits
 
-### 6. LLM correction (optional)
+**What**: spoken numbers → digits. `"twenty-three"` → `23`, `"one point five"` → `1.5`, French-specific forms like `"quatorze heures trente"` → `14 h 30`.
 
-**What**: Ollama polishes spelling, punctuation, grammar, and fluency without changing meaning.
+**Why**: most apps expect digits in fields. Conversion is language-aware (comma decimal in French, period in English).
 
-**Why**: catches errors that regex rules can't express (subject-verb agreement, missing accents in French, etc.).
+**Config**: toggle via wizard. Implementation in `dictee-postprocess` (uses `text2num`).
 
-**Position**: configurable — first (before post-LLM rules), last (after everything), or hybrid (both).
+**Details**: [Numbers-Dates-Continuation](Numbers-Dates-Continuation).
 
-**Config**: wizard toggle + position selector. See [LLM-Correction](LLM-Correction).
+### 6. Dictionary (exact match)
 
-### 7. Regex rules (post-LLM)
+**What**: literal word-for-word substitutions, exact match on word boundaries, **preserves case**. Example: `api → API`, `chat gpt → ChatGPT`.
 
-**What**: same as step 5 but runs **after** the LLM (or just after step 5 if LLM is off).
+**Why**: ASR models mis-recognize domain-specific terms (colleague names, product codenames, acronyms like GPT/SDK/API). The dictionary fixes word by word what regex can't cover.
 
-**Why**: rules that would conflict with LLM output (e.g., forcing specific capitalization the LLM would undo).
+**Config**: `dictionary.conf`. See [Rules-and-Dictionary](Rules-and-Dictionary#dictionary-syntax).
 
-### 8. Short-text keepcaps (new in v1.3)
-
-**What**: preserves user-defined capitalization on short utterances (< 4 words). Prevents auto-lowercasing of dictations like "GPT-4" or "SDK" that final capitalization would otherwise normalize.
-
-**Why**: per-language exceptions list for acronyms, product names, code identifiers.
-
-**Config**: wizard dialog "Exceptions keepcaps" per language.
-
-### 9. Extended match mode (new in v1.3)
-
-**What**: toggle to apply keepcaps logic beyond the 4-word short-text threshold.
-
-**Why**: for coding-heavy dictations where preserving identifiers always matters.
-
-**Config**: wizard toggle.
-
-### 10. Final capitalization
+### 7. Capitalization
 
 **What**: capitalize the first letter of the output. Optional: capitalize after sentence-ending `.` `!` `?`.
 
@@ -172,15 +170,25 @@ Read it as: 🎙 **mic** (audio input) → **ASR** (transcription) → 🔤 **tr
 
 **Config**: wizard toggle.
 
-### 11. Translation (optional)
+### 8. Short-text keepcaps
 
-**What**: if `--translate` was used, send the fully post-processed text to the selected [translation backend](Translation) and replace the output with the translation.
+**What**: on dictations of **fewer than 3 words** (configurable), two things:
+- Strips the automatic final punctuation (no period on a standalone "yes")
+- Preserves user casing — lets you dictate a correction without final capitalization reshaping it
 
-**Why**: after post-processing, the text is cleaner → translation quality is higher.
+A **keepcaps exceptions** list (per-language, configurable) also prevents lowercasing of terms like `GPT-4` or `SDK` regardless of sentence length.
 
-**Config**: `dictee --translate` flag + translation backend choice.
+**Config**: wizard toggle + word threshold + "Keepcaps exceptions" dialog per language.
 
-### 12. Paste / inject
+### 9. Translation (optional) + TRPP
+
+**What**: if `--translate` was used, send the fully post-processed text to the selected [translation backend](Translation), then rerun steps 1-8 (with their dedicated `pp_translate_*` rules) on the translated text — this sub-pipeline is called **TRPP**.
+
+**Why**: after post-processing, the source text is cleaner → better translation quality. And the translated text benefits from the same corrections (dictionary, capitalization, keepcaps) in the target language.
+
+**Config**: `dictee --translate` flag + translation backend choice + separate **TRPP** block in the Post-processing tab.
+
+### 10. Type into the active application
 
 **What**: simulate keyboard input via `dotool` to type the final text into the active application.
 
@@ -190,12 +198,26 @@ Read it as: 🎙 **mic** (audio input) → **ASR** (transcription) → 🔤 **tr
 
 ---
 
+### LLM correction — variable position (optional)
+
+The LLM correction (Ollama) can slot in at **three positions** in the pipeline:
+
+- **first** — right after the raw ASR output, before any deterministic rule
+- **hybrid** — after steps 1-3 (rules + continuation), before the language-specific rules
+- **last** — at the very end, after short-text keepcaps
+
+The LLM polishes spelling, punctuation, grammar, and fluency without changing meaning. It catches errors that regex rules can't express (subject-verb agreement, missing accents, contextual homophones).
+
+**Config**: wizard toggle + position selector. Details: [LLM-Correction](LLM-Correction).
+
+---
+
 ## Live test panel
 
 The Setup Wizard's Post-processing tab includes a **Test panel** where you can:
 
 1. Paste any raw ASR text
-2. See how it transforms at each of the 12 steps
+2. See how it transforms at each step
 3. Highlight which rule matched (clickable rule index)
 4. Tweak rules and see the effect instantly (no dictation needed)
 
@@ -210,7 +232,7 @@ Screenshots in the [project README](https://github.com/rcspam/dictee/blob/master
 
 ## Enabling / disabling steps
 
-All 12 steps are individually toggleable from the Setup Wizard. Useful cases:
+Every step is individually toggleable from the Setup Wizard. Useful cases:
 
 - **Diarization mode**: the pipeline is bypassed entirely (see below)
 - **Debug a specific step**: disable everything else to isolate
@@ -253,7 +275,7 @@ See [Rules-and-Dictionary](Rules-and-Dictionary).
 
 ## Diarization bypass
 
-When [Diarization](Diarization) is enabled (Meeting mode), the **entire 12-step pipeline is bypassed by design**:
+When [Diarization](Diarization) is enabled (Meeting mode), the **entire post-processing pipeline is bypassed by design**:
 
 - Speaker labels (`Speaker 1:`, `Speaker 2:`) must be preserved verbatim
 - Inter-speaker boundaries would be broken by regex rules or LLM reflow
@@ -271,7 +293,7 @@ The pipeline is implemented in `pkg/dictee/usr/bin/dictee-postprocess` (Python, 
 - The test panel in `dictee-setup`
 - Direct CLI: `echo "raw text" | dictee-postprocess --lang fr --llm-position first`
 
-Pipeline execution is sequential, not parallel. All 12 steps run in ~50–80 ms without LLM, 2–3 s with LLM.
+Pipeline execution is sequential, not parallel. The pipeline runs in ~50–80 ms without LLM, 2–3 s with LLM.
 
 ---
 
