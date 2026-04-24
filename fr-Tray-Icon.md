@@ -2,255 +2,157 @@
 
 # Icône Systray
 
-L'**icône systray de dictée** (`dictee-tray`) est un service d'arrière-plan PyQt6 qui fournit les mêmes fonctionnalités que le [Plasmoid-Widget](fr-Plasmoid-Widget) sur les **bureaux non-KDE** : GNOME, XFCE, Cinnamon, Sway, Hyprland — partout où un protocole de barre d'état est disponible.
-
-Sur **KDE Plasma** le tray s'intègre via **StatusNotifierItem (SNI)**. Sur **GNOME/Ubuntu** il retombe sur **AppIndicator3** (auto-détecté au démarrage). Les deux modes supportent le tracking automatique du thème clair/sombre et matchent les fonctionnalités du plasmoid point par point.
+L'**icône systray** de Dictée (`dictee-tray`) est une petite icône qui s'installe dans la barre système et qui vous permet de lancer / arrêter une dictée en un clic. Elle fonctionne partout où vous avez une barre système — GNOME, KDE Plasma, XFCE, Cinnamon, MATE, Sway + Waybar, Hyprland + Waybar, LXQt — et c'est l'UI de choix quand le [Plasmoid](fr-Plasmoid-Widget) n'est pas disponible (hors KDE, ou KDE Plasma 5).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/tray_1.3.png" alt="Icône systray avec menu contextuel ouvert" width="360">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/tray_1.3.png" alt="Icône systray avec menu ouvert" width="720">
 </p>
 
 ## Table des matières
-- [Quand utiliser le tray vs le plasmoid](#quand-utiliser-le-tray-vs-le-plasmoid)
+- [Tray vs plasmoid — lequel choisir ?](#tray-vs-plasmoid)
 - [Installation](#installation)
-- [Lancement](#lancement)
-- [Autostart comme service systemd utilisateur](#autostart-comme-service-systemd-utilisateur)
-- [Structure du menu](#structure-du-menu)
-- [Icônes d'état](#icônes-détat)
-- [Détection thème (clair/sombre)](#détection-thème)
-- [GNOME / Ubuntu (AppIndicator3)](#gnome--ubuntu-appindicator3)
-- [Window managers en mosaïque](#window-managers-en-mosaïque)
-- [Synchronisation cross-process avec le plasmoid](#synchronisation-cross-process)
-- [Problèmes connus](#problèmes-connus)
+- [Lancer l'icône](#lancer-licone)
+- [Démarrer à la connexion](#démarrer-à-la-connexion)
+- [Utilisation](#utilisation)
+  - [Clics](#clics)
+  - [Menu clic-droit](#menu-clic-droit)
+- [Icônes d'état](#icones-détat)
+- [Dépannage](#dépannage)
 
 ---
 
-## Quand utiliser le tray vs le plasmoid
+<a id="tray-vs-plasmoid"></a>
+## Tray vs plasmoid — lequel choisir ?
 
 | Bureau | Recommandé | Pourquoi |
-|--------|-----------|----------|
-| KDE Plasma 6 | [Plasmoid-Widget](fr-Plasmoid-Widget) | QML natif, popup rich d'animations |
-| KDE Plasma 5 | Tray | Pas de plasmoid Plasma 5 en v1.3 |
-| GNOME (avec extensions) | Tray | Fallback AppIndicator3 marche |
-| GNOME (sans extensions) | Tray via [Top Icons Plus](https://extensions.gnome.org/extension/1031/topicons/) | `dictee-tray` nu nécessite une zone d'état |
-| XFCE / Cinnamon / MATE | Tray | Support SNI / AppIndicator natif |
-| Sway / i3 / Hyprland | Tray via module SNI [waybar](https://github.com/Alexays/Waybar) | Ou utiliser exclusivement les raccourcis clavier |
-| LXDE / LXQt | Tray | Utilise `xembed-sni-proxy` sur Qt 6 |
+|---|---|---|
+| KDE Plasma 6 | [Plasmoid](fr-Plasmoid-Widget) | Widget natif avec popup animé |
+| KDE Plasma 5 | Tray | Pas de widget pour Plasma 5 |
+| GNOME (Ubuntu) | Tray | AppIndicator disponible d'office |
+| GNOME (autres) | Tray + [extension AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) | GNOME a retiré la barre système native en 3.26 |
+| XFCE / Cinnamon / MATE / LXQt | Tray | Barre système native supportée |
+| Sway / Hyprland / i3 | Tray via Waybar (module SNI) | Sinon, s'appuyer uniquement sur les raccourcis clavier |
 
-Les deux peuvent **coexister** — lancer plasmoid + tray sur la même session KDE duplique simplement les indicateurs d'état. Choisissez-en un.
+Vous n'avez pas besoin des deux — choisissez-en un. Lancer tray + plasmoid sur la même session KDE ne fait que dupliquer l'indicateur d'état.
 
 ---
 
 ## Installation
 
-L'icône systray est livrée avec le paquet principal de dictée :
+Le tray est livré avec le paquet principal de Dictée — si Dictée est installée, le tray est déjà là. Pas de paquet séparé.
 
-```bash
-sudo apt install ./dictee-cuda_1.3.0_amd64.deb
-# ou
-sudo dnf install ./dictee-cuda-1.3.0-1.x86_64.rpm
-```
-
-Pas de paquet standalone — le tray est livré avec le binaire principal.
+Voir [Installation](fr-Installation) pour les commandes de paquet (CUDA / CPU × deb / rpm).
 
 ---
 
-## Lancement
+<a id="lancer-licone"></a>
+## Lancer l'icône
 
-**Manuel :**
+Depuis un terminal :
 
 ```bash
 dictee-tray &
 ```
 
-Ctrl+C dans le terminal ou clic droit sur l'icône tray → **Quitter** pour arrêter.
+Pour la fermer : clic droit sur l'icône → **Quitter l'icône**, ou `Ctrl+C` dans le terminal qui l'a lancée.
 
 ---
 
-## Autostart comme service systemd utilisateur
+## Démarrer à la connexion
 
-Une unité systemd est livrée à `/usr/lib/systemd/user/dictee-tray.service` :
-
-```ini
-[Unit]
-Description=Dictée Tray Icon
-After=dictee.service dictee-vosk.service dictee-whisper.service dictee-canary.service
-BindsTo=graphical-session.target
-
-[Service]
-Type=simple
-ExecStart=/usr/bin/dictee-tray
-Restart=on-failure
-RestartSec=3
-
-[Install]
-WantedBy=graphical-session.target
-```
-
-**Activer au démarrage de session :**
+Pour que le tray apparaisse automatiquement à chaque connexion :
 
 ```bash
 systemctl --user enable --now dictee-tray
 ```
 
-**Désactiver :**
+Pour désactiver le démarrage auto :
 
 ```bash
 systemctl --user disable --now dictee-tray
 ```
 
-Démarrer depuis graphical-session.target signifie que le tray apparaît **seulement après que votre bureau est pleinement chargé** — pas de race avec l'init du panneau/shell.
+Le tray attend que la session graphique soit prête avant de s'afficher, donc pas de course avec votre panneau ou votre shell.
 
 ---
 
-## Structure du menu
+## Utilisation
 
-Clic gauche sur l'icône tray déclenche une **dictée immédiate** (équivalent à presser votre raccourci). Clic du milieu **annule** un enregistrement en cours.
+### Clics
 
-Clic droit ouvre un menu contextuel :
+| Clic | Action |
+|---|---|
+| Clic gauche | Démarre une dictée (recliquez, ou utilisez le menu, pour l'arrêter) |
+| **Ctrl + clic gauche** | Démarre une dictée avec traduction |
+| Clic molette | Annule l'enregistrement / la transcription en cours |
+| Clic droit | Ouvre le menu (ci-dessous) |
 
-```
-┌─ Dicter
-├─ Dicter + Traduire
-├─ Annuler
-├─────────────
-├─ Backend ASR ▸
-│    ├─ ◉ Parakeet-TDT
-│    ├─ ○ Canary-1B
-│    ├─ ○ faster-whisper
-│    └─ ○ Vosk
-├─ Backend de traduction ▸
-│    ├─ ◉ Google
-│    ├─ ○ Bing
-│    ├─ ○ LibreTranslate
-│    └─ ○ Ollama
-├─ Langue cible ▸ (dynamique, par backend)
-├─────────────
-├─ ☐ Correction LLM
-├─ ☐ Short-text keepcaps
-├─ ☐ Mode Meeting (diarisation)
-├─────────────
-├─ Ouvrir l'assistant de configuration
-├─ Daemon ▸
-│    ├─ Redémarrer
-│    ├─ État
-│    └─ Afficher les logs
-├─ À propos de Dictée
-└─ Quitter
-```
+<a id="menu-clic-droit"></a>
+### Menu clic-droit
 
-Tous les changements de backend déclenchent `dictee-switch-backend` en coulisse — pas de redémarrage de service nécessaire.
+Le menu est organisé de haut en bas :
+
+**Actions**
+
+- **Démarrer la dictée**
+- **Démarrer la traduction**
+- **Annuler** — interrompt ce qui tourne
+
+**Statut daemon** — une ligne avec un rond coloré + un court texte d'état (voir [icônes d'état](#icones-détat))
+
+**Backends**
+
+- **Backend ASR** ▸ Parakeet · Canary · Vosk · Whisper (seuls les backends installés sont activés)
+- **Traduction** ▸ Google · Bing · LibreTranslate · Ollama (désactivé quand l'ASR = Canary, qui traduit nativement)
+
+**Actions sur fichiers & réunions**
+
+- **Transcrire un fichier…** — ouvre la fenêtre de transcription (voir [Transcribe-Files](fr-Transcribe-Files))
+- **Meeting** — cochez pour activer la diarisation sur le prochain enregistrement
+- **Garder meeting actif** — reste activé pour plusieurs enregistrements d'affilée (dispo uniquement quand Meeting est coché)
+
+**Toggles** (mêmes trois interrupteurs que le popup du plasmoid)
+
+- **Post-traitement LLM** — ajoute un post-traitement avec le LLM configuré dans `dictee-setup`
+- **Contexte audio** — essaie de respecter le contexte des phrases précédentes, aide à éviter les homophones
+- **Short text fix** — conserve les minuscules pour les phrases de moins de 3 mots (pratique pour les corrections)
+
+**Pied**
+
+- **Configurer Dictée** — lance `dictee-setup`
+- **! Reset** — arrête tous les processus et redémarre le daemon
+- **Quitter l'icône** — ferme le tray (la dictée continue de fonctionner via les raccourcis)
 
 ---
 
+<a id="icones-détat"></a>
 ## Icônes d'état
 
-L'icône reflète l'état du daemon en temps réel. Toutes les icônes sont des **SVG personnalisés représentant la perruche parakeet** (pas des émojis) livrées dans `/usr/share/dictee/icons/` :
+L'icône change de forme et de couleur selon ce que fait le daemon :
 
-| État | Thème clair | Thème sombre | Fichier SVG | Signification |
-|------|-------------|--------------|-------------|---------------|
-| Prêt (inactif) | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-active.svg" width="40"> | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-active-dark.svg" width="40"> | `parakeet-active(.svg/-dark.svg)` | Daemon prêt, pas de dictée |
-| Enregistrement | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-recording.svg" width="40"> | *(idem)* | `parakeet-recording.svg` | Audio en capture |
-| Transcription | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-transcribing.svg" width="40"> | *(idem)* | `parakeet-transcribing.svg` | Inférence modèle en cours |
-| Diarisation (meeting) | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-diarize.svg" width="40"> | *(idem)* | `parakeet-diarize.svg` | Mode Meeting actif |
-| Non actif | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-inactive.svg" width="40"> | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-inactive-dark.svg" width="40"> | `parakeet-inactive(.svg/-dark.svg)` | Daemon arrêté |
-| Offline | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-offline.svg" width="40"> | *(idem)* | `parakeet-offline.svg` | Daemon indisponible |
+| État | Icône | Signification |
+|---|---|---|
+| Prêt | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-active.svg" width="36"> | Daemon prêt, en attente d'une dictée |
+| Enregistrement | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-recording.svg" width="36"> | Capture audio en cours |
+| Transcription | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-transcribing.svg" width="36"> | Traitement de l'enregistrement |
+| Meeting | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-diarize.svg" width="36"> | Mode Meeting actif (diarisation) |
+| Inactif | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-inactive.svg" width="36"> | Daemon arrêté |
+| Offline | <img src="https://raw.githubusercontent.com/rcspam/dictee/master/icons/parakeet-offline.svg" width="36"> | Daemon indisponible |
 
-Le tray choisit la variante `-dark` automatiquement selon le thème détecté (active + inactive livrent les deux variantes ; les autres états utilisent une icône unique theme-neutral).
-
----
-
-## Détection thème
-
-`dictee-tray` utilise `QPalette` pour détecter le thème du bureau au démarrage :
-
-```python
-palette = QApplication.palette()
-bg = palette.color(QPalette.ColorRole.Window)
-is_dark = (bg.lightness() < 128)
-```
-
-Il écoute aussi `paletteChanged` pour basculer les icônes en direct si vous changez de thème en cours de session.
-
-Pour KDE Plasma spécifiquement, une vérification secondaire lit `kdeglobals` pour `ColorScheme` — plus robuste que `QPalette` sur les sessions fraîches où les défauts de palette ne sont pas initialisés (fix en v1.3-rc1).
+Prêt et Inactif ont chacun une variante claire et une sombre ; le tray choisit automatiquement celle qui correspond à votre thème de bureau.
 
 ---
 
-## GNOME / Ubuntu (AppIndicator3)
+## Dépannage
 
-GNOME Shell a retiré le support natif du system tray en version 3.26 (2017). Pour que `dictee-tray` apparaisse il faut **une** de ces options :
-
-- **Ubuntu 22.04 / 24.04** : extension `AppIndicator` préinstallée — marche out of the box
-- **Fedora GNOME** : installer l'extension [AppIndicator and KStatusNotifierItem Support](https://extensions.gnome.org/extension/615/appindicator-support/)
-- **Autres distros GNOME** : même extension via [extensions.gnome.org](https://extensions.gnome.org)
-
-`dictee-tray` auto-détecte AppIndicator3 via `python3-pyqt6.qtsvg` + `gir1.2-ayatanaappindicator3-0.1` et l'utilise de façon transparente. Si l'extension manque vous verrez un warning console au démarrage.
-
----
-
-## Window managers en mosaïque
-
-Sway / i3 / Hyprland n'ont pas de system tray par défaut. Deux options :
-
-### Option A — waybar avec module SNI
-
-Ajouter dans `~/.config/waybar/config.jsonc` :
-
-```jsonc
-{
-  "modules-right": ["tray", "pulseaudio", "clock"],
-  "tray": {
-    "icon-size": 21,
-    "spacing": 10
-  }
-}
-```
-
-Puis `systemctl --user enable --now dictee-tray` — l'icône apparaît dans waybar.
-
-### Option B — sans tray, clavier seulement
-
-Si vous ne voulez pas de tray sur votre setup minimal, sautez complètement `dictee-tray` et reposez-vous sur :
-
-- Raccourcis clavier pour dicter / traduire / annuler (voir [Keyboard-Shortcuts](fr-Keyboard-Shortcuts))
-- CLI `dictee-switch-backend` pour changer de backend
-- GUI `dictee-setup` pour reconfiguration occasionnelle
-
-Parfaitement fonctionnel — le tray est de la commodité, pas une obligation.
-
----
-
-## Synchronisation cross-process
-
-Même mécanisme que le plasmoid : `QFileSystemWatcher` sur `/dev/shm/.dictee_state*`. Les changements faits dans le tray (changement backend, toggle flip) se propagent au plasmoid en **< 50 ms** sur un kernel typique.
-
-Voir [Plasmoid-Widget#synchronisation-cross-process](fr-Plasmoid-Widget#synchronisation-cross-process) pour le mécanisme complet.
-
----
-
-## Problèmes connus
-
-### Icône manquante sur install GNOME fraîche
-
-Installer l'extension AppIndicator depuis [extensions.gnome.org](https://extensions.gnome.org/extension/615/appindicator-support/) et recharger GNOME Shell (`Alt+F2`, `r`, Entrée sur Xorg ; se déconnecter/reconnecter sur Wayland).
-
-### KDE remplace l'ID de notification lors de réutilisation
-
-Corrigé en v1.3-beta4. Les versions antérieures pouvaient laisser fuir des notifications "fantômes" quand KDE ignorait `replace-id` sur des notifications expirées. Le fix utilise `timeout=0` + appel D-Bus explicite `CloseNotification`.
-
-### SNI sur Qt 6.x nécessite `xdg-desktop-portal`
-
-Si l'icône tray n'apparaît pas sur KDE / Sway :
-
-```bash
-sudo apt install xdg-desktop-portal xdg-desktop-portal-kde  # ou -gnome, -wlr
-```
+- **Pas d'icône sur GNOME** — installez l'[extension AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) et reconnectez-vous.
+- **Pas d'icône sur Sway / Hyprland / i3** — ajoutez un module tray à Waybar (ou toute barre qui supporte SNI) ; sinon, appuyez-vous sur les [raccourcis clavier](fr-Keyboard-Shortcuts).
+- **L'icône n'apparaît pas du tout** — vérifiez que `xdg-desktop-portal` est installé (ainsi que le backend correspondant à votre bureau : `-kde`, `-gnome`, `-wlr`).
+- **L'icône reste rouge (« Offline »)** — cliquez sur **! Reset** dans le menu. Si ça ne suffit pas, voir [Dépannage](fr-Troubleshooting#daemon-offline).
 
 ---
 
 ## Étapes suivantes
 
-- [Plasmoid-Widget](fr-Plasmoid-Widget) — alternative KDE-native
-- [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — marche avec ou sans le tray
-- [CLI-Reference](fr-CLI-Reference#dictee-tray) — toutes les options ligne de commande
-- [Troubleshooting](fr-Troubleshooting#tray-gnome-manquant) — fixes icône tray manquante
+- [Plasmoid](fr-Plasmoid-Widget) — alternative KDE native avec animations et popup plus riche
+- [Keyboard-Shortcuts](fr-Keyboard-Shortcuts) — fonctionne avec ou sans le tray
