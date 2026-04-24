@@ -124,7 +124,7 @@ Next to the status, a small **Dictée banner** logo and the **Audio source** com
 **Backend + toggles row**:
 
 - **ASR** combo — Parakeet / Canary / Vosk / Whisper (greyed-out if not installed)
-- 🤖 **LLM** / 🎧 **Context** / 🔒 **Short** checkboxes (see [toggles section](#llm--context--short-toggles))
+- Checkboxes: **LLM** / **Context** / **Short** (see [toggles section](#llm--context--short-toggles))
 - **Translation** combo — Google / Bing / Ollama / LibreTranslate (disabled when ASR is Canary, which translates natively)
 - **Target language** combo — the translation target language
 

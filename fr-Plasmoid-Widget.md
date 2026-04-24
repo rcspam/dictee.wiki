@@ -124,7 +124,7 @@ Le popup est organisé de haut en bas, avec une bande volume micro sur le côté
 **Rangée backend + toggles** :
 
 - Combo **ASR** — Parakeet / Canary / Vosk / Whisper (grisé si non installé)
-- Cases 🤖 **LLM** / 🎧 **Contexte** / 🔒 **Short** (voir [section toggles](#toggles-llm--contexte--short))
+- Cases à cocher : **LLM** / **Contexte** / **Short** (voir [section toggles](#toggles-llm--contexte--short))
 - Combo **Traduction** — Google / Bing / Ollama / LibreTranslate (désactivée quand l'ASR est Canary, qui traduit nativement)
 - Combo **Langue cible** — la langue cible pour la traduction
 
