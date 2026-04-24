@@ -7,7 +7,7 @@ dictée utilise des **raccourcis clavier globaux** pour déclencher la dictée s
 **Deux raccourcis** sont configurés : un pour la **dictée simple** (transcrire dans la langue source) et un pour la **dictée + traduction** (transcrire puis traduire dans la langue cible choisie). Les deux défaut à **F9** et sont personnalisables.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3.png" alt="Assistant — étape capture raccourci" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-shortcut.png" alt="dictee-setup — panneau Raccourci clavier" width="720">
 </p>
 
 ## Table des matières

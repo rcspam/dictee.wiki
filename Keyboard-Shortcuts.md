@@ -7,7 +7,7 @@ dictee uses **global keyboard shortcuts** to toggle dictation without touching t
 **Two shortcuts** are configured: one for **plain dictation** (transcribe in source language) and one for **dictation + translation** (transcribe then translate to your chosen target). Both default to **F9** and can be customized.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/wizard_1.3.png" alt="Setup wizard — shortcut capture step" width="720">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-shortcut.png" alt="dictee-setup — Keyboard shortcut panel" width="720">
 </p>
 
 ## Table of Contents
