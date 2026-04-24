@@ -31,7 +31,7 @@ Choosing a translation backend is a trade-off between **privacy** (offline vs cl
 |---------|---------|-----------|---------|---------|----------|
 | **Canary-1B** | ✅ | 25 ↔ EN (48 pairs) | Built-in with ASR | Excellent | GPU required |
 | **LibreTranslate** | ✅ | 30+ | 0.1–0.3 s | Good | CPU (1 GB model) |
-| **Ollama (Gemma 3 4B)** | ✅ | Any (LLM) | 2–3 s | Excellent | GPU recommended |
+| **Ollama (translategemma)** | ✅ | 55 languages | 1–3 s | Excellent | GPU recommended |
 | **Google Translate** | ❌ | 130+ | 0.2–0.7 s | Excellent | None (via `trans`) |
 | **Bing Translator** | ❌ | 100+ | 1.7–2.2 s | Very good | None (via `trans`) |
 
@@ -135,13 +135,13 @@ dictee-switch-backend translate libretranslate
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-ok.png" alt="Setup — Ollama backend with model picker and Force CPU toggle" width="880">
 </p>
 
-[Ollama](https://ollama.com) runs a local LLM (Gemma 3 4B by default) for translation via structured prompts. Since v1.3 the prompt is strictly JSON-structured to avoid hallucination.
+[Ollama](https://ollama.com) runs a local LLM (`translategemma` by default — a Gemma 3 fine-tuned for translation, covering 55 languages) via structured prompts. Since v1.3 the prompt is strictly JSON-structured to avoid hallucination.
 
 **Quick setup:**
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
-ollama pull gemma3:4b
+ollama pull translategemma
 ```
 
 **Switch to Ollama:**
@@ -160,12 +160,10 @@ Source text: "{text}"
 
 **Recommended models** (VRAM-ordered):
 
-| Model | VRAM | Latency | Quality |
-|-------|------|---------|---------|
-| `gemma3:4b` (default) | ~4 GB | 2–3 s | Excellent |
-| `qwen2.5:3b` | ~3 GB | 2 s | Good |
-| `llama3.2:3b` | ~3 GB | 2–3 s | Good |
-| `gemma3:12b` | ~10 GB | 5–7 s | Best |
+| Model | Size | VRAM | Latency | Quality |
+|-------|------|------|---------|---------|
+| `translategemma` (default — 4B, 55 languages) | 3.3 GB | ~4 GB | 1–3 s | Excellent |
+| `translategemma:12b` (12B) | 8 GB | ~10 GB | 5–7 s | Best |
 
 **Trade-offs:**
 - Best offline quality on any language pair

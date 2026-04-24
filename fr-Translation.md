@@ -31,7 +31,7 @@ Choisir un backend de traduction est un compromis entre **confidentialité** (of
 |---------|---------|---------|---------|---------|----------|
 | **Canary-1B** | ✅ | 25 ↔ EN (48 paires) | Intégré à l'ASR | Excellente | GPU requis |
 | **LibreTranslate** | ✅ | 30+ | 0,1–0,3 s | Bonne | CPU (modèle 1 Go) |
-| **Ollama (Gemma 3 4B)** | ✅ | Toutes (LLM) | 2–3 s | Excellente | GPU recommandé |
+| **Ollama (translategemma)** | ✅ | 55 langues | 1–3 s | Excellente | GPU recommandé |
 | **Google Translate** | ❌ | 130+ | 0,2–0,7 s | Excellente | Aucun (via `trans`) |
 | **Bing Translator** | ❌ | 100+ | 1,7–2,2 s | Très bonne | Aucun (via `trans`) |
 
@@ -135,13 +135,13 @@ dictee-switch-backend translate libretranslate
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-ollama-ok.png" alt="Setup — backend Ollama avec sélecteur de modèle et toggle Force CPU" width="880">
 </p>
 
-[Ollama](https://ollama.com) exécute un LLM local (Gemma 3 4B par défaut) pour la traduction via des prompts structurés. Depuis la v1.3, le prompt est strictement structuré en JSON pour éviter les hallucinations.
+[Ollama](https://ollama.com) exécute un LLM local (`translategemma` par défaut — un Gemma 3 fine-tuné pour la traduction, couvrant 55 langues) via des prompts structurés. Depuis la v1.3, le prompt est strictement structuré en JSON pour éviter les hallucinations.
 
 **Configuration rapide :**
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
-ollama pull gemma3:4b
+ollama pull translategemma
 ```
 
 **Basculer sur Ollama :**
@@ -160,12 +160,10 @@ Source text: "{text}"
 
 **Modèles recommandés** (ordonnés par VRAM) :
 
-| Modèle | VRAM | Latence | Qualité |
-|--------|------|---------|---------|
-| `gemma3:4b` (défaut) | ~4 Go | 2–3 s | Excellente |
-| `qwen2.5:3b` | ~3 Go | 2 s | Bonne |
-| `llama3.2:3b` | ~3 Go | 2–3 s | Bonne |
-| `gemma3:12b` | ~10 Go | 5–7 s | Meilleure |
+| Modèle | Taille | VRAM | Latence | Qualité |
+|--------|--------|------|---------|---------|
+| `translategemma` (défaut — 4B, 55 langues) | 3,3 Go | ~4 Go | 1–3 s | Excellente |
+| `translategemma:12b` (12B) | 8 Go | ~10 Go | 5–7 s | Meilleure |
 
 **Compromis :**
 - Meilleure qualité offline sur n'importe quelle paire de langues
