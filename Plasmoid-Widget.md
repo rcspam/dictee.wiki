@@ -117,9 +117,9 @@ Next to the status, a small **Dictée banner** logo and the **Audio source** com
 
 **Three main action buttons**:
 
-- 🎙 **Dictation** — start / stop a dictation
-- 🔤 **Translate** — start / stop a dictation with translation
-- 👥 **Meeting** — activates, then starts and stops (requires Sortformer model)
+- <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/audio-input-microphone.svg" width="22" height="22" style="vertical-align: middle;"> **Dictation** — start / stop a dictation
+- <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/translate.svg" width="22" height="22" style="vertical-align: middle;"> **Translate** — start / stop a dictation with translation
+- <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/group.svg" width="22" height="22" style="vertical-align: middle;"> **Meeting** — activates, then starts and stops (requires Sortformer model)
 
 **Backend + toggles row**:
 

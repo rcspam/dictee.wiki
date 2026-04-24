@@ -117,9 +117,9 @@ Le popup est organisé de haut en bas, avec une bande volume micro sur le côté
 
 **Trois boutons d'action principaux** :
 
-- 🎙 **Dictée** — démarre / stop une dictée
-- 🔤 **Traduire** — démarre / stop une dictée avec traduction
-- 👥 **Meeting** — active puis démarre et arrête (nécessite le modèle Sortformer)
+- <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/audio-input-microphone.svg" width="22" height="22" style="vertical-align: middle;"> **Dictée** — démarre / stop une dictée
+- <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/translate.svg" width="22" height="22" style="vertical-align: middle;"> **Traduire** — démarre / stop une dictée avec traduction
+- <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/wiki/group.svg" width="22" height="22" style="vertical-align: middle;"> **Meeting** — active puis démarre et arrête (nécessite le modèle Sortformer)
 
 **Rangée backend + toggles** :
 
