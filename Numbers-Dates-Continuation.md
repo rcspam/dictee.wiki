@@ -35,6 +35,8 @@ Implemented in `dictee-postprocess` (Python) using the [`text2num`](https://pypi
 
 Simple integers, spoken as words, converted to digits:
 
+Supported languages: **fr, en, de, es, it, pt** (via text_to_num). **uk is not supported** by text_to_num — number conversion is skipped for Ukrainian dictations.
+
 | Spoken (input) | Converted (output) |
 |----------------|---------------------|
 | `"vingt-trois"` (fr) | `"23"` |
@@ -44,6 +46,13 @@ Simple integers, spoken as words, converted to digits:
 | `"one hundred ninety-two"` (en) | `"192"` |
 | `"two thousand twenty-six"` (en) | `"2026"` |
 | `"dreiundzwanzig"` (de) | `"23"` |
+| `"hundertzweiundneunzig"` (de) | `"192"` |
+| `"veintitrés"` (es) | `"23"` |
+| `"ciento noventa y dos"` (es) | `"192"` |
+| `"ventitré"` (it) | `"23"` |
+| `"centonovantadue"` (it) | `"192"` |
+| `"vinte e três"` (pt) | `"23"` |
+| `"cento e noventa e dois"` (pt) | `"192"` |
 
 **Edge cases handled:**
 
@@ -77,21 +86,47 @@ Output: "the update is version 1.3.0"
 
 ### Decimal commas / points
 
-Language-specific:
+Language-specific. The decimal separator follows the locale convention: comma (`,`) for fr/de/es/it/pt, point (`.`) for en. **uk is not supported** (no text_to_num backend).
 
-| Spoken (fr) | Output (fr) |
+| Spoken (fr — `virgule`) | Output |
 |-------------|-------------|
 | `"un virgule cinq"` | `"1,5"` |
 | `"zéro virgule sept"` | `"0,7"` |
 | `"trois virgule quatorze"` | `"3,14"` |
 
-| Spoken (en) | Output (en) |
+| Spoken (en — `point`) | Output |
 |-------------|-------------|
 | `"one point five"` | `"1.5"` |
 | `"zero point seven"` | `"0.7"` |
 | `"three point one four"` | `"3.14"` |
 
-**Added in v1.3** for French. English decimal points were already handled by text2num.
+| Spoken (de — `Komma`) | Output |
+|-------------|-------------|
+| `"eins komma fünf"` | `"1,5"` |
+| `"null komma sieben"` | `"0,7"` |
+| `"drei komma eins vier"` | `"3,14"` |
+
+⚠ German caveat: composite words after `komma` (`"drei komma vierzehn"` for 3.14) are **not** converted — text_to_num leaves `"3 komma 14"`. Use digit-by-digit form (`"drei komma eins vier"`) for accurate decimals.
+
+| Spoken (es — `coma`) | Output |
+|-------------|-------------|
+| `"uno coma cinco"` | `"1,5"` |
+| `"cero coma siete"` | `"0,7"` |
+| `"tres coma catorce"` | `"3,14"` |
+
+| Spoken (it — `virgola`) | Output |
+|-------------|-------------|
+| `"uno virgola cinque"` | `"1,5"` |
+| `"zero virgola sette"` | `"0,7"` |
+| `"tre virgola quattordici"` | `"3,14"` |
+
+| Spoken (pt — `vírgula`) | Output |
+|-------------|-------------|
+| `"um vírgula cinco"` | `"1,5"` |
+| `"zero vírgula sete"` | `"0,7"` |
+| `"três vírgula catorze"` | `"3,14"` |
+
+**Added in v1.3** for French. The other languages reuse the same pipeline (text_to_num + the post-processing regex `_DECIMAL_COMMA_RE` that compacts `"1, 5"` → `"1,5"`).
 
 ---
 

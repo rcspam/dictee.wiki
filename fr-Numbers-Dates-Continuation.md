@@ -35,6 +35,8 @@ Implémentée dans `dictee-postprocess` (Python) en utilisant la bibliothèque [
 
 Entiers simples, parlés comme mots, convertis en chiffres :
 
+Langues supportées : **fr, en, de, es, it, pt** (via text_to_num). **uk n'est pas supporté** par text_to_num — la conversion des nombres est ignorée pour les dictées en ukrainien.
+
 | Parlé (entrée) | Converti (sortie) |
 |-----------------|--------------------|
 | `"vingt-trois"` (fr) | `"23"` |
@@ -44,6 +46,13 @@ Entiers simples, parlés comme mots, convertis en chiffres :
 | `"one hundred ninety-two"` (en) | `"192"` |
 | `"two thousand twenty-six"` (en) | `"2026"` |
 | `"dreiundzwanzig"` (de) | `"23"` |
+| `"hundertzweiundneunzig"` (de) | `"192"` |
+| `"veintitrés"` (es) | `"23"` |
+| `"ciento noventa y dos"` (es) | `"192"` |
+| `"ventitré"` (it) | `"23"` |
+| `"centonovantadue"` (it) | `"192"` |
+| `"vinte e três"` (pt) | `"23"` |
+| `"cento e noventa e dois"` (pt) | `"192"` |
 
 **Cas limites gérés :**
 
@@ -77,21 +86,47 @@ Sortie : "La mise à jour est en version 1.3.0"
 
 ### Virgules / points décimaux
 
-Spécifique à la langue :
+Spécifique à la langue. Le séparateur décimal suit la convention locale : virgule (`,`) pour fr/de/es/it/pt, point (`.`) pour en. **uk n'est pas supporté** (pas de backend text_to_num).
 
-| Parlé (fr) | Sortie (fr) |
+| Parlé (fr — `virgule`) | Sortie |
 |-------------|-------------|
 | `"un virgule cinq"` | `"1,5"` |
 | `"zéro virgule sept"` | `"0,7"` |
 | `"trois virgule quatorze"` | `"3,14"` |
 
-| Parlé (en) | Sortie (en) |
+| Parlé (en — `point`) | Sortie |
 |-------------|-------------|
 | `"one point five"` | `"1.5"` |
 | `"zero point seven"` | `"0.7"` |
 | `"three point one four"` | `"3.14"` |
 
-**Ajouté en v1.3** pour le français. Les points décimaux anglais étaient déjà gérés par text2num.
+| Parlé (de — `Komma`) | Sortie |
+|-------------|-------------|
+| `"eins komma fünf"` | `"1,5"` |
+| `"null komma sieben"` | `"0,7"` |
+| `"drei komma eins vier"` | `"3,14"` |
+
+⚠ Limite côté allemand : un mot composé après `komma` (`"drei komma vierzehn"` pour 3,14) **n'est pas** converti — text_to_num laisse `"3 komma 14"`. Utiliser la forme épelée chiffre par chiffre (`"drei komma eins vier"`) pour des décimales fiables.
+
+| Parlé (es — `coma`) | Sortie |
+|-------------|-------------|
+| `"uno coma cinco"` | `"1,5"` |
+| `"cero coma siete"` | `"0,7"` |
+| `"tres coma catorce"` | `"3,14"` |
+
+| Parlé (it — `virgola`) | Sortie |
+|-------------|-------------|
+| `"uno virgola cinque"` | `"1,5"` |
+| `"zero virgola sette"` | `"0,7"` |
+| `"tre virgola quattordici"` | `"3,14"` |
+
+| Parlé (pt — `vírgula`) | Sortie |
+|-------------|-------------|
+| `"um vírgula cinco"` | `"1,5"` |
+| `"zero vírgula sete"` | `"0,7"` |
+| `"três vírgula catorze"` | `"3,14"` |
+
+**Ajouté en v1.3** pour le français. Les autres langues réutilisent le même pipeline (text_to_num + la regex de post-traitement `_DECIMAL_COMMA_RE` qui compacte `"1, 5"` → `"1,5"`).
 
 ---
 
