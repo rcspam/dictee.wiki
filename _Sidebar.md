@@ -25,6 +25,7 @@
 **Post-processing / Post-traitement**
 - Overview · [🇬🇧](Post-Processing-Overview) · [🇫🇷](fr-Post-Processing-Overview)
 - Rules-and-Dictionary · [🇬🇧](Rules-and-Dictionary) · [🇫🇷](fr-Rules-and-Dictionary)
+- Voice-Commands · [🇬🇧](Voice-Commands) · [🇫🇷](fr-Voice-Commands)
 - LLM-Correction · [🇬🇧](LLM-Correction) · [🇫🇷](fr-LLM-Correction)
 - Numbers-Dates-Continuation · [🇬🇧](Numbers-Dates-Continuation) · [🇫🇷](fr-Numbers-Dates-Continuation)
 
