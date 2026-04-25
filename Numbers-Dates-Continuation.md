@@ -20,6 +20,7 @@ This page covers three post-processing features that share a common theme: **con
 - [Continuation buffer](#continuation-buffer)
   - [Trigger word per language](#trigger-word-per-language)
   - [Last-word memory](#last-word-memory)
+  - [Resetting the continuation context](#resetting-the-continuation-context)
   - [Audio context (timestamps)](#audio-context-timestamps)
   - [Continuation + translate](#continuation--translate)
 - [Limitations](#limitations)
@@ -168,6 +169,55 @@ The pipeline saves the last 1–3 words + the lowercase state + the last whitesp
 - **Preserving case** at the continuation boundary (if previous ended with `"."`, next starts capitalized; otherwise lowercase)
 - **Preserving whitespace** (space vs no-space, newline)
 - **Detecting recent** vs stale continuation (cleared after 60 s of inactivity)
+
+### Resetting the continuation context
+
+The continuation buffer can be cleared to start a fresh sentence cleanly (no leading space, no `>>` indicator, first letter capitalized).
+
+**Three mechanisms**:
+
+| Mechanism | When | Action |
+|---|---|---|
+| **Auto-reset on startup** | 1st dictation after reboot | The stale buffer (`/dev/shm/.dictee_last_word-UID`) is wiped silently via a session marker (also in `/dev/shm`, so cleared on reboot) |
+| **`new line` voice command** | You want to type a line break AND reset the context | Types `\n` + wipes |
+| **`new sentence` voice command** | The cursor has already moved (keyboard Enter, click in the doc) AND you want to avoid a leading space | Wipes only, **nothing typed** |
+
+#### Voice command per language (`new sentence`)
+
+| Language | Command |
+|---|---|
+| French | `nouvelle phrase` / `nouvelles phrases` |
+| English | `new sentence` / `new sentences` |
+| German | `neuer Satz` / `neue Sätze` |
+| Spanish | `nueva frase` / `nuevas frases` |
+| Italian | `nuova frase` / `nuove frasi` |
+| Portuguese | `nova frase` / `novas frases` |
+| Ukrainian | `нове речення` / `нові речення` |
+
+Configured in `rules.conf.default` (section « 3a-bis »). The command is **anchored at the start of the dictation** — saying "A new sentence appears in this text" does not trigger it (the keyword is mid-sentence, not at the start).
+
+#### Example
+
+```
+Dictation 1: "Hello."
+(you press Enter on the physical keyboard)
+Dictation 2: "new sentence, how are you"
+
+→ Typed: "How are you" (capitalized, no leading space)
+```
+
+#### Standalone vs inline form
+
+- **Standalone**: saying just "new sentence" → wipe only, nothing typed. Useful before relaunching a clean dictation.
+- **Inline**: saying "new sentence, the rest of my sentence" → wipe + typing the rest with automatic first-letter capitalization.
+
+#### Difference vs `new line`
+
+| | `new line` | `new sentence` |
+|---|---|---|
+| Types a newline (`\n`) | ✓ | ✗ |
+| Wipes continuation context | ✓ | ✓ |
+| Use case | You want to break to a new line by voice | Cursor is already on a new line (keyboard Enter or click) |
 
 ### Audio context (timestamps)
 

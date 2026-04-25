@@ -20,6 +20,7 @@ Cette page couvre trois fonctionnalités de post-traitement qui partagent un th�
 - [Tampon de continuation](#tampon-de-continuation)
   - [Mot déclencheur par langue](#mot-déclencheur-par-langue)
   - [Mémoire du dernier mot](#mémoire-du-dernier-mot)
+  - [Réinitialiser le contexte de continuation](#réinitialiser-le-contexte-de-continuation)
   - [Contexte audio (timestamps)](#contexte-audio-timestamps)
   - [Continuation + traduction](#continuation--traduction)
 - [Limitations](#limitations)
@@ -168,6 +169,55 @@ Le pipeline sauvegarde les 1–3 derniers mots + l'état casse-minuscule + le de
 - **Préservation de la casse** à la frontière de continuation (si la précédente se terminait par `"."`, la suivante commence en majuscule ; sinon minuscule)
 - **Préservation des espaces** (espace vs pas d'espace, retour ligne)
 - **Détection de la récence** vs obsolète (effacé après 60 s d'inactivité)
+
+### Réinitialiser le contexte de continuation
+
+Le tampon de continuation peut être effacé pour démarrer une nouvelle phrase clean (sans espace en tête, sans `>>`, première lettre capitalisée).
+
+**Trois mécanismes** :
+
+| Mécanisme | Quand | Action |
+|---|---|---|
+| **Auto-reset au démarrage** | 1ère dictée après reboot | Le tampon rémanent (`/dev/shm/.dictee_last_word-UID`) est wipé silencieusement via un marker session (lui-même dans `/dev/shm`, donc effacé au reboot) |
+| **Commande vocale `à la ligne`** | Tu veux taper un saut de ligne ET reset le contexte | Tape `\n` + wipe |
+| **Commande vocale `nouvelle phrase`** | Tu as déjà bougé le curseur (Entrée clavier, clic dans le doc) ET tu veux éviter l'espace en tête | Wipe seul, **rien typé** |
+
+#### Commande vocale par langue (`nouvelle phrase`)
+
+| Langue | Commande |
+|---|---|
+| Français | `nouvelle phrase` / `nouvelles phrases` |
+| Anglais | `new sentence` / `new sentences` |
+| Allemand | `neuer Satz` / `neue Sätze` |
+| Espagnol | `nueva frase` / `nuevas frases` |
+| Italien | `nuova frase` / `nuove frasi` |
+| Portugais | `nova frase` / `novas frases` |
+| Ukrainien | `нове речення` / `нові речення` |
+
+Configuré dans `rules.conf.default` (section « 3a-bis »). La commande est **ancrée au début de la dictée** — dire « Une nouvelle phrase apparaît dans ce texte » ne la déclenche pas.
+
+#### Exemple
+
+```
+Dictée 1 : « Bonjour. »
+(tu appuies sur Entrée au clavier physique)
+Dictée 2 : « nouvelle phrase, comment ça va »
+
+→ Tapé : « Comment ça va » (capitalisé, pas d'espace en tête)
+```
+
+#### Forme standalone vs inline
+
+- **Standalone** : dire « nouvelle phrase » seule → wipe seul, rien typé. Utile avant de relancer une nouvelle dictée propre.
+- **Inline** : dire « nouvelle phrase, le reste de ma phrase » → wipe + typage du reste avec capitalisation automatique de la première lettre.
+
+#### Différence avec `à la ligne`
+
+| | `à la ligne` | `nouvelle phrase` |
+|---|---|---|
+| Tape un saut de ligne (`\n`) | ✓ | ✗ |
+| Wipe du contexte de continuation | ✓ | ✓ |
+| Cas d'usage | Tu veux changer de ligne par voix | Le curseur est déjà sur une nouvelle ligne (Entrée clavier ou clic) |
 
 ### Contexte audio (timestamps)
 
