@@ -226,3 +226,209 @@ For "virgule", similar Cyrillic patterns (`Вергюль`, `Вергуля`, `�
 |---|---|
 | `Tabulator` | `\t` |
 | `Bindestrich` / `Strich` | `- ` |
+
+---
+
+## Spanish (es)
+
+### 1. Continuation and reset
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `{cont}` (default: `minúscula`) | continues previous sentence | Configurable |
+| `nueva frase` / `nuevas frases` | resets continuation context | Anchored at start of dictation only |
+
+### 2. Line breaks
+
+| Spoken | Result |
+|---|---|
+| `nueva línea` | `\n` |
+| `nuevo párrafo` / `punto y aparte` | `\n\n` |
+| `signo de interrogación nueva línea` | `?\n` |
+| `signo de exclamación nueva línea` | `!\n` |
+| `dos puntos nueva línea` | `:\n` |
+| `punto y coma nueva línea` | `;\n` |
+| `coma nueva línea` | `,\n` |
+
+### 3. Punctuation
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `coma {suffix}` (default: `coma listo`) | `, ` | Suffix configurable |
+| `punto {suffix}` / `punto final {suffix}` | `.` | Suffix configurable |
+| `dos puntos` | `: ` | |
+| `punto y coma` | `; ` | |
+| `signo de interrogación` / `interrogación` | `?` | |
+| `signo de exclamación` / `exclamación` | `!` | |
+| `puntos suspensivos` / `tres puntos` | `…` | |
+
+### 4. Quotes and brackets
+
+| Spoken | Result |
+|---|---|
+| `abrir comillas` | `"` |
+| `cerrar comillas` | `"` |
+| `abrir paréntesis` / `abrir el paréntesis` / `abrir los paréntesis` / `abrir la paréntesis` / `abrir las paréntesis` | `(` |
+| `cerrar paréntesis` (same article variants) | `)` |
+
+### 5. Special characters
+
+| Spoken | Result |
+|---|---|
+| `tabulación` | `\t` |
+| `guión` | `- ` |
+
+---
+
+## Italian (it)
+
+### 1. Continuation and reset
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `{cont}` (default: `minuscola`) | continues previous sentence | Configurable |
+| `nuova frase` / `nuove frasi` | resets continuation context | Plural changes vowel: `frase` → `frasi` |
+
+### 2. Line breaks
+
+| Spoken | Result |
+|---|---|
+| `nuova riga` / `a capo` | `\n` |
+| `nuovo paragrafo` | `\n\n` |
+| `punto interrogativo a capo` | `?\n` |
+| `punto esclamativo a capo` | `!\n` |
+| `due punti a capo` | `:\n` |
+| `punto e virgola a capo` | `;\n` |
+| `virgola a capo` | `,\n` |
+
+### 3. Punctuation
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `virgola` | `, ` | |
+| `punto {suffix}` (default: `punto seguito`) | `.` | Suffix configurable |
+| `due punti` | `: ` | |
+| `punto e virgola` | `; ` | |
+| `punto interrogativo` / `interrogativo` | `?` | |
+| `punto esclamativo` / `esclamativo` | `!` | |
+| `puntini di sospensione` / `tre puntini` / `puntini` | `…` | |
+
+### 4. Quotes and brackets
+
+| Spoken | Result |
+|---|---|
+| `apri virgolette` | `"` |
+| `chiudi virgolette` | `"` |
+| `apri parentesi` / `apri la parentesi` / `apri le parentesi` | `(` |
+| `chiudi parentesi` (same article variants) | `)` |
+
+### 5. Special characters
+
+| Spoken | Result |
+|---|---|
+| `tabulazione` | `\t` |
+| `trattino` | `- ` |
+
+---
+
+## Portuguese (pt)
+
+### 1. Continuation and reset
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `{cont}` (default: `minúscula`) | continues previous sentence | Configurable |
+| `nova frase` / `novas frases` | resets continuation context | Anchored at start of dictation only |
+
+### 2. Line breaks
+
+| Spoken | Result |
+|---|---|
+| `nova linha` | `\n` |
+| `novo parágrafo` | `\n\n` |
+| `ponto de interrogação nova linha` | `?\n` |
+| `ponto de exclamação nova linha` | `!\n` |
+| `dois pontos nova linha` | `:\n` |
+| `ponto e vírgula nova linha` | `;\n` |
+| `vírgula nova linha` | `,\n` |
+
+### 3. Punctuation
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `vírgula` | `, ` | |
+| `ponto {suffix}` / `ponto final {suffix}` (default: `ponto pronto`) | `.` | Suffix configurable |
+| `dois pontos` | `: ` | |
+| `ponto e vírgula` | `; ` | |
+| `ponto de interrogação` | `?` | |
+| `ponto de exclamação` | `!` | |
+| `reticências` / `três pontos` | `…` | |
+
+### 4. Quotes and brackets
+
+| Spoken | Result |
+|---|---|
+| `abrir aspas` | `"` |
+| `fechar aspas` | `"` |
+| `abrir parênteses` / `abrir os parênteses` / `abrir as parênteses` / `abrir o parêntese` / `abrir a parêntese` | `(` |
+| `fechar parênteses` (same article variants) | `)` |
+
+### 5. Special characters
+
+| Spoken | Result |
+|---|---|
+| `tabulação` | `\t` |
+| `hífen` | `- ` |
+
+---
+
+## Ukrainian (uk)
+
+### 1. Continuation and reset
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `{cont}` (default: `рядкова`) | continues previous sentence | Configurable |
+| `нове речення` / `нові речення` | resets continuation context | Anchored at start of dictation only |
+
+### 2. Line breaks
+
+| Spoken | Result |
+|---|---|
+| `новий рядок` | `\n` |
+| `новий абзац` | `\n\n` |
+| `знак питання новий рядок` | `?\n` |
+| `знак оклику новий рядок` | `!\n` |
+| `двокрапка новий рядок` | `:\n` |
+| `крапка з комою новий рядок` | `;\n` |
+| `кома новий рядок` | `,\n` |
+
+### 3. Punctuation
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `кома {suffix}` (default: `кома далі`) | `, ` | Suffix configurable |
+| `крапка {suffix}` (default: `крапка далі`) | `.` | Suffix configurable |
+| `двокрапка` | `: ` | |
+| `крапка з комою` | `; ` | |
+| `знак питання` | `?` | |
+| `знак оклику` | `!` | |
+| `три крапки` | `…` | |
+
+### 4. Quotes and brackets
+
+| Spoken | Result |
+|---|---|
+| `відкрити лапки` | `"` |
+| `закрити лапки` | `"` |
+| `відкрити дужки` | `(` |
+| `закрити дужки` | `)` |
+
+### 5. Special characters
+
+| Spoken | Result |
+|---|---|
+| `табуляція` | `\t` |
+| `дефіс` | `- ` |
+
+> Note: number conversion (cardinals, decimals) is **not** supported for Ukrainian — text_to_num has no Ukrainian backend.
