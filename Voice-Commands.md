@@ -1,0 +1,116 @@
+# Voice Commands
+
+dictée maps spoken keywords to typed text via post-processing rules. This page lists every voice command available, per language, with the resulting output and known ASR variants.
+
+The rules live in `/usr/share/dictee/rules.conf.default` (system) and `~/.config/dictee/rules.conf` (user). Behavior is implemented in `dictee-postprocess.py`.
+
+**See also:**
+- [Rules and Dictionary](Rules-and-Dictionary) — how rules are loaded and applied
+- [Numbers-Dates-Continuation](Numbers-Dates-Continuation) — number conversion and continuation context
+- [Post-Processing-Overview](Post-Processing-Overview) — pipeline overview
+
+## Languages
+
+- [French (fr)](#french-fr)
+- [English (en)](#english-en)
+- [German (de)](#german-de)
+- [Spanish (es)](#spanish-es)
+- [Italian (it)](#italian-it)
+- [Portuguese (pt)](#portuguese-pt)
+- [Ukrainian (uk)](#ukrainian-uk)
+
+## Configurable values
+
+Two values inside voice commands are user-configurable via `dictee-setup`:
+
+| Value | Where stored | Default per language |
+|---|---|---|
+| `DICTEE_COMMAND_SUFFIX_<LANG>` | `~/.config/dictee.conf` | fr=`finale?s?`, en=`done`, de=`weiter`, es=`listo`, it=`seguito`, pt=`pronto`, uk=`далі` |
+| Continuation keyword (`[keyword:<lang>]`) | `~/.config/dictee/continuation.conf` | fr=`minuscule`, en=`lowercase`, de=`kleinschreibung`, es=`minúscula`, it=`minuscola`, pt=`minúscula`, uk=`рядкова` |
+
+Commands using these values are flagged below with `{suffix}` or `{cont}`. The FR suffix (`finale?s?`) is a regex matching `final`, `finale`, `finals`, `finales` — so saying "point final" or "point finale" both work.
+
+The continuation keyword can have **aliases** (comma-separated in the `[keyword:xx]` line) to tolerate ASR variants. Example: `[keyword:fr] minuscule, miniscule` accepts both spellings.
+
+---
+
+## French (fr)
+
+### 1. Continuation and reset
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `{cont}` (default: `minuscule`, alias: `miniscule`) | continues previous sentence | Configurable + aliases |
+| `nouvelle phrase` / `nouvelles phrases` | resets continuation context | Anchored at start of dictation only |
+
+### 2. Line breaks
+
+| Spoken | Result | Variants |
+|---|---|---|
+| `à la ligne` | `\n` | also `la ligne` (Parakeet drops "à") |
+| `retour à la ligne` / `saut de ligne` | `\n` | |
+| `nouveau paragraphe` / `nouvel paragraphe` / `nouveaux paragraphes` / `nouvelle alinéa` | `\n\n` | |
+| `point à la ligne` | `.\n` | |
+| `virgule à la ligne` | `,\n` | |
+| `point virgule à la ligne` | `;\n` | |
+| `deux points à la ligne` | `:\n` | |
+| `point d'interrogation à la ligne` | `?\n` | |
+| `point d'exclamation à la ligne` | `!\n` | |
+| `points de suspension à la ligne` | `…\n` | |
+
+### 3. Punctuation
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `virgule` | `,` | Variants: `vergulle`, `virgule` (capital) |
+| `point {suffix}` (default: `point final` / `point finale`) | `.` | Suffix configurable to disambiguate from word "point" |
+| `deux points {suffix}` | `: ` | |
+| `point virgule` | `; ` | |
+| `point d'interrogation` | `?` | |
+| `point d'exclamation` | `!` | |
+| `points de suspension` / `point de suspension` / `trois petits points` / `3 petits points` | `…` | |
+| `apostrophe` | `'` | |
+
+### 4. Quotes and brackets
+
+| Spoken | Result |
+|---|---|
+| `ouvrir guillemets` / `ouvrez guillemets` / `ouvrir les guillemets` (also imperative `ouvre`) | `« ` |
+| `fermer guillemets` / `fermez guillemets` / `fermer les guillemets` (also imperative `ferme`) | ` »` |
+| `ouvrir parenthèse` / `ouvrez parenthèse` / `ouvrir une parenthèse` / `ouvrir la parenthèse` | ` (` |
+| `fermer parenthèse` / `fermez parenthèse` / `fermer la parenthèse` | `) ` |
+
+### 5. Markdown formatting
+
+| Spoken | Result |
+|---|---|
+| `dièse espace` / `# espace` | `# ` (h1) |
+| `double dièse` (with optional `espace`) / `dièse dièse espace` | `## ` (h2) |
+| `triple dièse` (with optional `espace`) / `dièse dièse dièse espace` | `### ` (h3) |
+
+The word "dièse" is matched with phonetic tolerance (`di[èeéa][sz]?e?`) to accept ASR variants like `dièz`, `disée`, etc.
+
+### 6. Special characters
+
+| Spoken | Result |
+|---|---|
+| `tabulation` | `\t` |
+| `tiret` / `tirez` / `tirets` | `- ` |
+| `tiret bas` / `tire-et-bas` / `tiret du huit` | `_` |
+| `tiret du six` | `-` |
+
+### 7. Voice keyboard shortcuts
+
+| Spoken | Result |
+|---|---|
+| `contrôle j` / `controle j` / `ctrl j` / `control j` | Ctrl+J (newline without submit) |
+
+### ASR misdetection workarounds (fr)
+
+Parakeet sometimes transcribes short FR audio as Cyrillic. The following Cyrillic patterns are also mapped to `\n` ("à la ligne") as a recovery:
+
+- patterns containing `лин` or `ляни` (broad)
+- isolated `Карень`, `Аровин(я|и)`, `Олю...` — common misdetections
+- `[àÀaA] la vigne`, `[Ll]a ligne`, `[Aa]llez ligne` — French phonetic confusions
+
+For "virgule", similar Cyrillic patterns (`Вергюль`, `Вергуля`, `Вердюль`) are mapped to `,`.
