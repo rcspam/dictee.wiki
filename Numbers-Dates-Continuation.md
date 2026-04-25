@@ -217,6 +217,8 @@ The continuation buffer can be cleared to start a fresh sentence cleanly (no lea
 | **`new line` voice command** | You want to type a line break AND reset the context | Types `\n` + wipes |
 | **`new sentence` voice command** | The cursor has already moved (keyboard Enter, click in the doc) AND you want to avoid a leading space | Wipes only, **nothing typed** |
 
+> **See also:** [Voice-Commands](Voice-Commands) — full reference of all voice commands across 7 languages.
+
 #### Voice command per language (`new sentence`)
 
 | Language | Command |

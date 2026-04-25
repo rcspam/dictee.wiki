@@ -162,6 +162,8 @@ dictée fournit des **valeurs par défaut curées** pour 7 langues :
 
 ## Commandes vocales
 
+> **Référence :** voir [Commandes vocales](fr-Voice-Commands) pour la liste complète des commandes vocales par langue.
+
 ```mermaid
 flowchart LR
     A["🎙 Parlé"] --> B{"Règle regex ?"}

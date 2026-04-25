@@ -162,6 +162,8 @@ dictee ships **curated defaults** for 7 languages:
 
 ## Voice commands
 
+> **Reference:** see [Voice-Commands](Voice-Commands) for the complete user-facing list of voice commands per language.
+
 ```mermaid
 flowchart LR
     A["🎙 Spoken"] --> B{"Regex match?"}

@@ -217,6 +217,8 @@ Le tampon de continuation peut être effacé pour démarrer une nouvelle phrase 
 | **Commande vocale `à la ligne`** | Tu veux taper un saut de ligne ET reset le contexte | Tape `\n` + wipe |
 | **Commande vocale `nouvelle phrase`** | Tu as déjà bougé le curseur (Entrée clavier, clic dans le doc) ET tu veux éviter l'espace en tête | Wipe seul, **rien typé** |
 
+> **Voir aussi :** [Commandes vocales](fr-Voice-Commands) — référence complète de toutes les commandes vocales pour les 7 langues.
+
 #### Commande vocale par langue (`nouvelle phrase`)
 
 | Langue | Commande |
