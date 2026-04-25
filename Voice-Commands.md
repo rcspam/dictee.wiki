@@ -114,3 +114,115 @@ Parakeet sometimes transcribes short FR audio as Cyrillic. The following Cyrilli
 - `[àÀaA] la vigne`, `[Ll]a ligne`, `[Aa]llez ligne` — French phonetic confusions
 
 For "virgule", similar Cyrillic patterns (`Вергюль`, `Вергуля`, `Вердюль`) are mapped to `,`.
+
+---
+
+## English (en)
+
+### 1. Continuation and reset
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `{cont}` (default: `lowercase`, alias: `lower case`) | continues previous sentence | Configurable + aliases |
+| `new sentence` / `new sentences` | resets continuation context | Anchored at start of dictation only |
+
+### 2. Line breaks
+
+| Spoken | Result |
+|---|---|
+| `new line` / `next line` / `line break` | `\n` |
+| `new paragraph` / `next paragraph` | `\n\n` |
+| `period new line` / `full stop new line` | `.\n` |
+| `comma new line` | `,\n` |
+| `colon new line` | `:\n` |
+| `semicolon new line` | `;\n` |
+| `question mark new line` | `?\n` |
+| `exclamation mark new line` / `exclamation point new line` | `!\n` |
+
+### 3. Punctuation
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `comma` | `, ` | |
+| `period {suffix}` / `full stop {suffix}` (default: `period done`) | `.` | Suffix configurable |
+| `colon {suffix}` | `: ` | |
+| `semicolon` | `; ` | |
+| `question mark` | `? ` | |
+| `exclamation mark` / `exclamation point` | `! ` | |
+| `ellipsis` / `dot dot dot` / `three dots` | `… ` | |
+
+### 4. Quotes and brackets
+
+| Spoken | Result |
+|---|---|
+| `open quote` / `start quote` / `open quotation marks` / `open quotation mark` | `"` |
+| `close quote` / `end quote` / `close quotation marks` / `close quotation mark` | `"` |
+| `open paren` / `open parens` / `open parenthesis` / `open parentheses` | ` (` |
+| `close paren` / `close parens` / `close parenthesis` / `close parentheses` | `) ` |
+
+### 5. Markdown formatting
+
+| Spoken | Result |
+|---|---|
+| `hash space` | `# ` |
+| `hash hash space` | `## ` |
+| `hash hash hash space` | `### ` |
+
+### 6. Special characters
+
+| Spoken | Result |
+|---|---|
+| `tab` | `\t` |
+| `hyphen` / `dash` | `- ` |
+
+---
+
+## German (de)
+
+### 1. Continuation and reset
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `{cont}` (default: `kleinschreibung`) | continues previous sentence | Configurable |
+| `neuer Satz` / `neue Sätze` | resets continuation context | Anchored at start of dictation only |
+
+### 2. Line breaks
+
+| Spoken | Result |
+|---|---|
+| `neue Zeile` / `Zeilenumbruch` | `\n` |
+| `neuer Absatz` | `\n\n` |
+| `Punkt neue Zeile` | `.\n` |
+| `Komma neue Zeile` | `,\n` |
+| `Doppelpunkt neue Zeile` | `:\n` |
+| `Semikolon neue Zeile` | `;\n` |
+| `Fragezeichen neue Zeile` | `?\n` |
+| `Ausrufezeichen neue Zeile` | `!\n` |
+
+### 3. Punctuation
+
+| Spoken | Result | Notes |
+|---|---|---|
+| `Komma` | `, ` | |
+| `Punkt {suffix}` (default: `Punkt weiter`) | `.` | Suffix configurable |
+| `Doppelpunkt` | `: ` | |
+| `Semikolon` | `; ` | |
+| `Fragezeichen` | `?` | |
+| `Ausrufezeichen` | `!` | |
+| `Auslassungspunkte` / `drei Punkte` / `3 Punkte` | `…` | |
+
+### 4. Quotes and brackets
+
+| Spoken | Result |
+|---|---|
+| `Anführungszeichen auf` | `"` |
+| `Anführungszeichen zu` | `"` |
+| `Klammer auf` | `(` |
+| `Klammer zu` | `)` |
+
+### 5. Special characters
+
+| Spoken | Result |
+|---|---|
+| `Tabulator` | `\t` |
+| `Bindestrich` / `Strich` | `- ` |
