@@ -11,6 +11,7 @@
 - Plasmoid-Widget · [🇬🇧](Plasmoid-Widget) · [🇫🇷](fr-Plasmoid-Widget)
 - Tray-Icon · [🇬🇧](Tray-Icon) · [🇫🇷](fr-Tray-Icon)
 - Keyboard-Shortcuts · [🇬🇧](Keyboard-Shortcuts) · [🇫🇷](fr-Keyboard-Shortcuts)
+- Voice-Commands · [🇬🇧](Voice-Commands) · [🇫🇷](fr-Voice-Commands)
 - GPU-Setup · [🇬🇧](GPU-Setup) · [🇫🇷](fr-GPU-Setup)
 
 **Speech recognition / ASR**
@@ -25,7 +26,6 @@
 **Post-processing / Post-traitement**
 - Overview · [🇬🇧](Post-Processing-Overview) · [🇫🇷](fr-Post-Processing-Overview)
 - Rules-and-Dictionary · [🇬🇧](Rules-and-Dictionary) · [🇫🇷](fr-Rules-and-Dictionary)
-- Voice-Commands · [🇬🇧](Voice-Commands) · [🇫🇷](fr-Voice-Commands)
 - LLM-Correction · [🇬🇧](LLM-Correction) · [🇫🇷](fr-LLM-Correction)
 - Numbers-Dates-Continuation · [🇬🇧](Numbers-Dates-Continuation) · [🇫🇷](fr-Numbers-Dates-Continuation)
 

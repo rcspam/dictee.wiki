@@ -23,6 +23,7 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 - [Plasmoid-Widget](Plasmoid-Widget) — KDE Plasma 6 widget, 5 animation styles, advanced settings
 - [Tray-Icon](Tray-Icon) — system tray menu, light/dark themes, GNOME/Ubuntu (AppIndicator)
 - [Keyboard-Shortcuts](Keyboard-Shortcuts) — KDE/GNOME shortcut capture, tiling WMs (Sway/i3/Hyprland), double shortcut
+- [Voice-Commands](Voice-Commands) — every voice command per language + the floating cheatsheet (Ctrl+Alt+F9)
 - [GPU-Setup](GPU-Setup) — CUDA prerequisites per distro, cuDNN, GPU detection, CPU fallback
 
 ### Speech recognition (ASR)
