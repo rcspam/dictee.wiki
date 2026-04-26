@@ -32,7 +32,10 @@ dictée utilise des **raccourcis clavier globaux** pour déclencher la dictée s
 |--------|----------------------|-----------------|
 | **Basculer la dictée** | `F9` | Oui |
 | **Basculer dicter + traduire** | `Alt+F9` | Oui |
+| **Basculer l'[aide-mémoire des commandes vocales](fr-Voice-Commands#aide-mémoire-flottant)** | `Ctrl+Alt+F9` | Oui |
 | **Annuler l'enregistrement en cours** | `Échap` (pendant l'overlay animation-speech) | Non |
+
+Les raccourcis traduction et aide-mémoire reprennent tous deux la même touche physique que la dictée (ici `F9`) avec un modificateur en plus — choisi via un combo dans `dictee-setup` (*Same key + Alt / Ctrl / Ctrl+Alt / Shift*, *Separate key*, *Disabled*). Modificateurs par défaut : `Alt` pour la traduction, `Ctrl+Alt` pour l'aide-mémoire.
 
 **Pourquoi F9 ?** Il n'est presque jamais mappé par défaut sur aucune distro, fonctionne avec tous les layouts clavier (pas de combinaison avec modificateurs, pas de conflit avec les raccourcis d'éditeurs), et est physiquement facile à atteindre.
 

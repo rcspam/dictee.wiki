@@ -136,6 +136,7 @@ Next to the status, a small **Dictée banner** logo and the **Audio source** com
 
 - 📁 **Transcribe file** — opens the transcription window (see [Transcribe-Files](Transcribe-Files) for the full walkthrough)
 - ⚙ **Configure Dictée** — launches `dictee-setup` (orange border when not yet configured)
+- 🗒 **Cheatsheet** — toggles the [floating voice commands cheatsheet](Voice-Commands#floating-cheatsheet)
 - ↻ **Reset** (red) — stop all processes and restart the daemon
 - 👁 **Preview** toggle — live microphone animation preview (so you can tune sensitivity without recording)
 

@@ -136,6 +136,7 @@ Le popup est organisé de haut en bas, avec une bande volume micro sur le côté
 
 - 📁 **Transcrire un fichier** — ouvre la fenêtre de transcription (voir [Transcribe-Files](fr-Transcribe-Files) pour l'explication complète)
 - ⚙ **Configurer Dictée** — lance `dictee-setup` (bordure orange si pas encore configuré)
+- 🗒 **Aide-mémoire** — affiche / masque l'[aide-mémoire flottant des commandes vocales](fr-Voice-Commands#aide-mémoire-flottant)
 - ↻ **Reset** (rouge) — arrête tous les processus et redémarre le daemon
 - 👁 Toggle **Aperçu** — aperçu temps réel de l'animation micro (pour régler la sensibilité sans enregistrer)
 

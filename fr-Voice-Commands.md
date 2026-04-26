@@ -34,6 +34,40 @@ Le mot de continuation peut avoir des **alias** (séparés par virgule sur la li
 
 ---
 
+## Aide-mémoire flottant
+
+Une petite fenêtre toujours visible au-dessus des autres, qui liste toutes les commandes disponibles dans votre langue source. Pratique quand vous apprenez les commandes ou que vous voulez juste un rappel rapide pendant la dictée.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/cheatsheet.png" alt="Aide-mémoire flottant des commandes vocales" width="360">
+</p>
+
+**Comment l'ouvrir :**
+
+- **Raccourci clavier** — par défaut `Ctrl+Alt+<votre touche dictée>` (par exemple `Ctrl+Alt+F9` si votre touche dictée est `F9`). Configurable depuis `dictee-setup` → *Raccourci clavier*, voir [Keyboard-Shortcuts](fr-Keyboard-Shortcuts).
+- **Plasmoid** — clic sur le bouton 🗒 (liste) dans la fenêtre.
+- **Icône systray** — clic droit → *Toggle voice commands cheatsheet*.
+- **Ligne de commande** — `dictee-cheatsheet --toggle` (aussi `--open` / `--close`).
+
+**Composition :**
+
+L'aide-mémoire a un en-tête avec le titre et quatre boutons : `−` / `+` zoom, `◐` opacité, `×` fermer. Sous l'en-tête, chaque catégorie de commandes (Ponctuation, Retours à la ligne, Markdown…) est repliable. La liste suit automatiquement votre **langue source** ainsi que votre mot de continuation et votre suffixe de commande configurés.
+
+**Contrôles de la fenêtre :**
+
+| Action | Comment faire |
+|---|---|
+| Déplacer la fenêtre | Drag sur l'en-tête (sauf sur les boutons) |
+| Redimensionner | Drag sur n'importe lequel des 4 bords |
+| Zoomer le texte uniquement | `Ctrl++` / `Ctrl+-` (ou les boutons `−` / `+` de l'en-tête). La fenêtre garde sa taille ; le contenu défile si nécessaire. |
+| Reset zoom | `Ctrl+0` |
+| Changer l'opacité | Clic sur le bouton `◐` (cycle 100 % → 10 %), ou molette **sur le bouton `◐`** pour un réglage plus fin |
+| Fermer | `Esc` ou le bouton `×` |
+
+La fenêtre mémorise sa position, sa taille, son zoom et les catégories ouvertes entre les sessions.
+
+---
+
 ## Français (fr)
 
 ### 1. Continuation et reset

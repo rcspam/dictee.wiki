@@ -34,6 +34,40 @@ The continuation keyword can have **aliases** (comma-separated in the `[keyword:
 
 ---
 
+## Floating cheatsheet
+
+A small always-on-top window listing every command available in your current source language. Useful when you're learning the commands or just want a quick reminder while dictating.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/cheatsheet.png" alt="Floating voice-commands cheatsheet" width="360">
+</p>
+
+**How to open it:**
+
+- **Keyboard shortcut** — defaults to `Ctrl+Alt+<your dictation key>` (for example `Ctrl+Alt+F9` if your dictation key is `F9`). Configurable in `dictee-setup` → *Keyboard shortcut*, see [Keyboard-Shortcuts](Keyboard-Shortcuts).
+- **Plasmoid** — click the 🗒 (list-text) button in the popup.
+- **Tray icon** — right-click → *Toggle voice commands cheatsheet*.
+- **Command line** — `dictee-cheatsheet --toggle` (also `--open` / `--close`).
+
+**Layout:**
+
+The card has a header with the title and four buttons: `−` / `+` zoom, `◐` opacity, `×` close. Below the header, every command category (Punctuation, Line breaks, Markdown…) is collapsible. The list automatically follows your **source language** and your configured continuation keyword and command suffix.
+
+**Window controls:**
+
+| Action | How |
+|---|---|
+| Move the window | Drag the header (anywhere except the buttons) |
+| Resize | Drag any of the four window edges |
+| Zoom the text only | `Ctrl++` / `Ctrl+-` (or the header `−` / `+` buttons). The window keeps its size; the content scrolls if needed. |
+| Reset zoom | `Ctrl+0` |
+| Change opacity | Click the `◐` button (cycles 100 % → 10 %), or scroll the mouse wheel **on the `◐` button** for finer control |
+| Close | `Esc` or the `×` button |
+
+The window remembers its position, size, zoom and opened categories between sessions.
+
+---
+
 ## French (fr)
 
 ### 1. Continuation and reset

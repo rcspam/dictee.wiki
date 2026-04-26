@@ -32,7 +32,10 @@ dictee uses **global keyboard shortcuts** to toggle dictation without touching t
 |--------|-------------------|---------------|
 | **Toggle dictation** | `F9` | Yes |
 | **Toggle dictate + translate** | `Alt+F9` | Yes |
+| **Toggle voice-commands [cheatsheet](Voice-Commands#floating-cheatsheet)** | `Ctrl+Alt+F9` | Yes |
 | **Cancel current recording** | `Escape` (during animation-speech overlay) | No |
+
+The translate and cheatsheet shortcuts both reuse the same physical dictation key (here `F9`) with an extra modifier — picked from a combo in `dictee-setup` (*Same key + Alt / Ctrl / Ctrl+Alt / Shift*, *Separate key*, *Disabled*). Default modifiers: `Alt` for translate, `Ctrl+Alt` for cheatsheet.
 
 **Why F9?** It's almost never mapped by default on any distro, works across all keyboard layouts (no modifier combinations needed, no conflicts with editor shortcuts), and is physically easy to reach.
 

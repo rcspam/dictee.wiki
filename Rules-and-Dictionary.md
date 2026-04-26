@@ -164,21 +164,6 @@ dictee ships **curated defaults** for 7 languages:
 
 > **Reference:** see [Voice-Commands](Voice-Commands) for the complete user-facing list of voice commands per language.
 
-```mermaid
-flowchart LR
-    A["🎙 Spoken"] --> B{"Regex match?"}
-    B -- "virgule" --> C1[","]
-    B -- "à la ligne" --> C2["\\n"]
-    B -- "point d'interrogation" --> C3["?"]
-    B -- "new line" --> C4["\\n"]
-    B -- "no match" --> D["Keep word"]
-    C1 --> E["📝 Output"]
-    C2 --> E
-    C3 --> E
-    C4 --> E
-    D --> E
-```
-
 Voice commands are a major use-case for rules. Examples from the default FR set:
 
 ```

@@ -115,6 +115,7 @@ The menu is structured top-to-bottom:
 **Footer**
 
 - **Configure Dictée** — launches `dictee-setup`
+- **Toggle voice commands cheatsheet** — opens / closes the [floating cheatsheet](Voice-Commands#floating-cheatsheet) (always-on-top window listing every voice command in your source language)
 - **! Reset** — stops all processes and restarts the daemon
 - **Quit icon** — closes the tray (dictation still works via shortcuts)
 

@@ -118,6 +118,7 @@ Le menu est organisé de haut en bas :
 **Pied**
 
 - **Configurer Dictée** — lance `dictee-setup`
+- **Toggle voice commands cheatsheet** — affiche / masque l'[aide-mémoire flottant](fr-Voice-Commands#aide-mémoire-flottant) (fenêtre toujours visible listant toutes les commandes vocales de votre langue source)
 - **! Reset** — arrête tous les processus et redémarre le daemon
 - **Quitter l'icône** — ferme le tray (la dictée continue de fonctionner via les raccourcis)
 
