@@ -99,7 +99,7 @@ Interactions:
 ### Full representation (popup)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_icon.png" alt="Plasmoid popup" width="960">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid-cheat.png" alt="Plasmoid popup" width="960">
 </p>
 
 The popup is organized top-to-bottom, with a microphone volume strip on the right side:

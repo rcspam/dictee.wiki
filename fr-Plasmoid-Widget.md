@@ -99,7 +99,7 @@ Interactions :
 ### Représentation complète (popup)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid_icon.png" alt="Popup plasmoid" width="960">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid-cheat.png" alt="Popup plasmoid" width="960">
 </p>
 
 Le popup est organisé de haut en bas, avec une bande volume micro sur le côté droit :

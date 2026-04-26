@@ -39,6 +39,10 @@ The continuation keyword can have **aliases** (comma-separated in the `[keyword:
 A small always-on-top window listing every command available in your current source language. Useful when you're learning the commands or just want a quick reminder while dictating.
 
 <p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid-cheat-highlight.png" alt="Plasmoid popup — cheatsheet button highlighted" width="720">
+</p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/cheatsheet.png" alt="Floating voice-commands cheatsheet" width="360">
 </p>
 

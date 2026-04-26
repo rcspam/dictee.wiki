@@ -39,6 +39,10 @@ Le mot de continuation peut avoir des **alias** (séparés par virgule sur la li
 Une petite fenêtre toujours visible au-dessus des autres, qui liste toutes les commandes disponibles dans votre langue source. Pratique quand vous apprenez les commandes ou que vous voulez juste un rappel rapide pendant la dictée.
 
 <p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/plasmoid-cheat-highlight.png" alt="Popup plasmoid — bouton aide-mémoire entouré" width="720">
+</p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/cheatsheet.png" alt="Aide-mémoire flottant des commandes vocales" width="360">
 </p>
 
