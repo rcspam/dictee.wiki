@@ -31,6 +31,7 @@
 
 **Diarization & CLI**
 - Diarization · [🇬🇧](Diarization) · [🇫🇷](fr-Diarization)
+- LLM-Diarization · [🇬🇧](LLM-Diarization) · [🇫🇷](fr-LLM-Diarization)
 - CLI-Reference · [🇬🇧](CLI-Reference) · [🇫🇷](fr-CLI-Reference)
 
 **Reference / Référence**
