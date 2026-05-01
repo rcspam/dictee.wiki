@@ -16,7 +16,7 @@ La diarisation est idéale pour les **comptes rendus de réunion**, les **interv
 - [VRAM & limites durée](#vram--limites-durée)
   - [Mode streaming (natif)](#mode-streaming)
   - [Mode transcription combinée](#mode-transcription-combinée)
-  - [Mode batch chunked (v1.3 finale)](#mode-batch-chunked)
+  - [Mode batch chunked (auto pour audios longs)](#mode-batch-chunked)
 - [Mode Meeting (UI)](#mode-meeting-ui)
 - [Binaires CLI](#binaires-cli)
 - [Format de sortie](#format-de-sortie)
@@ -92,20 +92,21 @@ Voir [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](fr-Parakeet-TDT-D
 
 ### Mode batch chunked
 
-**La v1.3 finale** livrera `transcribe-diarize-batch` : un pipeline qui :
+Livré en v1.3 sous le binaire `transcribe-diarize-batch` — et **l'UI Transcribe bascule dessus automatiquement** quand l'audio dépasse 10 min + diarisation cochée + variante CUDA détectée. Le tooltip diarize indique « Fonctionne sur n'importe quelle durée grâce au pipeline auto-chunking ». Le pipeline :
 
 1. Exécute Sortformer **une fois** sur l'audio complet (streaming, pas de plafond durée)
-2. Découpe l'audio en segments chevauchants de 10 minutes
-3. Transcrit chaque chunk avec Parakeet-TDT en séquence
-4. Fusionne les labels de locuteurs entre chunks via les timestamps de Sortformer
+2. Découpe l'audio en segments chevauchants de 10 minutes via `ffmpeg`
+3. Transcrit chaque chunk avec Parakeet-TDT en séquence (`transcribe-diarize-batch --no-diarize`)
+4. Fusionne les labels de locuteurs entre chunks via les timestamps globaux Sortformer (argmax overlap)
 
-**Validation prototype** (session 2026-04-20) :
-- Keynote de 54 minutes, 3 locuteurs
-- Temps de traitement total : **122 secondes** sur RTX 4070 (8 Go)
-- Précision labeling locuteurs : 94 % vs ground truth
-- Pas d'OOM, pas de perte d'information
+**Validation terrain :**
+- Keynote 29 min sur 8 Go CUDA → **04:56** (run RC3 sur audio utilisateur réel)
+- Keynote 54 min, 3 locuteurs → **122 s** sur RTX 4070 (8 Go) — précision labeling locuteurs 94 % vs ground truth
+- Pas d'OOM, pas de perte d'info pour les enregistrements ≥ 1 heure
 
-Le binaire est **compilé** en RC1 (présent dans `src/bin/transcribe_diarize_batch.rs`) mais **pas encore wired** dans l'UI. Cible : v1.3 finale (pas v1.4 comme planifié initialement).
+**Edge cases (non bloquants, pour info) :**
+- VRAM 4 Go ou 8 Go avec Ollama déjà chargé → Parakeet OOM. Pas de garde VRAM minimum implémentée.
+- Un token tombant dans un trou de silence entre deux segments globaux Sortformer peut être tagué `UNKNOWN: <texte>`. Fallback prévisible, pas critique.
 
 ---
 
@@ -155,9 +156,9 @@ Trois binaires de diarisation sont livrés (du workspace Rust) :
 
 | Binaire | But | Backend ASR | Streaming | Durée max |
 |---------|-----|-------------|-----------|-----------|
-| `transcribe-diarize` | Mode fichier, Sortformer + Parakeet | Parakeet-TDT | ❌ | ~15 min (8 Go) |
+| `transcribe-diarize` | Mode fichier, Sortformer + Parakeet | Parakeet-TDT | ❌ | ~15 min (8 Go) — l'UI bascule auto vers `-batch` au-delà |
 | `transcribe-stream-diarize` | Mode fichier, Sortformer + Nemotron | Nemotron (EN seul) | ✅ | Pas de limite |
-| `transcribe-diarize-batch` | Mode fichier, pipeline chunked (v1.3 finale) | Parakeet-TDT | ⚠ Chunked | Pas de limite |
+| `transcribe-diarize-batch` | Mode fichier, pipeline chunked | Parakeet-TDT | ⚠ Chunked | Pas de limite |
 
 **Exemple :**
 
@@ -209,7 +210,7 @@ Quand on utilise `transcribe-diarize-batch` (chunked), les labels de locuteurs d
 
 Les fenêtres d'overlap servent à vérifier que la fusion est seamless : les mots près de la frontière des deux côtés doivent s'accorder sur le locuteur.
 
-Détails de fusion dans `src/bin/transcribe_diarize_batch.rs` (implémentation en cours pour v1.3 finale).
+Détails de fusion dans `src/bin/transcribe_diarize_batch.rs`.
 
 ---
 

@@ -61,6 +61,8 @@ Useful in combination with the bidirectional text↔slider sync — click a chap
 
 The LLM **never sees the speaker labels** — labels are stripped before each call and reattached after. This makes it impossible for the model to merge or misattribute turns.
 
+> **Per-machine overrides on built-ins.** The built-in profiles are read-only, but you can change their `default_provider_id` and `default_model` from the dialog: the override is persisted under `builtin_overrides` in `~/.config/dictee/llm-profiles.json`. Name, mode and prompt remain frozen, so a re-install always restores the canonical version while keeping your provider/model picks.
+
 ---
 
 ## Custom profiles
@@ -84,27 +86,45 @@ Available variables in the prompt:
 
 ## Provider configuration
 
-`Settings → LLM Diarization → Manage providers…` supports three provider types:
+`Settings → LLM Diarization → Manage providers…` supports three protocol types behind a curated **Preset** menu:
 
 | Type | Endpoint | Auth | Model listing |
 |------|----------|------|---------------|
-| **Ollama** | `http://host:port` (default `localhost:11434`) | none | `GET /api/tags` |
-| **OpenAI-compatible** | URL ending in `/v1` (OpenAI, Groq, Together, Mistral, vLLM, LM Studio…) | `Bearer <api-key>` | `GET /v1/models` |
+| **Ollama** | `http://host:port` (default `localhost:11434`, or `https://ollama.com` for Ollama Cloud) | optional API key (Cloud only) | `GET /api/tags` |
+| **OpenAI-compatible** | URL ending in `/v1` (OpenAI, Groq, Together, Mistral, vLLM, LM Studio, Jan…) | `Bearer <api-key>` | `GET /v1/models` |
 | **Anthropic** | `https://api.anthropic.com` | `x-api-key` | `GET /v1/models` |
 
-Click **Test** in the provider list to verify reachability — dictee will fetch the live model list and display the count.
+Adding a provider opens a dialog with a **Preset combo** that prefills the right type / URL / auth scheme:
 
-The single built-in provider is **Ollama (local)**. Add more freely; **only Ollama (local) is non-deletable**.
+- **Ollama (local)** — `http://localhost:11434`
+- **Ollama Cloud** — `https://ollama.com` (API key required)
+- **LM Studio** — `http://localhost:1234/v1`
+- **Jan** — `http://localhost:1337/v1`
+- **vLLM** — `http://localhost:8000/v1`
+- **OpenAI** — `https://api.openai.com/v1`
+- **Groq** — `https://api.groq.com/openai/v1`
+- **Google Gemini** — OpenAI-compatible endpoint
+- **Anthropic** — `https://api.anthropic.com`
+
+The **API key field is always editable** (Ollama Cloud needs one; local Ollama doesn't). Click **Test** in the provider list and dictee opens a popup with the **full live model list** fetched from the server (not just a count) — handy to verify the exact model name you'll later type into a profile.
+
+A default `User-Agent: dictee/1.3 …` header is sent on every HTTP call so Cloudflare-fronted endpoints (Groq, Anthropic) don't 403 on the bare urllib UA.
+
+You can add as many providers as you want and delete any of them — none is hardcoded as non-deletable.
 
 ---
 
 ## Using it from the Transcribe window
 
-1. Open `dictee-transcribe`, load an audio file (or **drag & drop** it onto the window), and run a **diarization**.
+1. Open `dictee-transcribe`, load an audio file (or **drag & drop** it onto the window — `mp3 / wav / flac / ogg / m4a / opus / aac / webm / mp4 / mkv / wma`), and run a **diarization**.
 2. Click **LLM analysis…** next to the **Export** buttons.
-3. Pick a **Profile** — the dialog auto-selects the profile's preferred Provider and Model. Override either if you want.
-4. Click **Generate**. Progress is shown in the dialog (indeterminate for `global`, per-segment counter for `per-segment`).
-5. On success: a new tab named `LLM: <profile>` appears next to the raw transcript. You can run **multiple analyses** on the same transcript — each lands in its own tab.
+3. Pick a **Profile** — the dialog auto-selects the profile's preferred Provider and Model. Override either if you want; the **🔄 Refresh** button next to the Model combo re-pulls the live model list with explicit feedback (loading / success / error). When you switch provider, an orange hint appears if the auto-load fails — no more silent empty list.
+4. Click **Generate**. A new tab named `LLM: <profile>` is created **immediately** with a braille spinner (`⠋⠙⠹⠸…`) on its title; the spinner stops when the result lands. On error the empty tab is dropped automatically.
+5. Progress is shown in the dialog (indeterminate for `global`, per-segment counter for `per-segment`).
+6. Run **multiple analyses** on the same transcript — each lands in its own tab.
+7. Click **Export…** on an LLM tab to save the result as **Markdown** or **PDF** with an editable filename and target folder (PDF rendered via `QTextDocument.setMarkdown()` + `QPrinter`).
+
+> **Speaker names are forwarded to the LLM.** If you renamed `Speaker 1 → Alice` in the rename accordion, the model receives `[Alice]` instead of `[Speaker 1]` — useful when the prompt asks for "who said what" or per-speaker action items.
 
 The dialog reuses the **diarized segments stored on the active tab** — running the analysis on the original tab will analyze the diarized data verbatim, even if you've manually edited the on-screen text.
 
@@ -177,5 +197,9 @@ Built-ins are **never written to these files** — they're hardcoded in `/usr/bi
 **OOM mid-analysis** (per-segment mode) — Gemma 3 4B + Parakeet exceeded GPU. Either decrease the model (`gemma3:1b`), set `OLLAMA_NUM_GPU=0` to push the LLM to CPU, or close the diarization tab before launching the LLM.
 
 **Output truncated** — Anthropic profiles have `max_tokens=4096` by default. For very long summaries (rare), duplicate the profile and edit the JSON config to bump it.
+
+**`HTTP 403` from Groq / Cloudflare-fronted endpoints** — fixed in v1.3: dictee now sends a `User-Agent: dictee/1.3 …` header on every call so the bare urllib UA isn't blocked anymore. If you still see a 403, double-check the API key.
+
+**Provider switch lost the model list** — pre-1.3 the dialog failed silently when changing the provider. Now an orange hint appears, and you can click **🔄** next to the Model combo to retry the fetch.
 
 **Profile/Provider not found after edit** — make sure you clicked **Save & Close** in the management dialog. Cancel discards in-memory edits.

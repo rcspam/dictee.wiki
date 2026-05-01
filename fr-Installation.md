@@ -143,7 +143,9 @@ sudo dnf install ./dictee-cuda-1.3.0-1.x86_64.rpm
 
 ### Arch Linux (AUR)
 
-Un `PKGBUILD` est maintenu à la racine du dépôt pour `x86_64` et `aarch64`.
+Deux fichiers `PKGBUILD` sont maintenus à la racine du dépôt : `PKGBUILD` (CPU) et `PKGBUILD-cuda` (CUDA, avec ONNX Runtime intégré + wheels `nvidia-*-cu12`). Les deux fonctionnent sur `x86_64` et `aarch64`.
+
+**Variante CPU :**
 
 ```bash
 git clone https://github.com/rcspam/dictee.git
@@ -151,7 +153,17 @@ cd dictee
 makepkg -si
 ```
 
-Pour CUDA sur Arch, installez les paquets `cuda` et `cudnn` du dépôt `extra` avant de compiler.
+**Variante CUDA :**
+
+```bash
+git clone https://github.com/rcspam/dictee.git
+cd dictee
+makepkg -p PKGBUILD-cuda -si
+```
+
+Le `PKGBUILD-cuda` déclare le tarball ONNX Runtime dans `source=()` (téléchargé par `makepkg`), embarque `libonnxruntime{,_providers_cuda,_providers_shared}.so`, et exécute `pip install nvidia-*-cu12` dans `/opt/dictee/cuda-venv` au `post_install` — symétrique avec `pre_remove`. Vous n'avez besoin que du pilote NVIDIA sur l'hôte ; aucun paquet `cuda` / `cudnn` système n'est requis.
+
+> **Les deux PKGBUILDs incluent `options=('!lto')` et c'est OBLIGATOIRE sur Arch.** `/etc/makepkg.conf` active LTO globalement, et combiné avec le static `libonig.a` d'`onig_sys`, le linker drop des sections et échoue avec `undefined reference to onig_*`. Retirer `!lto` reproduira le bug.
 
 ### Tarball portable
 

@@ -16,7 +16,7 @@ Diarization is ideal for **meeting notes**, **interviews**, and **podcasts**. It
 - [VRAM & duration limits](#vram--duration-limits)
   - [Streaming mode (native)](#streaming-mode)
   - [Combined transcription mode](#combined-transcription-mode)
-  - [Batch chunked mode (v1.3 final)](#batch-chunked-mode)
+  - [Batch chunked mode (auto for long audio)](#batch-chunked-mode)
 - [Meeting mode (UI)](#meeting-mode-ui)
 - [CLI binaries](#cli-binaries)
 - [Output format](#output-format)
@@ -92,20 +92,21 @@ See [Parakeet-TDT-Deep-Dive#vram-usage--duration-limits](Parakeet-TDT-Deep-Dive#
 
 ### Batch chunked mode
 
-**v1.3 final** will ship `transcribe-diarize-batch`: a pipeline that:
+Shipped in v1.3 as `transcribe-diarize-batch` — and **the Transcribe UI now switches to it automatically** when audio > 10 min + diarization is checked + the CUDA build is detected. The diarize tooltip reads "Works on any duration thanks to the auto-chunking pipeline." The pipeline:
 
 1. Runs Sortformer **once** on the full audio (streaming, no duration cap)
-2. Chunks the audio into overlapping 10-min segments
-3. Transcribes each chunk with Parakeet-TDT in sequence
-4. Merges speaker labels across chunks using timestamps from Sortformer
+2. Chunks the audio into overlapping 10-min segments via `ffmpeg`
+3. Transcribes each chunk with Parakeet-TDT in sequence (`transcribe-diarize-batch --no-diarize`)
+4. Merges speaker labels across chunks using the global Sortformer timestamps (argmax overlap)
 
-**Prototype validation** (session 2026-04-20):
-- 54-minute keynote, 3 speakers
-- Total processing time: **122 seconds** on RTX 4070 (8 GB)
-- Speaker labeling accuracy: 94% vs reference ground truth
-- No OOM, no information loss
+**Field validation:**
+- 29-min keynote on 8 GB CUDA → **04:56** (RC3 production run, real user audio)
+- 54-min keynote, 3 speakers → **122 s** on RTX 4070 (8 GB) — 94% speaker-labeling accuracy vs ground truth
+- No OOM, no information loss for ≥ 1-hour recordings
 
-The binary is **compiled** in RC1 (present in `src/bin/transcribe_diarize_batch.rs`) but **not yet wired** into the UI. Target: v1.3 final (not v1.4 as originally planned).
+**Edge cases (not blocking, listed for awareness):**
+- 4 GB VRAM, or 8 GB with Ollama already loaded → Parakeet OOMs. There is no minimum-VRAM guard yet.
+- A token landing in a silence gap between two global Sortformer segments may be tagged `UNKNOWN: <text>`. Predictable, non-critical fallback.
 
 ---
 
@@ -155,9 +156,9 @@ Three diarization binaries are shipped (from the Rust workspace):
 
 | Binary | Purpose | ASR backend | Streaming | Max duration |
 |--------|---------|-------------|-----------|--------------|
-| `transcribe-diarize` | File mode, Sortformer + Parakeet | Parakeet-TDT | ❌ | ~15 min (8 GB) |
+| `transcribe-diarize` | File mode, Sortformer + Parakeet | Parakeet-TDT | ❌ | ~15 min (8 GB) — UI auto-promotes to `-batch` past this |
 | `transcribe-stream-diarize` | File mode, Sortformer + Nemotron | Nemotron (EN only) | ✅ | No limit |
-| `transcribe-diarize-batch` | File mode, chunked pipeline (v1.3 final) | Parakeet-TDT | ⚠ Chunked | No limit |
+| `transcribe-diarize-batch` | File mode, chunked pipeline | Parakeet-TDT | ⚠ Chunked | No limit |
 
 **Example:**
 
@@ -209,7 +210,7 @@ When using `transcribe-diarize-batch` (chunked), the speaker labels from separat
 
 Overlap windows are used to verify that the merge is seamless: words near the boundary from both sides must agree on the speaker.
 
-Merge details are in `src/bin/transcribe_diarize_batch.rs` (implementation in progress for v1.3 final).
+Merge details are in `src/bin/transcribe_diarize_batch.rs`.
 
 ---
 

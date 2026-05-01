@@ -61,6 +61,8 @@ Combiné avec la synchro bidirectionnelle texte ↔ slider audio, un clic sur un
 
 Le LLM **ne voit jamais les labels de locuteur** — ils sont retirés avant chaque appel et réattachés après. Impossible donc pour le modèle de fusionner ou mal attribuer les tours.
 
+> **Surcharges par machine sur les profils intégrés.** Les profils intégrés sont en lecture seule, mais vous pouvez modifier leur `default_provider_id` et `default_model` depuis le dialog : la surcharge est persistée sous `builtin_overrides` dans `~/.config/dictee/llm-profiles.json`. Le name, le mode et le prompt restent figés — une réinstallation remet toujours la version canonique tout en préservant vos choix fournisseur/modèle.
+
 ---
 
 ## Profils personnalisés
@@ -84,27 +86,45 @@ Variables disponibles dans le prompt :
 
 ## Configuration des fournisseurs
 
-`Configuration → LLM Diarization → Gérer les fournisseurs…` supporte trois types :
+`Configuration → LLM Diarization → Gérer les fournisseurs…` supporte trois types de protocole derrière un menu **Preset** curé :
 
 | Type | Endpoint | Auth | Listing modèles |
 |------|----------|------|-----------------|
-| **Ollama** | `http://host:port` (par défaut `localhost:11434`) | aucune | `GET /api/tags` |
-| **OpenAI-compatible** | URL terminant par `/v1` (OpenAI, Groq, Together, Mistral, vLLM, LM Studio…) | `Bearer <api-key>` | `GET /v1/models` |
+| **Ollama** | `http://host:port` (par défaut `localhost:11434`, ou `https://ollama.com` pour Ollama Cloud) | clé API optionnelle (Cloud uniquement) | `GET /api/tags` |
+| **OpenAI-compatible** | URL terminant par `/v1` (OpenAI, Groq, Together, Mistral, vLLM, LM Studio, Jan…) | `Bearer <api-key>` | `GET /v1/models` |
 | **Anthropic** | `https://api.anthropic.com` | `x-api-key` | `GET /v1/models` |
 
-Bouton **Test** dans la liste pour vérifier la joignabilité — dictee récupère la liste des modèles en live et affiche le décompte.
+L'ajout d'un fournisseur ouvre un dialog avec un **combo Preset** qui pré-remplit type / URL / schéma d'auth :
 
-Le seul fournisseur intégré est **Ollama (local)**. Vous pouvez en ajouter autant que voulu ; **seul Ollama (local) est non-supprimable**.
+- **Ollama (local)** — `http://localhost:11434`
+- **Ollama Cloud** — `https://ollama.com` (clé API requise)
+- **LM Studio** — `http://localhost:1234/v1`
+- **Jan** — `http://localhost:1337/v1`
+- **vLLM** — `http://localhost:8000/v1`
+- **OpenAI** — `https://api.openai.com/v1`
+- **Groq** — `https://api.groq.com/openai/v1`
+- **Google Gemini** — endpoint compatible OpenAI
+- **Anthropic** — `https://api.anthropic.com`
+
+Le **champ clé API est toujours éditable** (Ollama Cloud en a besoin ; Ollama local non). Bouton **Test** dans la liste : dictée ouvre une popup avec la **liste complète des modèles** récupérée en live depuis le serveur (et plus juste un décompte) — pratique pour vérifier le nom exact du modèle que vous saisirez ensuite dans un profil.
+
+Un en-tête `User-Agent: dictee/1.3 …` est envoyé par défaut sur chaque appel HTTP, pour que les endpoints front-Cloudflare (Groq, Anthropic) ne renvoient pas 403 sur l'UA brut d'urllib.
+
+Vous pouvez ajouter autant de fournisseurs que voulu et en supprimer n'importe lequel — aucun n'est en dur non-supprimable.
 
 ---
 
 ## Utilisation depuis la fenêtre Transcribe
 
-1. Ouvrez `dictee-transcribe`, chargez un fichier audio (ou **glissez-déposez** un fichier sur la fenêtre), et lancez une **diarisation**.
+1. Ouvrez `dictee-transcribe`, chargez un fichier audio (ou **glissez-déposez** un fichier sur la fenêtre — `mp3 / wav / flac / ogg / m4a / opus / aac / webm / mp4 / mkv / wma`), et lancez une **diarisation**.
 2. Cliquez **LLM analysis…** à côté des boutons **Export**.
-3. Choisissez un **Profil** — le dialog auto-sélectionne le fournisseur et le modèle préférés du profil. Surchargez si besoin.
-4. Cliquez **Generate**. La progression s'affiche dans le dialog (indéterminée pour `global`, compteur par segment pour `per-segment`).
-5. À la fin : un nouvel onglet `LLM: <profil>` apparaît à côté de la transcription brute. Vous pouvez lancer **plusieurs analyses** sur la même transcription — chacune dans son propre onglet.
+3. Choisissez un **Profil** — le dialog auto-sélectionne le fournisseur et le modèle préférés du profil. Surchargez si besoin ; le bouton **🔄 Refresh** à côté du combo Modèle relance la récupération de la liste live avec un retour visuel explicite (chargement / succès / erreur). Quand vous changez de fournisseur, un indice orange apparaît si l'auto-load échoue — fini la liste vide silencieuse.
+4. Cliquez **Generate**. Un nouvel onglet `LLM: <profil>` est créé **immédiatement** avec un spinner braille (`⠋⠙⠹⠸…`) sur son titre ; le spinner s'arrête à l'arrivée du résultat. En cas d'erreur, l'onglet vide est jeté automatiquement.
+5. La progression s'affiche dans le dialog (indéterminée pour `global`, compteur par segment pour `per-segment`).
+6. Lancez **plusieurs analyses** sur la même transcription — chacune dans son propre onglet.
+7. Cliquez **Export…** sur un onglet LLM pour sauver le résultat en **Markdown** ou **PDF** avec nom de fichier et dossier cible éditables (PDF rendu via `QTextDocument.setMarkdown()` + `QPrinter`).
+
+> **Les noms de locuteurs sont transmis au LLM.** Si vous avez renommé `Speaker 1 → Alice` dans l'accordéon de renommage, le modèle reçoit `[Alice]` au lieu de `[Speaker 1]` — utile quand le prompt demande « qui a dit quoi » ou des actions par locuteur.
 
 Le dialog réutilise les **segments diarisés stockés sur l'onglet actif** — lancer l'analyse sur l'onglet d'origine analyse les données diarisées telles quelles, même si vous avez modifié le texte affiché à la main.
 
@@ -177,5 +197,9 @@ Les profils et fournisseurs intégrés ne sont **jamais écrits dans ces fichier
 **OOM en cours d'analyse** (mode per-segment) — Gemma 3 4B + Parakeet a dépassé le GPU. Choix : modèle plus petit (`gemma3:1b`), `OLLAMA_NUM_GPU=0` pour pousser le LLM en CPU, ou fermer l'onglet de diarisation avant de lancer le LLM.
 
 **Sortie tronquée** — les profils Anthropic ont `max_tokens=4096` par défaut. Pour des synthèses très longues (rare), dupliquez le profil et augmentez la valeur dans le JSON.
+
+**`HTTP 403` depuis Groq / endpoints front-Cloudflare** — corrigé en v1.3 : dictée envoie désormais un en-tête `User-Agent: dictee/1.3 …` sur chaque appel pour que l'UA brut d'urllib ne soit plus bloqué. Si vous voyez toujours un 403, vérifiez la clé API.
+
+**Le changement de fournisseur a perdu la liste des modèles** — avant la v1.3, le dialog échouait silencieusement au changement de fournisseur. Désormais un indice orange apparaît, et vous pouvez cliquer **🔄** à côté du combo Modèle pour relancer la récupération.
 
 **Profil/Fournisseur introuvable après édition** — vérifiez que vous avez cliqué **Save & Close** dans le dialog de gestion. Cancel jette les éditions en mémoire.
