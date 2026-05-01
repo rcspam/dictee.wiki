@@ -15,7 +15,6 @@ La diarisation est idéale pour les **comptes rendus de réunion**, les **interv
 - [Jusqu'à 4 locuteurs](#jusquà-4-locuteurs)
 - [VRAM & limites durée](#vram--limites-durée)
   - [Mode streaming (natif)](#mode-streaming)
-  - [Mode transcription combinée](#mode-transcription-combinée)
   - [Mode batch chunked (auto pour audios longs)](#mode-batch-chunked)
 - [Mode Meeting (UI)](#mode-meeting-ui)
 - [Binaires CLI](#binaires-cli)
@@ -74,23 +73,9 @@ La situation VRAM dépend du pipeline utilisé :
 
 **Pas de limite de durée effective.** La mémoire est bornée par la taille du chunk.
 
-### Mode transcription combinée
-
-**Sortformer + Parakeet** (`transcribe-diarize`) est borné par le **chargement mel complet de Parakeet** :
-
-| Durée audio | VRAM Parakeet | VRAM combinée |
-|-------------|---------------|---------------|
-| 5 min | ~2,2 Go | ~3,4 Go |
-| 10 min | ~3,1 Go | ~4,3 Go |
-| **15 min** | **~4,0 Go** | **~5,2 Go** (près du plafond 8 Go) |
-| 20 min | ~5,0 Go | ~6,2 Go |
-| 30 min | ~6,8 Go | ~8,0 Go ❌ OOM sur GPU 8 Go |
-
-**Plafond pratique sur GPU 8 Go : ~10–15 minutes.** Au-delà, OOM ONNX sur `/pre_encode/conv/conv.0/Conv`.
-
-Voir [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](fr-Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée) pour les chiffres Parakeet bruts.
-
 ### Mode batch chunked
+
+Dans sa forme single-shot, `transcribe-diarize` charge le mel complet en VRAM d'un bloc — Parakeet seul plafonne autour de **~10-15 min sur GPU 8 Go** (chiffres bruts dans [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](fr-Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée)). C'est ce plafond qui justifie le pipeline chunked livré ensuite.
 
 Livré en v1.3 sous le binaire `transcribe-diarize-batch` — et **l'UI Transcribe bascule dessus automatiquement** quand l'audio dépasse 10 min + diarisation cochée + variante CUDA détectée. Le tooltip diarize indique « Fonctionne sur n'importe quelle durée grâce au pipeline auto-chunking ». Le pipeline :
 
