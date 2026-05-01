@@ -37,7 +37,7 @@ Trois profils livrés avec dictee. Ils sont en lecture seule, mais peuvent être
 ### Synthèse
 
 - **Mode** : `global` — un seul appel LLM, transcription complète envoyée d'un bloc.
-- **Sortie** : Markdown structuré avec les sections **Résumé / Décisions / Actions à faire / Questions ouvertes**.
+- **Sortie** : Markdown structuré avec les sections **Summary / Decisions / Action items / Open questions** — le prompt demande au LLM de traduire chaque titre dans la langue de la transcription (transcription FR → « Résumé / Décisions / Actions à faire / Questions ouvertes », EN → « Summary / Decisions / … », allemand → « Zusammenfassung / Entscheidungen / … », etc.).
 - **Défauts** : Ollama local + `gemma3:4b`.
 - **Latence** : ~3-10 s pour 30 min de transcription.
 

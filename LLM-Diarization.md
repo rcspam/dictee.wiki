@@ -37,7 +37,7 @@ Three profiles ship with dictee. They are read-only but you can **duplicate** an
 ### Summary
 
 - **Mode**: `global` — single LLM call, full transcript fed in once.
-- **Output**: Markdown with sections **Résumé / Décisions / Actions à faire / Questions ouvertes**.
+- **Output**: Markdown with sections **Summary / Decisions / Action items / Open questions** — the prompt instructs the LLM to translate every heading into the transcript's language (French transcript → "Résumé / Décisions / Actions à faire / Questions ouvertes", German → "Zusammenfassung / Entscheidungen / …", etc.).
 - **Defaults**: Ollama local + `gemma3:4b`.
 - **Latency**: ~3–10 s for a 30-min transcript.
 
