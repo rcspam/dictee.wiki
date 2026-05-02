@@ -6,7 +6,7 @@ After a [diarization](Diarization), dictee can run a **configurable LLM** (Ollam
 
 Each result lands in a **brand-new tab** next to the raw transcript — your original output is never modified.
 
-> Output is always written in **your native language** (`DICTEE_LANG_SOURCE` from `dictee.conf`), even if the recording is in another language.
+> Output is always written in **your native language** (`DICTEE_LANG_SOURCE` from `dictee.conf`), even if the recording is in another language. You set it in `dictee-setup` → **Translation** → *Source language* — that combo is also what dictation uses, so you change it once and it applies everywhere.
 
 ## Open the LLM Diarization page
 

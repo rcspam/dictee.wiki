@@ -6,7 +6,7 @@ Après une [diarisation](fr-Diarization), dictée peut lancer un **LLM configura
 
 Chaque résultat apparaît dans un **nouvel onglet** à côté de la transcription brute — l'original n'est jamais modifié.
 
-> La sortie est toujours dans **ta langue native** (`DICTEE_LANG_SOURCE` de `dictee.conf`), même si l'enregistrement est dans une autre langue.
+> La sortie est toujours dans **ta langue native** (`DICTEE_LANG_SOURCE` de `dictee.conf`), même si l'enregistrement est dans une autre langue. Tu la règles dans `dictee-setup` → **Traduction** → *Langue source* — ce combo sert aussi à la dictée, donc tu le changes une fois et ça s'applique partout.
 
 ## Ouvrir la page LLM Diarization
 
