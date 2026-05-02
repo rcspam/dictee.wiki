@@ -57,10 +57,87 @@ Profiles bundle a **prompt** + **mode** + **default provider/model**. Three are 
 | **Correction ASR** | per-segment | Cleaned-up diarized transcript (one LLM call per speaker turn) |
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-llm-diar-manage-edit-profiles.png" alt="Edit profile dialog" width="780">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-llm-diarize-edit_profile.png" alt="Edit profile dialog" width="780">
 </p>
 
 The model dropdown is **auto-populated** when the dialog opens (no need to click Refresh). Built-in profiles are read-only; click **Duplicate** to base a new profile on one of them.
+
+### Writing your own prompt
+
+A profile is just a **prompt template** sent to the LLM. dictee substitutes a few variables before sending — that's how the model sees the diarized transcript.
+
+| Variable | What it gets replaced with | When to use |
+|---|---|---|
+| `{TRANSCRIPT}` | The full diarized transcript (or one segment in **per-segment** mode) | **Required** — this is the actual text the LLM analyses |
+| `{PREVIOUS_SEGMENT}` | The previous speaker turn's text | **per-segment** mode only — gives the LLM context for ASR-correction |
+| `{DICTIONARY}` | Your user dictionary (when supplied via the CLI `--dictionary`) | Optional — useful for project-specific names/jargon |
+
+**Two modes** — pick one in the *Mode* dropdown:
+
+- **`global`** — one LLM call with the whole transcript inside `{TRANSCRIPT}`. Good for **summaries, chapters, action lists**.
+- **`per-segment`** — one LLM call per speaker turn. `{TRANSCRIPT}` then contains a single segment's text; `{PREVIOUS_SEGMENT}` gives you the prior turn for context. Good for **fixing ASR errors** without merging speakers.
+
+**Skeleton template** (what you get when you click *Add…*):
+
+```
+<role>
+You are an expert assistant who…
+</role>
+<instructions>
+- bullet 1
+- bullet 2
+</instructions>
+<input>
+{TRANSCRIPT}
+</input>
+```
+
+The `<role>` / `<instructions>` / `<input>` tags are just a clean structure — they're not interpreted, they help the LLM parse your intent.
+
+**Concrete example — meeting action items, global mode:**
+
+```
+<role>
+You are a meeting assistant who extracts action items from a diarized transcript.
+</role>
+<instructions>
+- For each speaker, list the actions THEY committed to ("I will…", "we'll…").
+- Group by speaker. One bullet per action.
+- If a speaker took no actions, write "_None_".
+- Keep dates and numbers verbatim.
+</instructions>
+<input>
+{TRANSCRIPT}
+</input>
+```
+
+**Concrete example — ASR cleanup, per-segment mode:**
+
+```
+<role>
+You are an ASR-correction assistant. You receive one speaker turn at a time.
+</role>
+<instructions>
+- Fix obvious transcription errors (homophones, missing accents, punctuation).
+- DO NOT rephrase or reorder. DO NOT add words.
+- Output ONLY the corrected text, no preamble, no quotes.
+- If the segment looks correct, output it unchanged.
+</instructions>
+<context>
+Previous turn (do not include in your output): {PREVIOUS_SEGMENT}
+</context>
+<input>
+{TRANSCRIPT}
+</input>
+```
+
+> **Output language is forced** to your `DICTEE_LANG_SOURCE` regardless of what the prompt says — even if the prompt is entirely in English, the LLM will reply in your native language. You can still phrase your `<role>` / `<instructions>` in any language you prefer.
+
+**Tips:**
+
+- Mention the **expected output format** explicitly (markdown? bullet list? per-speaker headings?). LLMs follow examples; show, don't just tell.
+- For sensitive use-cases, add `Do not invent.` or `If unsure, write "_unclear_".`
+- Click **Duplicate** on a built-in to start from a working prompt instead of the empty skeleton.
 
 ## Run an analysis
 

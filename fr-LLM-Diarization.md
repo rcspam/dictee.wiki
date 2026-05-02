@@ -57,10 +57,87 @@ Un profil bundle un **prompt** + **mode** + **provider/modèle par défaut**. Tr
 | **Correction ASR** | per-segment | Transcription diarisée nettoyée (un appel LLM par tour de parole) |
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-llm-diar-manage-edit-profiles.png" alt="Dialog d'édition de profil" width="780">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-llm-diarize-edit_profile.png" alt="Dialog d'édition de profil" width="780">
 </p>
 
 La liste des modèles est **auto-peuplée** à l'ouverture du dialog (plus besoin de cliquer Refresh). Les profils built-in sont en lecture seule ; clique sur **Duplicate** pour partir d'un built-in.
+
+### Écrire ton propre prompt
+
+Un profil n'est rien d'autre qu'un **template de prompt** envoyé au LLM. dictée y substitue quelques variables avant l'envoi — c'est comme ça que le modèle voit la transcription diarisée.
+
+| Variable | Remplacée par | Quand l'utiliser |
+|---|---|---|
+| `{TRANSCRIPT}` | La transcription diarisée complète (ou un segment en mode **per-segment**) | **Obligatoire** — c'est le texte que le LLM analyse |
+| `{PREVIOUS_SEGMENT}` | Le tour de parole précédent | **per-segment** uniquement — donne le contexte au LLM pour la correction ASR |
+| `{DICTIONARY}` | Ton dictionnaire utilisateur (fourni via CLI `--dictionary`) | Optionnel — utile pour des noms / jargon spécifiques au projet |
+
+**Deux modes** — choisis-en un dans le dropdown *Mode* :
+
+- **`global`** — un seul appel LLM avec toute la transcription dans `{TRANSCRIPT}`. Bien pour **synthèses, chapitrages, listes d'actions**.
+- **`per-segment`** — un appel LLM par tour de parole. `{TRANSCRIPT}` contient alors le texte d'un seul segment ; `{PREVIOUS_SEGMENT}` te donne le tour précédent pour le contexte. Bien pour **corriger les erreurs ASR** sans fusionner les locuteurs.
+
+**Template squelette** (ce que tu obtiens en cliquant *Add…*) :
+
+```
+<role>
+Tu es un assistant expert qui…
+</role>
+<instructions>
+- point 1
+- point 2
+</instructions>
+<input>
+{TRANSCRIPT}
+</input>
+```
+
+Les balises `<role>` / `<instructions>` / `<input>` ne sont pas interprétées — c'est juste une structure propre qui aide le LLM à parser ton intention.
+
+**Exemple concret — actions de réunion, mode global :**
+
+```
+<role>
+Tu es un assistant qui extrait les actions à faire d'une transcription diarisée de réunion.
+</role>
+<instructions>
+- Pour chaque locuteur, liste les actions qu'IL s'est engagé à faire (« je vais… », « on fera… »).
+- Groupe par locuteur. Une puce par action.
+- Si un locuteur n'a pris aucune action, écris « _Aucune_ ».
+- Conserve les dates et les chiffres verbatim.
+</instructions>
+<input>
+{TRANSCRIPT}
+</input>
+```
+
+**Exemple concret — nettoyage ASR, mode per-segment :**
+
+```
+<role>
+Tu es un assistant de correction ASR. Tu reçois un tour de parole à la fois.
+</role>
+<instructions>
+- Corrige les erreurs évidentes de transcription (homophones, accents manquants, ponctuation).
+- NE reformule PAS, NE réordonne PAS. N'ajoute aucun mot.
+- Donne UNIQUEMENT le texte corrigé, sans préambule ni guillemets.
+- Si le segment paraît correct, sors-le tel quel.
+</instructions>
+<context>
+Tour précédent (à ne pas inclure dans ta sortie) : {PREVIOUS_SEGMENT}
+</context>
+<input>
+{TRANSCRIPT}
+</input>
+```
+
+> **La langue de sortie est forcée** sur ton `DICTEE_LANG_SOURCE` quoi que dise le prompt — même un prompt entièrement en anglais produira une réponse dans ta langue native. Tu peux donc écrire `<role>` / `<instructions>` dans la langue que tu préfères.
+
+**Conseils :**
+
+- Mentionne explicitement le **format de sortie attendu** (markdown ? liste à puces ? titres par locuteur ?). Les LLM suivent les exemples ; montre, ne te contente pas de dire.
+- Pour les usages sensibles, ajoute `Ne rien inventer.` ou `Si tu hésites, écris "_à clarifier_".`
+- Clique sur **Duplicate** sur un built-in pour partir d'un prompt qui marche déjà au lieu du squelette vide.
 
 ## Lancer une analyse
 
