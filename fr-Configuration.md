@@ -6,6 +6,8 @@ Cette page est la **référence de l'interface `dictee-setup`**. Chaque onglet e
 
 `dictee-setup` est l'unique endroit où chaque option est réglable ; il écrit ses décisions dans `~/.config/dictee/dictee.conf`. L'**[assistant de configuration](fr-Setup-Wizard)** est le même binaire en mode premier lancement ; cette page couvre le mode sidebar classique que vous obtenez une fois le premier setup terminé.
 
+> **Nouveau en v1.3.0** — une page dédiée **LLM Diarization** dans la sidebar permet de gérer les providers LLM et les profils d'analyse (synthèse / chapitrage / correction ASR sur transcriptions diarisées). Tour complet sur la page [fr-LLM-Diarization](fr-LLM-Diarization).
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-welcome.png" alt="Écran d'accueil de dictee-setup" width="900">
 </p>

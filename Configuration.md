@@ -6,6 +6,8 @@ This page is the **reference for the `dictee-setup` UI**. Every tab and sub-sect
 
 `dictee-setup` is the single place where every option is tunable; it writes its decisions to `~/.config/dictee/dictee.conf`. The **[Setup Wizard](Setup-Wizard)** is the same binary in first-run mode; this page covers the classic sidebar mode you get once the first setup is done.
 
+> **New in v1.3.0** — a dedicated **LLM Diarization** sidebar page lets you manage LLM providers and analysis profiles used to summarise / chapter / clean up diarized transcripts. Full walkthrough on the [LLM-Diarization](LLM-Diarization) page.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-welcome.png" alt="dictee-setup welcome screen" width="900">
 </p>
