@@ -29,9 +29,11 @@
 - LLM-Correction · [🇬🇧](LLM-Correction) · [🇫🇷](fr-LLM-Correction)
 - Numbers-Dates-Continuation · [🇬🇧](Numbers-Dates-Continuation) · [🇫🇷](fr-Numbers-Dates-Continuation)
 
-**Diarization & CLI**
+**Diarization / Diarisation**
 - Diarization · [🇬🇧](Diarization) · [🇫🇷](fr-Diarization)
 - LLM-Diarization · [🇬🇧](LLM-Diarization) · [🇫🇷](fr-LLM-Diarization)
+
+**CLI**
 - CLI-Reference · [🇬🇧](CLI-Reference) · [🇫🇷](fr-CLI-Reference)
 
 **Reference / Référence**
