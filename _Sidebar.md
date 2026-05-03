@@ -13,6 +13,8 @@
 - Keyboard-Shortcuts · [🇬🇧](Keyboard-Shortcuts) · [🇫🇷](fr-Keyboard-Shortcuts)
 - Voice-Commands · [🇬🇧](Voice-Commands) · [🇫🇷](fr-Voice-Commands)
 - GPU-Setup · [🇬🇧](GPU-Setup) · [🇫🇷](fr-GPU-Setup)
+- Diarization · [🇬🇧](Diarization) · [🇫🇷](fr-Diarization)
+- LLM-Diarization · [🇬🇧](LLM-Diarization) · [🇫🇷](fr-LLM-Diarization)
 
 **Speech recognition / ASR**
 - ASR-Backends · [🇬🇧](ASR-Backends) · [🇫🇷](fr-ASR-Backends)
@@ -28,10 +30,6 @@
 - Rules-and-Dictionary · [🇬🇧](Rules-and-Dictionary) · [🇫🇷](fr-Rules-and-Dictionary)
 - LLM-Correction · [🇬🇧](LLM-Correction) · [🇫🇷](fr-LLM-Correction)
 - Numbers-Dates-Continuation · [🇬🇧](Numbers-Dates-Continuation) · [🇫🇷](fr-Numbers-Dates-Continuation)
-
-**Diarization / Diarisation**
-- Diarization · [🇬🇧](Diarization) · [🇫🇷](fr-Diarization)
-- LLM-Diarization · [🇬🇧](LLM-Diarization) · [🇫🇷](fr-LLM-Diarization)
 
 **CLI**
 - CLI-Reference · [🇬🇧](CLI-Reference) · [🇫🇷](fr-CLI-Reference)
