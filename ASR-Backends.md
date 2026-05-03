@@ -183,6 +183,18 @@ ls ~/.cache/dictee/vosk/
 - **Not** exposed through `dictee-switch-backend` — you don't select "Nemotron" as your dictation backend
 - CLI-only: invoked directly for batch transcription, not for interactive dictation
 
+> 📌 **Since v1.3.0**, the Nemotron model is no longer offered in `dictee-setup` — the streaming UI flow is parked until v1.4. The `transcribe-stream-diarize` binary is still shipped in the packages, so power users can still use the pipeline by downloading the model manually:
+>
+> ```bash
+> mkdir -p ~/.local/share/dictee/nemotron
+> cd ~/.local/share/dictee/nemotron
+> for f in encoder.onnx encoder.onnx.data decoder_joint.onnx tokenizer.model; do
+>   wget "https://huggingface.co/altunenes/parakeet-rs/resolve/main/nemotron-speech-streaming-en-0.6b/$f"
+> done
+> ```
+>
+> The interactive UI hookup (live captions in dictee-transcribe / dictee-tray) is on the v1.4 roadmap.
+
 **When to use:**
 - Long English recordings (1h+ podcast, conference, lecture) where Parakeet/Canary would OOM
 - Multi-speaker English transcripts (Nemotron + Sortformer pipeline)
@@ -196,7 +208,7 @@ ls ~/.cache/dictee/vosk/
 
 ```bash
 transcribe-stream-diarize meeting.wav \
-  --nemotron-model /usr/share/dictee/nemotron/ \
+  --nemotron-model ~/.local/share/dictee/nemotron/ \
   --sortformer-model /usr/share/dictee/sortformer/ \
   --format=plain
 ```
