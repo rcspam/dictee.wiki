@@ -64,6 +64,18 @@ Once finished, you'll see speakers labeled next to each turn, with a **dedicated
 - The **red triangle** above the timeline indicates the playback position
 - Click the **⏮ / ⏭** buttons (double-arrow with bar) next to the player to jump to the previous / next segment — handy to replay a single turn
 
+### Sync audio and text
+
+Three toggles, just under the "Rename speakers" accordion header, **link audio playback to the displayed text** both ways. All three are remembered across sessions.
+
+| Toggle | What it does | When to enable |
+|---|---|---|
+| **Follow playback in text** | The text cursor moves in real time while the audio plays. You see exactly *where* you are as it speaks. | For slow re-reading: you listen, your eyes follow. |
+| **Auto-play on text click** | Clicking any segment in the text seeks audio playback to that exact position. | To quickly check *"did I really say that?"* — one click on the sentence, audio plays. |
+| **Highlight current segment** | The segment whose audio is currently playing is underlined in the text. | To never lose your place on long, dense recordings — your eye finds its spot at a glance. |
+
+You can enable them independently or all together — the *"Follow + Highlight"* combo is particularly useful when going through a meeting transcript turn by turn.
+
 > 💡 **Audio length**: no limit. Long files (1 h, 2 h, more) are **chunked automatically** behind the scenes. You see chunk-by-chunk progress in the status line.
 
 ## Rename speakers

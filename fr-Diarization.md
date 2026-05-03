@@ -64,6 +64,18 @@ Une fois terminé, tu vois les locuteurs étiquetés à côté de chaque tour de
 - Le **triangle rouge** au-dessus de la timeline indique la position de lecture
 - Clique sur les **boutons ⏮ / ⏭** (double flèche avec barre) à côté du lecteur pour sauter au segment précédent / suivant — pratique pour rejouer juste un tour de parole
 
+### Synchroniser audio et texte
+
+Trois toggles, juste sous l'en-tête de l'accordéon « Renommer les locuteurs », te permettent de **lier la lecture audio au texte affiché** dans les deux sens. Tous les trois sont mémorisés entre les sessions.
+
+| Toggle | Ce qu'il fait | Quand l'activer |
+|---|---|---|
+| **Suivre la lecture dans le texte** | Le curseur de texte se déplace en temps réel pendant que l'audio joue. Tu vois exactement *où* tu es à mesure que ça parle. | Pour relire à voix lente : tu écoutes, ton œil suit. |
+| **Lecture auto au clic dans le texte** | Cliquer sur n'importe quel segment du texte saute la lecture audio à l'instant correspondant. | Pour vérifier rapidement *« ai-je bien dit ça ? »* — un clic sur la phrase, l'audio joue. |
+| **Surligner le segment courant** | Le segment dont l'audio est en train de jouer est souligné dans le texte. | Pour ne jamais perdre le fil sur un audio long et dense — l'œil retrouve sa place en un coup d'œil. |
+
+Tu peux les activer indépendamment ou tous ensemble — le combo *« Suivre + Surligner »* est particulièrement utile pour relire un compte-rendu de réunion en passant en revue chaque tour de parole.
+
 > 💡 **Durée audio** : aucune limite. Les fichiers longs (1 h, 2 h, davantage) sont **découpés automatiquement** en interne. Tu vois la progression chunk par chunk dans le statut.
 
 ## Renommer les locuteurs
