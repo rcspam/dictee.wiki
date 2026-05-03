@@ -2,22 +2,23 @@
 
 # Diarization
 
-**Diarization** answers *"who spoke when?"* in a multi-speaker recording. dictee labels each spoken segment with `Speaker 1`, `Speaker 2`, … (up to 4 speakers).
+**Diarization** answers *"who spoke when?"* in a multi-speaker recording. dictee labels each speaker turn with `Speaker 0`, `Speaker 1`, … (up to 4 speakers) — and you can rename them (Alice, Bob, …) in two clicks.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-demo_1.3.gif" alt="Demo: diarizing a file in dictee-transcribe" width="960">
+</p>
 
 Two ways to use it:
+
 - **Live (Meeting mode)** — diarize what you record on the fly, from the plasmoid or tray.
 - **From a file** — load any audio in `dictee-transcribe` and tick *Diarization*.
 
-> Diarization output **bypasses post-processing** by design (no auto-capitalization, no LLM cleanup) so speaker boundaries stay intact. For polished meeting minutes, run [LLM Diarization analysis](LLM-Diarization) afterwards.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-1_1.3.png" alt="Diarized output with speaker labels" width="960">
-</p>
+> Diarized output **bypasses post-processing** by design (no auto-capitalization, no LLM cleanup) so speaker boundaries stay intact. For polished meeting minutes, run [LLM Diarization analysis](LLM-Diarization) afterwards.
 
 ## Live: Meeting mode
 
-1. Click the dictee plasmoid (or tray icon) to open the popup.
-2. Click **Meeting** — dictee prepares the model and the button turns into **Start meeting**.
+1. Click the **dictee plasmoid** (or tray icon) to open the popup.
+2. Click **Meeting** — dictee preps the model, the button becomes **Start meeting**.
 3. Click **Start meeting**, talk; click **Stop meeting** when you're done.
 4. The diarized text is pasted in your active app:
    ```
@@ -26,32 +27,57 @@ Two ways to use it:
    Speaker 1: Yes, let's. I'll share my screen.
    ```
 
-While Meeting mode is active, the popup stays pinned and post-processing/translation are disabled.
+While Meeting mode is active, the popup stays pinned and post-processing / translation are automatically disabled.
 
 CLI equivalent: `dictee --meeting`.
 
 ## From an audio file
 
-1. Open `dictee-transcribe` (file → *Open*, or drag & drop an audio file onto the window).
+1. Open `dictee-transcribe` (*File → Open*, or **drag-and-drop** an audio file onto the window).
 2. Tick **Diarization (speaker identification)**.
-3. (Optional) tweak the **Threshold** slider — lower = more sensitive (may split one person into two), higher = stricter (may merge).
-4. Click **Transcribe**. After it's done you'll see speakers labeled `[Speaker 0]`, `[Speaker 1]`, …
+3. *(Optional)* tweak the **Threshold** slider — lower = more sensitive (may split one person into two), higher = stricter (may merge two close-sounding people).
+4. Click the big **violet "Transcribe"** button on the right.
 
-Audio of any length is supported — long files are auto-chunked behind the scenes (the on-screen warning that used to cap at ~10 min has been removed).
+While work is running, the **tab title spins a braille spinner** (`⠋⠙⠹⠸…`) — you're free to switch tabs or windows, dictee will hand control back when it's done. Changed your mind? **Close the running tab**: diarization aborts cleanly and releases the GPU.
+
+Once finished, you'll see speakers labeled next to each turn, with a **dedicated colour per speaker** (red, blue, green, orange) that also shows on the audio player's timeline:
+
+- **Coloured bands** on the timeline show who's speaking when
+- The **red triangle** above the timeline indicates the playback position
+- Click the **◀ / ▶** buttons next to the player to jump to the previous / next segment
+
+> 💡 **Audio length**: no limit. Long files (1 h, 2 h, more) are **chunked automatically** behind the scenes. You see chunk-by-chunk progress in the status line.
 
 ## Rename speakers
 
-Right after a diarization completes, an **accordion "Renommer les locuteurs"** appears, collapsed, in `dictee-transcribe`. Open it, type a name next to each color swatch (e.g. `Speaker 0 → Alice`) and click **Apply**: every view, every export and every later [LLM analysis](LLM-Diarization) will use the custom names.
+Right after a diarization completes, a **"Rename speakers" accordion** shows, collapsed, below the Transcribe / Translate sections. Open it, type a real name next to each colour swatch (`Speaker 0 → Alice`) and click **Apply**: *every* view (text, timeline, exports) and *every* later [LLM analysis](LLM-Diarization) will use the custom names. **Reset** falls back to the generic `Speaker N` labels.
 
-Click **Reset** to fall back to the generic `Speaker N` labels.
+## Export
+
+The **Export…** button (bottom of the window) offers:
+
+- **Plain text** (`.txt`) — a simple `Speaker: line` export;
+- **SRT** (`.srt`) — subtitles with timestamps, ready for your video;
+- **JSON** (`.json`) — full segment list with `start`, `end`, `speaker`, `text` (great for scripts).
+
+Custom names from the rename accordion propagate to every export format.
+
+## Going further with an LLM
+
+Once the diarization is ready, the **LLM analysis…** button opens a dialog where you pick:
+
+- **a profile**: Synthèse / Chapitrage / Correction ASR (built-ins) or one of your custom profiles;
+- **a backend**: Ollama (local), OpenAI, Anthropic, Groq, Gemini, LM Studio, Jan, vLLM (ready-made presets).
+
+The result lands in a new `LLM: <profile>` tab next to the transcription, in **your native language** (regardless of the audio's language). Full details on the [LLM Diarization analysis](LLM-Diarization) page.
 
 ## Practical limits
 
 - **4 speakers max.** With 5+ real speakers, the model will merge some.
 - **Audio quality matters.** Heavy noise, similar voices (same age/gender/accent), turns shorter than ~2 s, or cross-talk all degrade the result.
-- **Speaker labels are anonymous.** dictee can't infer real names — use the rename accordion (above) for that.
+- **Speaker labels are anonymous.** dictee can't infer real names — use the rename accordion above.
 
 ## What's next
 
-- [LLM Diarization analysis](LLM-Diarization) — run a Summary / Chapters / ASR-correction LLM pass on the diarized output.
-- For developers and power-users: [dev-Diarization](dev-Diarization) (CLI, VRAM details, chunked pipeline internals, output formats).
+- [LLM Diarization analysis](LLM-Diarization) — Summary / Chapters / ASR-correction LLM passes on top of the diarized output.
+- For developers and power-users: [dev-Diarization](dev-Diarization) (CLI, VRAM details, chunked pipeline internals, raw output formats).
