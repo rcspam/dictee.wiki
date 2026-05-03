@@ -68,6 +68,12 @@ Le bouton **Export…** (en bas) propose :
 - **SRT** (`.srt`) — sous-titres avec timestamps, prêts pour ta vidéo ;
 - **JSON** (`.json`) — segments complets avec `start`, `end`, `speaker`, `text` (idéal pour scripts).
 
+Tu peux aussi cocher plusieurs onglets dans la même fenêtre — par exemple la transcription brute **et** la synthèse LLM — et les exporter d'un coup vers un dossier de ton choix.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-export_1.3.png" alt="Dialog Export : sélection des onglets, format(s), dossier" width="520">
+</p>
+
 Les noms personnalisés via l'accordéon de renommage sont propagés à tous les formats d'export.
 
 ## Aller plus loin avec un LLM
