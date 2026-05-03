@@ -62,6 +62,12 @@ Où régler la fenêtre de contexte selon le backend :
 
 Le champ **Context window** dans le dialog Edit Provider n'apparaît que **pour Ollama**, car c'est le seul backend dont l'API expose un paramètre `num_ctx` par appel. Pour les autres, la limite est fixée au boot du serveur ou par l'architecture du modèle elle-même.
 
+### Désactiver le « thinking » (modèles raisonnants)
+
+Les modèles dits *reasoning* (qwen3, deepseek-r1, gpt-oss…) produisent par défaut un long bloc `<think>…</think>` avant leur vraie réponse. Pour une synthèse ou un chapitrage, ce préambule est du bruit qui rallonge le rendu et brouille la sortie.
+
+La case **Disable thinking** (visible **pour Ollama uniquement**, juste en dessous de la fenêtre de contexte) coche `think: false` dans le payload — le modèle saute directement à la réponse. À laisser cochée pour les profils d'analyse classiques ; à décocher si tu veux voir le raisonnement (debug d'un prompt, par exemple).
+
 ## Gérer les profils
 
 Un profil bundle un **prompt** + **mode** + **provider/modèle par défaut**. Trois sont fournis :
@@ -165,6 +171,8 @@ Une fois providers et profils configurés, ouvre **`dictee-transcribe`**, charge
 4. Tu peux lancer **plusieurs analyses** sur la même transcription — chacune dans son onglet.
 
 > Si tu as renommé `Speaker 1 → Alice` dans l'accordéon de renommage, le LLM reçoit `[Alice]` à la place — pratique pour les prompts du type « qui a dit quoi ».
+
+> **Annulation** : ferme l'onglet de résultat (ou clique sur la croix) pendant que le LLM génère sa réponse, et le streaming HTTP est aussitôt coupé. Pas de tokens cloud (OpenAI / Anthropic / Groq) brûlés en arrière-plan, et la GPU est libérée immédiatement côté Ollama.
 
 ## Exporter le résultat
 

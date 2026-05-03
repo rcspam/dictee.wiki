@@ -62,6 +62,12 @@ Where to set the context window depends on the backend:
 
 The **Context window** field in the Edit Provider dialog is shown **only for Ollama** because it's the only backend whose API exposes a per-call `num_ctx` option. For everything else, the limit is fixed at server boot or by the model's own architecture.
 
+### Disable thinking (reasoning models)
+
+Reasoning models (qwen3, deepseek-r1, gpt-oss…) emit a long `<think>…</think>` block before their real answer by default. For a summary or chapter list this preamble is noise: it slows down the render and clutters the output.
+
+The **Disable thinking** checkbox (shown **only for Ollama**, just below Context window) sets `think: false` in the payload so the model skips straight to the answer. Leave it checked for normal analysis profiles; uncheck only when you actually want to see the reasoning (e.g. debugging a prompt).
+
 ## Manage profiles
 
 Profiles bundle a **prompt** + **mode** + **default provider/model**. Three are shipped:
@@ -165,6 +171,8 @@ Once providers and profiles are configured, open **`dictee-transcribe`**, load a
 4. Run **multiple analyses** on the same transcript — each lands in its own tab.
 
 > If you renamed `Speaker 1 → Alice` in the rename accordion, the LLM receives `[Alice]` instead — useful for "who said what" prompts.
+
+> **Cancellation**: closing the result tab (or clicking its ✕) while the LLM is still generating immediately aborts the HTTP stream. No cloud tokens (OpenAI / Anthropic / Groq) burned in the background, and the GPU is freed at once on Ollama.
 
 ## Export the result
 
