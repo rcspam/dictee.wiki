@@ -7,23 +7,44 @@ Cette page est un miroir des [notes de release GitHub](https://github.com/rcspam
 Pour les artefacts de release bruts (`.deb`, `.rpm`, `.plasmoid`, tarballs), utilisez toujours la [page Releases](https://github.com/rcspam/dictee/releases). Pour les versions à venir, voir la section [Roadmap v1.4+](#roadmap-v14) au fond.
 
 ## Table des matières
-- [v1.3.0 (actuelle)](#v130-actuelle)
-  - [v1.3.0-rc1 (2026-04-20)](#v130-rc1)
-  - [v1.3.0-beta5 (2026-04-19)](#v130-beta5)
-  - [v1.3.0-beta1 → beta4](#v130-betas)
+- [v1.3.0 (stable)](#v130-stable)
+  - [Historique des pré-releases](#historique-des-pré-releases)
 - [v1.2.0](#v120)
 - [v1.1.0](#v110)
 - [v1.0.0](#v100)
-- [Roadmap v1.3 finale](#roadmap-v13-finale)
 - [Roadmap v1.4+](#roadmap-v14)
 
 ---
 
-## v1.3.0 (actuelle)
+## v1.3.0 (stable)
 
-Release majeure focalisée sur le **polish UX**, la **sûreté multi-utilisateur**, le **raffinement post-traitement** et le **pipeline diarisation**. Total : 30+ commits sur ~6 semaines.
+Sortie **2026-05-03**. Cumulatif depuis v1.2.0 — 629 commits, 9 mois de développement.
 
-### v1.3.0-rc1
+🔗 [Page de release](https://github.com/rcspam/dictee/releases/tag/v1.3.0) · 9 assets (CPU + CUDA `.deb` / `.rpm`, plasmoid `.deb` / `.rpm` / `.plasmoid`, `.tar.gz` universel, tarball source).
+
+Points forts (notes complètes sur la page de release) :
+- **Canary-1B v2** comme backend ASR (NVIDIA AED, 7 langues, 12 paires de traduction natives ↔ EN)
+- **Pipeline chunked** pour la diarisation de fichiers longs (plus de cap 10-15 min sur 8 GB VRAM)
+- Pipeline **analyse LLM** sur transcriptions diarisées : 6 profils built-in × 14 presets de provider (Ollama / OpenAI / Claude / Gemini / Mistral / DeepSeek / Perplexity / Groq / Cerebras / OpenRouter / etc.)
+- **`dictee-transcribe`** — nouvelle fenêtre dédiée à la transcription de fichiers (lecteur audio synchronisé avec timeline, exports multi-tab, LLM/Translate per-tab)
+- **5 backends de traduction** (Canary, LibreTranslate, Ollama, Google, Bing) + refonte du pad Translate per-file
+- **6 langues i18n** complètes (FR / DE / ES / IT / PT / UK)
+- **Libs CUDA portables** via pip venv au postinst (pas de dépôt NVIDIA système requis)
+
+### Historique des pré-releases
+
+Le cycle v1.3 est passé par 5 betas + 3 release candidates entre 2026-04-15 et 2026-05-02. Chacune reste préservée sur GitHub pour la traçabilité :
+
+- [v1.3.0-rc3](https://github.com/rcspam/dictee/releases/tag/v1.3.0-rc3) (2026-05-02) — analyse LLM sur diarisation + pipeline chunked + UI polish
+- [v1.3.0-rc2](https://github.com/rcspam/dictee/releases/tag/v1.3.0-rc2)
+- [v1.3.0-rc1](https://github.com/rcspam/dictee/releases/tag/v1.3.0-rc1) (2026-04-20)
+- v1.3.0-beta1 → beta5 (2026-04-15 → 2026-04-19)
+
+#### v1.3.0-rc1 — notes d'origine
+
+Sortie **2026-04-20**. Premier release candidate. Contient 3 fixes de dernière minute trouvés pendant le round de test VM.
+
+🔗 [Page de release](https://github.com/rcspam/dictee/releases/tag/v1.3.0-rc1) · 8 assets (CPU + CUDA `.deb`/`.rpm` + plasmoid + tarballs).
 
 Sortie **2026-04-20**. Premier release candidate. Contient 3 fixes de dernière minute trouvés pendant le round de test VM.
 
@@ -127,19 +148,6 @@ Sortie **2025-05**. Première release publique.
 - Post-traitement basique (règles, dictionnaire)
 - Raccourcis clavier (KDE + GNOME)
 - Packaging `.deb` seulement
-
----
-
-## Roadmap v1.3 finale
-
-Cible : 2026-05. Devrait atterrir avant qu'une v1.3.0 stable soit taguée.
-
-- **Pipeline auto-chunking** pour fichiers longs + diarisation
-  - Binaire `transcribe-diarize-batch` compilé en RC1, pas encore wired dans l'UI
-  - Prototype validé : keynote de 54 min en 122 s, 94 % précision labeling locuteurs
-- **Tests unitaires pour `_is_dark_theme()`** — extraire `dictee_theme_detect.py` avec logique isolée, ajouter 4+ tests mock (KDE-dark, KDE-light, KDE-empty-ColorScheme, GNOME-*, headless)
-- **Auto-restart `dictee-setup` après install** — `pkill -HUP dictee-setup` dans postinst, ou intra-app "Mise à jour disponible, redémarrer" détecté via `mtime(/usr/bin/dictee-setup) > start_time`
-- **Tests de régression onglet Rules** — re-vérifier que les fixes `50366af` + `49b7540` sont visuellement corrects
 
 ---
 

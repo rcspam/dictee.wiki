@@ -36,7 +36,7 @@ L'installeur :
 1. Détecte votre distribution (Ubuntu, Debian, Fedora, openSUSE, Arch) via `/etc/os-release`.
 2. Détecte un GPU NVIDIA via `nvidia-smi` (ou vous demande si la détection est ambiguë).
 3. Ajoute le dépôt CUDA NVIDIA APT/DNF si vous avez un GPU (requis pour `libcudnn9-cuda-12` / `cuda-cudart-12-x`).
-4. Installe le `.deb` ou `.rpm` correspondant depuis la **dernière** release GitHub (prereleases incluses comme `1.3.0-rc1`).
+4. Installe le `.deb` ou `.rpm` correspondant depuis la **dernière** release GitHub.
 5. Propose de lancer l'assistant de configuration (`dictee-setup`) si une session graphique est disponible.
 
 ### Options de l'installeur

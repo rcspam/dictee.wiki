@@ -36,7 +36,7 @@ The installer:
 1. Detects your distribution (Ubuntu, Debian, Fedora, openSUSE, Arch) via `/etc/os-release`.
 2. Detects an NVIDIA GPU via `nvidia-smi` (or asks you if detection is ambiguous).
 3. Adds the NVIDIA CUDA APT/DNF repository if you have a GPU (needed for `libcudnn9-cuda-12` / `cuda-cudart-12-x`).
-4. Installs the matching `.deb` or `.rpm` from the **latest** GitHub release (including pre-releases like `1.3.0-rc1`).
+4. Installs the matching `.deb` or `.rpm` from the **latest** GitHub release.
 5. Offers to launch the setup wizard (`dictee-setup`) if a graphical session is available.
 
 ### Installer options

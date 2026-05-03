@@ -299,9 +299,9 @@ kpackagetool6 -t Plasma/Applet -l | grep dictee
 
 **Symptôme :** Clic sur plasmoid → popup s'ouvre → clic sur un bouton → popup devrait se fermer mais reste.
 
-**Cause :** Bug connu avant v1.3-rc1 (commit `130ab95`).
+**Cause :** Bug connu avant v1.3.0 (commit `130ab95`).
 
-**Fix :** Upgrade vers v1.3.0-rc1 ou plus récent.
+**Fix :** Upgrade vers v1.3.0 ou plus récent.
 
 ---
 

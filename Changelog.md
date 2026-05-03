@@ -7,23 +7,44 @@ This page mirrors the [GitHub release notes](https://github.com/rcspam/dictee/re
 For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always use the [Releases page](https://github.com/rcspam/dictee/releases). For upcoming versions, see the [Roadmap v1.4+](#roadmap-v14) section at the bottom.
 
 ## Table of Contents
-- [v1.3.0 (current)](#v130-current)
-  - [v1.3.0-rc1 (2026-04-20)](#v130-rc1)
-  - [v1.3.0-beta5 (2026-04-19)](#v130-beta5)
-  - [v1.3.0-beta1 → beta4](#v130-betas)
+- [v1.3.0 (stable)](#v130-stable)
+  - [Pre-release history](#pre-release-history)
 - [v1.2.0](#v120)
 - [v1.1.0](#v110)
 - [v1.0.0](#v100)
-- [Roadmap v1.3 final](#roadmap-v13-final)
 - [Roadmap v1.4+](#roadmap-v14)
 
 ---
 
-## v1.3.0 (current)
+## v1.3.0 (stable)
 
-Major release focused on **UX polish**, **multi-user safety**, **post-processing refinements**, and **diarization pipeline**. Total: 30+ commits over ~6 weeks.
+Released **2026-05-03**. Cumulative since v1.2.0 — 629 commits, 9 months of development.
 
-### v1.3.0-rc1
+🔗 [Release page](https://github.com/rcspam/dictee/releases/tag/v1.3.0) · 9 assets (CPU + CUDA `.deb` / `.rpm`, plasmoid `.deb` / `.rpm` / `.plasmoid`, universal `.tar.gz`, source tarball).
+
+Highlights (full notes on the release page):
+- **Canary-1B v2** ASR backend (NVIDIA AED, 7 languages, 12 native translation pairs ↔ EN)
+- **Pipeline chunked** for long-file diarization (no more 10-15 min cap on 8 GB VRAM)
+- **LLM analysis** pipeline on diarized transcripts: 6 built-in profiles × 14 provider presets (Ollama / OpenAI / Claude / Gemini / Mistral / DeepSeek / Perplexity / Groq / Cerebras / OpenRouter / etc.)
+- **`dictee-transcribe`** — new dedicated window for file transcription (audio player synced with timeline, multi-tab exports, LLM/Translate per-tab)
+- **5 translation backends** (Canary, LibreTranslate, Ollama, Google, Bing) + refonte of the per-file Translate pad
+- **6 i18n languages** complete (FR / DE / ES / IT / PT / UK)
+- **Portable CUDA libs** via pip venv at postinst (no system NVIDIA repo required)
+
+### Pre-release history
+
+The v1.3 cycle went through 5 betas + 3 release candidates between 2026-04-15 and 2026-05-02. Each is preserved on GitHub for traceability:
+
+- [v1.3.0-rc3](https://github.com/rcspam/dictee/releases/tag/v1.3.0-rc3) (2026-05-02) — LLM diarization analysis + chunked long-files + UI polish
+- [v1.3.0-rc2](https://github.com/rcspam/dictee/releases/tag/v1.3.0-rc2)
+- [v1.3.0-rc1](https://github.com/rcspam/dictee/releases/tag/v1.3.0-rc1) (2026-04-20)
+- v1.3.0-beta1 → beta5 (2026-04-15 → 2026-04-19)
+
+#### v1.3.0-rc1 — original notes
+
+Released **2026-04-20**. First release candidate. Contains 3 last-minute fixes found during the VM test round.
+
+🔗 [Release page](https://github.com/rcspam/dictee/releases/tag/v1.3.0-rc1) · 8 assets (CPU + CUDA `.deb`/`.rpm` + plasmoid + tarballs).
 
 Released **2026-04-20**. First release candidate. Contains 3 last-minute fixes found during the VM test round.
 
@@ -127,19 +148,6 @@ Released **2025-05**. Initial public release.
 - Basic post-processing (rules, dictionary)
 - Keyboard shortcuts (KDE + GNOME)
 - `.deb` packaging only
-
----
-
-## Roadmap v1.3 final
-
-Target: 2026-05. Should land before a stable v1.3.0 is tagged.
-
-- **Auto-chunking pipeline** for long files + diarization
-  - Binary `transcribe-diarize-batch` compiled in RC1, not yet wired into UI
-  - Prototype validated: 54-min keynote in 122 s, 94% speaker labeling accuracy
-- **Unit tests for `_is_dark_theme()`** — extract `dictee_theme_detect.py` with isolated logic, add 4+ mock tests (KDE-dark, KDE-light, KDE-empty-ColorScheme, GNOME-*, headless)
-- **Auto-restart `dictee-setup` after install** — `pkill -HUP dictee-setup` in postinst, or intra-app "Update available, restart" detected via `mtime(/usr/bin/dictee-setup) > start_time`
-- **Rules tab regression tests** — re-verify `50366af` + `49b7540` fixes are visually correct
 
 ---
 
