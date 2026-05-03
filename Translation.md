@@ -11,6 +11,7 @@ Choosing a translation backend is a trade-off between **privacy** (offline vs cl
 </p>
 
 ## Table of Contents
+- [Translating an audio file (dictee-transcribe)](#translating-an-audio-file-dictee-transcribe)
 - [Backend comparison](#backend-comparison)
 - [Privacy matrix](#privacy-matrix)
 - [Canary-1B built-in](#canary-1b-built-in)
@@ -22,6 +23,46 @@ Choosing a translation backend is a trade-off between **privacy** (offline vs cl
 - [Source & target language selection](#source--target-language-selection)
 - [Continuation + translate edge case](#continuation--translate)
 - [Always-ephemeral translate mode](#always-ephemeral)
+
+---
+
+## Translating an audio file (dictee-transcribe)
+
+When you transcribe a file (`.wav`, `.mp3`, `.m4a`…) through the **dictee-transcribe** window, an orange **Translate pad** appears on the right, below the violet Transcribe pad. It is fully independent from the live dictation flow (shortcut → paste into the active app) — each pad stores its own choices in QSettings and **never writes to `dictee.conf`**, so your dictation shortcut keeps its own configuration.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/transcribe-translate-window.png" alt="dictee-transcribe window with the orange Translate pad visible on the right" width="900">
+</p>
+
+### The Translate pad
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/transcribe-translate-pad.png" alt="Translate pad: Auto-translate, Backend, Translate to, Backend settings, Translate button" width="900">
+</p>
+
+Four controls, left to right:
+
+- **Auto-translate the transcription** *(toggle)* — when on, translation kicks off automatically as soon as a transcription finishes (handy when you're batching several files into the same target language).
+- **Backend** *(combo)* — four choices:
+  - **Google (cloud)** — `trans` tool (translate-shell), 130+ languages, fast, **text sent to Google**;
+  - **Bing (cloud)** — same tool, 100+ languages, automatic fallback when Google rate-limits, **text sent to Microsoft**;
+  - **Ollama** — local LLM (typically `translategemma:4b`), 55 languages, excellent quality, fully offline;
+  - **LibreTranslate** — self-hosted local service, 30+ languages, fully offline.
+  The `(cloud)` tag is spelled out for the first two — useful when transcribing sensitive data: you see at a glance whether the text leaves the machine.
+- **Translate to** *(combo)* — **40 languages** by default (English, French, German, Spanish, Italian, Portuguese, Dutch, Polish, Russian, Ukrainian, Japanese, Korean, Chinese, Arabic, Hebrew, Hindi, etc.). The list **filters dynamically** when you pick LibreTranslate: only the languages actually loaded in your LT container (`LT_LOAD_ONLY=…`) remain selectable.
+- **Backend settings…** *(button)* — shortcut to the chosen backend's configuration page in `dictee-setup` (to pull a missing Ollama model or tweak the LT URL).
+
+On the right, the large **orange Translate button** runs the translation on the active tab. No source-language combo: dictee auto-detects the transcribed text's language (`_detect_language()`), regardless of the audio's language.
+
+### Result in a separate tab
+
+The translation lands in a **new tab** `Translation: <lang-code>` next to the transcription. **The original tab is never modified** — so you can translate the same transcription into several languages, each in its own tab, and use **Export…** to save any of them independently.
+
+If the active source for the translation is a tab that was *already* translated, dictee always falls back to the **original tab** (the raw transcription) as the source — no EN→FR→DE cascading that would degrade quality.
+
+### Per-file persistence vs dictation
+
+The pad's Backend / Translate to choices persist in **QSettings** (`~/.config/dictee/transcribe.conf` on the Qt side) under `translate/backend` and `translate/target_lang`. They apply **only to the dictee-transcribe window**. The dictation shortcut (`dictee --translate`) is still driven by `DICTEE_TRANSLATE_BACKEND` / `DICTEE_LANG_TARGET` in `dictee.conf` — see [Source & target language selection](#source--target-language-selection) further down.
 
 ---
 

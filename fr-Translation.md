@@ -11,6 +11,7 @@ Choisir un backend de traduction est un compromis entre **confidentialité** (of
 </p>
 
 ## Table des matières
+- [Traduire un fichier audio (dictee-transcribe)](#traduire-un-fichier-audio-dictee-transcribe)
 - [Comparatif des backends](#comparatif-des-backends)
 - [Matrice de confidentialité](#matrice-de-confidentialité)
 - [Canary-1B intégré](#canary-1b-intégré)
@@ -22,6 +23,46 @@ Choisir un backend de traduction est un compromis entre **confidentialité** (of
 - [Sélection langue source & cible](#sélection-langue-source--cible)
 - [Continuation + traduction](#continuation--traduction)
 - [Mode éphémère permanent](#mode-éphémère-permanent)
+
+---
+
+## Traduire un fichier audio (dictee-transcribe)
+
+Quand tu transcris un fichier (`.wav`, `.mp3`, `.m4a`…) via la fenêtre **dictee-transcribe**, un **pad Translate** orange apparaît à droite, sous le pad violet Transcribe. Il est totalement indépendant du flow dictation live (raccourci → coller dans l'app actif) — chaque pad mémorise ses propres choix dans QSettings et **n'écrit pas dans `dictee.conf`**, ce qui garantit que ton raccourci de dictée garde sa configuration.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/transcribe-translate-window.png" alt="Fenêtre dictee-transcribe avec le pad Translate orange visible à droite" width="900">
+</p>
+
+### Le pad Translate
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/transcribe-translate-pad.png" alt="Pad Translate : Auto-translate, Backend, Translate to, Backend settings, bouton Translate" width="900">
+</p>
+
+Quatre contrôles, gauche vers droite :
+
+- **Auto-translate the transcription** *(toggle)* — si activé, la traduction se déclenche automatiquement dès qu'une transcription se termine (utile si tu enchaînes plusieurs fichiers à traduire dans la même langue).
+- **Backend** *(combo)* — quatre choix :
+  - **Google (cloud)** — outil `trans` (translate-shell), 130+ langues, rapide, **texte envoyé à Google** ;
+  - **Bing (cloud)** — même outil, 100+ langues, fallback automatique si Google rate-limite, **texte envoyé à Microsoft** ;
+  - **Ollama** — LLM local (typiquement `translategemma:4b`), 55 langues, qualité excellente, 100 % offline ;
+  - **LibreTranslate** — service auto-hébergé local, 30+ langues, 100 % offline.
+  Le tag `(cloud)` est explicite pour les deux premiers — pratique si tu transcris des données sensibles et veux savoir d'un coup d'œil si le texte sort de la machine.
+- **Translate to** *(combo)* — **40 langues** par défaut (anglais, français, allemand, espagnol, italien, portugais, néerlandais, polonais, russe, ukrainien, japonais, coréen, chinois, arabe, hébreu, hindi, etc.). La liste **se filtre dynamiquement** quand tu choisis LibreTranslate : seules les langues réellement chargées dans ton conteneur LT (`LT_LOAD_ONLY=…`) restent sélectionnables.
+- **Backend settings…** *(bouton)* — raccourci vers la page de configuration du backend choisi dans `dictee-setup` (utile pour pull un modèle Ollama manquant ou ajuster l'URL LT).
+
+À droite, le **gros bouton orange Translate** lance la traduction du tab actif. Pas besoin de combo « langue source » : dictée détecte automatiquement la langue du texte transcrit (`_detect_language()`), peu importe la langue de l'audio.
+
+### Résultat dans un onglet séparé
+
+La traduction tombe dans un **nouvel onglet** `Translation: <code-langue>` à côté de la transcription. **L'onglet original n'est jamais modifié** — tu peux donc traduire vers plusieurs langues différentes en gardant chaque résultat dans son propre tab, et utiliser **Export…** pour sauver l'un ou l'autre indépendamment.
+
+Si la source pour la traduction est un onglet déjà traduit, dictée prend systématiquement le **tab original** (la transcription brute) comme source — pas de cascade EN→FR→DE qui dégraderait la qualité.
+
+### Persistence per-file vs dictation
+
+Les choix Backend / Translate to du pad sont persistés en **QSettings** (`~/.config/dictee/transcribe.conf` côté Qt) sous les clés `translate/backend` et `translate/target_lang`. Ils ne s'appliquent **qu'à la fenêtre dictee-transcribe**. Le raccourci dictation (`dictee --translate`) reste piloté par `DICTEE_TRANSLATE_BACKEND` / `DICTEE_LANG_TARGET` dans `dictee.conf` — voir [Sélection langue source & cible](#sélection-langue-source--cible) plus bas.
 
 ---
 
