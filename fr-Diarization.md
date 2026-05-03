@@ -42,6 +42,10 @@ Pendant le travail, le **titre de l'onglet anime un spinner braille** (`⠋⠙�
 
 Une fois terminé, tu vois les locuteurs étiquetés à côté de chaque tour de parole, avec une **couleur dédiée par locuteur** (rouge, bleu, vert, orange) qu'on retrouve aussi sur la timeline du lecteur audio :
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-timeline_1.3.png" alt="Timeline diarisée : bandes colorées par locuteur + triangle rouge de position" width="960">
+</p>
+
 - Les **bandes colorées** sur la timeline montrent quel locuteur parle quand
 - Le **triangle rouge** au-dessus de la timeline indique la position de lecture
 - Clique sur les **boutons ◀ / ▶** à côté du lecteur pour sauter au segment précédent / suivant
@@ -51,6 +55,10 @@ Une fois terminé, tu vois les locuteurs étiquetés à côté de chaque tour de
 ## Renommer les locuteurs
 
 Juste après la diarisation, un accordéon **« Renommer les locuteurs »** apparaît, replié, sous les sections Transcribe / Translate. Ouvre-le, tape un vrai nom à côté de chaque pastille de couleur (`Speaker 0 → Alice`) et clique sur **Apply** : *toutes* les vues (texte, timeline, exports) et *toutes* les futures [analyses LLM](fr-LLM-Diarization) utiliseront les noms personnalisés. **Reset** revient aux labels génériques `Speaker N`.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-rename_1.3.png" alt="Accordéon Rename speakers : champs de saisie + Apply / Reset" width="960">
+</p>
 
 ## Exporter
 

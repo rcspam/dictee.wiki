@@ -42,6 +42,10 @@ While work is running, the **tab title spins a braille spinner** (`⠋⠙⠹⠸�
 
 Once finished, you'll see speakers labeled next to each turn, with a **dedicated colour per speaker** (red, blue, green, orange) that also shows on the audio player's timeline:
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-timeline_1.3.png" alt="Diarized timeline: per-speaker coloured bands + red playback triangle" width="960">
+</p>
+
 - **Coloured bands** on the timeline show who's speaking when
 - The **red triangle** above the timeline indicates the playback position
 - Click the **◀ / ▶** buttons next to the player to jump to the previous / next segment
@@ -51,6 +55,10 @@ Once finished, you'll see speakers labeled next to each turn, with a **dedicated
 ## Rename speakers
 
 Right after a diarization completes, a **"Rename speakers" accordion** shows, collapsed, below the Transcribe / Translate sections. Open it, type a real name next to each colour swatch (`Speaker 0 → Alice`) and click **Apply**: *every* view (text, timeline, exports) and *every* later [LLM analysis](LLM-Diarization) will use the custom names. **Reset** falls back to the generic `Speaker N` labels.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-rename_1.3.png" alt="Rename speakers accordion: name fields + Apply / Reset" width="960">
+</p>
 
 ## Export
 
