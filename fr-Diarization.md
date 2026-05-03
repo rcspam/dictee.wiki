@@ -68,6 +68,10 @@ Une fois terminé, tu vois les locuteurs étiquetés à côté de chaque tour de
 
 Trois toggles, juste sous l'en-tête de l'accordéon « Renommer les locuteurs », te permettent de **lier la lecture audio au texte affiché** dans les deux sens. Tous les trois sont mémorisés entre les sessions.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-sync_1.3.png" alt="Toggles de synchronisation audio/texte sous l'accordéon Rename speakers" width="960">
+</p>
+
 | Toggle | Ce qu'il fait | Quand l'activer |
 |---|---|---|
 | **Suivre la lecture dans le texte** | Le curseur de texte se déplace en temps réel pendant que l'audio joue. Tu vois exactement *où* tu es à mesure que ça parle. | Pour relire à voix lente : tu écoutes, ton œil suit. |

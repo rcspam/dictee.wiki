@@ -68,6 +68,10 @@ Once finished, you'll see speakers labeled next to each turn, with a **dedicated
 
 Three toggles, just under the "Rename speakers" accordion header, **link audio playback to the displayed text** both ways. All three are remembered across sessions.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-sync_1.3.png" alt="Audio/text sync toggles below the Rename speakers accordion" width="960">
+</p>
+
 | Toggle | What it does | When to enable |
 |---|---|---|
 | **Follow playback in text** | The text cursor moves in real time while the audio plays. You see exactly *where* you are as it speaks. | For slow re-reading: you listen, your eyes follow. |
