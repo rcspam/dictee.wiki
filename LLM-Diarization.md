@@ -46,6 +46,22 @@ Select a provider and click **Edit…** or **Delete**. Built-ins can be edited t
 
 Don't forget **Save & Close** — Cancel discards your edits.
 
+### Context window — where it lives per backend
+
+Diarized transcripts grow with audio length: ~10–15 k tokens for 30 min, more for longer files. If the model's context window is too small, it only sees the **first few minutes** and the analysis silently drifts (Gemma 4B was capped at 2048 tokens by default — the rest of the audio was just dropped).
+
+Where to set the context window depends on the backend:
+
+| Backend | How to raise the context window |
+|---|---|
+| **Ollama** (local + Cloud) | The **Context window** field in dictee's Edit Provider dialog. Default 16384, raise to 32768+ for very long transcripts (≥ 1 h). |
+| **LM Studio** | At model load, in LM Studio's UI: **Server → My Models → ⚙ → Context Length**. Set ≥ 16384. |
+| **Jan** | At model load: model card → **Settings → Context Length**. Set ≥ 16384. |
+| **vLLM** | Server boot flag: `--max-model-len 16384` (or higher). |
+| **OpenAI / Groq / Anthropic / Gemini** | Fixed by the model: gpt-4o = 128 k, Claude = 200 k, Llama-Groq = 8 k–32 k. The dictee field is hidden for these backends — nothing to set client-side. |
+
+The **Context window** field in the Edit Provider dialog is shown **only for Ollama** because it's the only backend whose API exposes a per-call `num_ctx` option. For everything else, the limit is fixed at server boot or by the model's own architecture.
+
 ## Manage profiles
 
 Profiles bundle a **prompt** + **mode** + **default provider/model**. Three are shipped:

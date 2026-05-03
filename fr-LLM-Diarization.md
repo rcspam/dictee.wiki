@@ -46,6 +46,22 @@ Sélectionne un provider et clique sur **Edit…** ou **Delete**. Les built-ins 
 
 N'oublie pas **Save & Close** — Cancel jette les modifications.
 
+### Fenêtre de contexte — où la régler selon le backend
+
+Les transcriptions diarisées grossissent avec la durée audio : ~10–15 k tokens pour 30 min, plus pour des fichiers longs. Si la fenêtre de contexte du modèle est trop petite, il ne voit que les **premières minutes** et l'analyse part en silence dans le décor (Gemma 4B est plafonné à 2048 tokens par défaut — le reste de l'audio est simplement ignoré).
+
+Où régler la fenêtre de contexte selon le backend :
+
+| Backend | Comment augmenter la fenêtre |
+|---|---|
+| **Ollama** (local + Cloud) | Champ **Context window** dans le dialog Edit Provider de dictee. Défaut 16384, à pousser à 32768+ pour des transcripts > 1 h. |
+| **LM Studio** | Au chargement du modèle, dans l'UI LM Studio : **Server → My Models → ⚙ → Context Length**. Mettre ≥ 16384. |
+| **Jan** | Au chargement du modèle : carte du modèle → **Settings → Context Length**. Mettre ≥ 16384. |
+| **vLLM** | Flag de boot du serveur : `--max-model-len 16384` (ou plus). |
+| **OpenAI / Groq / Anthropic / Gemini** | Fixé par le modèle : gpt-4o = 128 k, Claude = 200 k, Llama-Groq = 8 k–32 k. Le champ dans dictee est masqué pour ces backends — rien à régler côté client. |
+
+Le champ **Context window** dans le dialog Edit Provider n'apparaît que **pour Ollama**, car c'est le seul backend dont l'API expose un paramètre `num_ctx` par appel. Pour les autres, la limite est fixée au boot du serveur ou par l'architecture du modèle elle-même.
+
 ## Gérer les profils
 
 Un profil bundle un **prompt** + **mode** + **provider/modèle par défaut**. Trois sont fournis :
