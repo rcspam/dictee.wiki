@@ -52,7 +52,7 @@ CLI equivalent: `dictee --meeting`.
 >
 > If the result isn't great, change the slider and **re-run** — a new tab is created for each attempt (title shows the value, e.g. `#2 Diarize 70%`), so you can compare side by side.
 
-While work is running, the **tab title spins a braille spinner** (`⠋⠙⠹⠸…`) — you're free to switch tabs or windows, dictee will hand control back when it's done. Changed your mind? **Close the running tab**: diarization aborts cleanly and releases the GPU.
+While work is running (with a spinner turning in the tab title) you're free to switch tabs or windows — dictee will hand control back when it's done. Changed your mind? **Close the running tab**: diarization aborts cleanly and releases the GPU.
 
 Once finished, you'll see speakers labeled next to each turn, with a **dedicated colour per speaker** (red, blue, green, orange) that also shows on the audio player's timeline:
 

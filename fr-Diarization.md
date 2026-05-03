@@ -52,7 +52,7 @@ En mode Meeting, la popup reste épinglée et le post-traitement / la traduction
 >
 > Si le résultat ne te plaît pas, change le slider et **relance** — un nouvel onglet est créé pour chaque essai (le titre indique la valeur, ex. `#2 Diarize 70%`), tu peux comparer côte à côte.
 
-Pendant le travail, le **titre de l'onglet anime un spinner braille** (`⠋⠙⠹⠸…`) — tu peux ouvrir d'autres onglets ou changer de fenêtre, dictée te rendra la main toute seule. Si tu changes d'avis, **ferme l'onglet en cours** : la diarisation s'annule proprement et libère la GPU.
+Pendant le travail (avec un spinner qui tourne dans le titre de l'onglet), tu peux ouvrir d'autres onglets ou changer de fenêtre — dictée te rendra la main toute seule. Si tu changes d'avis, **ferme l'onglet en cours** : la diarisation s'annule proprement et libère la GPU.
 
 Une fois terminé, tu vois les locuteurs étiquetés à côté de chaque tour de parole, avec une **couleur dédiée par locuteur** (rouge, bleu, vert, orange) qu'on retrouve aussi sur la timeline du lecteur audio :
 
