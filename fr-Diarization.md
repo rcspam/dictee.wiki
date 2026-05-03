@@ -48,7 +48,7 @@ Une fois terminé, tu vois les locuteurs étiquetés à côté de chaque tour de
 
 - Les **bandes colorées** sur la timeline montrent quel locuteur parle quand
 - Le **triangle rouge** au-dessus de la timeline indique la position de lecture
-- Clique sur les **boutons ◀ / ▶** à côté du lecteur pour sauter au segment précédent / suivant
+- Clique sur les **boutons ⏮ / ⏭** (double flèche avec barre) à côté du lecteur pour sauter au segment précédent / suivant — pratique pour rejouer juste un tour de parole
 
 > 💡 **Durée audio** : aucune limite. Les fichiers longs (1 h, 2 h, davantage) sont **découpés automatiquement** en interne. Tu vois la progression chunk par chunk dans le statut.
 

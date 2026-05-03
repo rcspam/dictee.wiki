@@ -48,7 +48,7 @@ Once finished, you'll see speakers labeled next to each turn, with a **dedicated
 
 - **Coloured bands** on the timeline show who's speaking when
 - The **red triangle** above the timeline indicates the playback position
-- Click the **◀ / ▶** buttons next to the player to jump to the previous / next segment
+- Click the **⏮ / ⏭** buttons (double-arrow with bar) next to the player to jump to the previous / next segment — handy to replay a single turn
 
 > 💡 **Audio length**: no limit. Long files (1 h, 2 h, more) are **chunked automatically** behind the scenes. You see chunk-by-chunk progress in the status line.
 
