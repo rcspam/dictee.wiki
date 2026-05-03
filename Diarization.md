@@ -40,6 +40,8 @@ CLI equivalent: `dictee --meeting`.
 
 > **💡 Understanding the Threshold slider**
 >
+> <p align="center"><img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-threshold_1.3.png" alt="Threshold slider at 50%" width="313"></p>
+>
 > The threshold controls two internal probabilities:
 > - **`onset`** — how *confident* the model must be that a speaker is **starting** to talk before marking a new boundary.
 > - **`offset`** — how confident it must be that they're **stopping**.

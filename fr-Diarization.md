@@ -40,6 +40,8 @@ En mode Meeting, la popup reste épinglée et le post-traitement / la traduction
 
 > **💡 Comprendre le slider Seuil**
 >
+> <p align="center"><img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-threshold_1.3.png" alt="Slider Threshold à 50%" width="313"></p>
+>
 > Le seuil contrôle deux probabilités internes :
 > - **`onset`** — à quel point le modèle doit être *certain* qu'un locuteur **commence** à parler avant de marquer une nouvelle frontière.
 > - **`offset`** — à quel point il doit être certain qu'il **s'arrête**.
