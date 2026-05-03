@@ -173,7 +173,7 @@ On any LLM tab, click **Export…** to save as **Markdown** (`.md`) or **PDF** w
 ## Tips & limits
 
 - **Output language** is forced to `DICTEE_LANG_SOURCE` (your native language). If your transcripts are in English but you want a French summary, that just works.
-- **Local LLM (Ollama Gemma 3 4B)** uses ~3 GB VRAM. On an 8 GB GPU, run **diarization first, then LLM** — Parakeet releases its VRAM before the LLM call.
+- **Local LLM + diarization on the same GPU**: run **diarization first, then LLM** — the diarization/transcription pipeline releases its VRAM before the LLM call, so they don't compete for memory.
 - **Groq / Cloudflare-fronted endpoints**: dictee sends `User-Agent: dictee/1.3 …` so requests don't 403.
 
 ## What's next

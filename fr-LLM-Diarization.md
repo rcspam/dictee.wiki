@@ -173,7 +173,7 @@ Sur n'importe quel onglet LLM, clique sur **Export…** pour sauver en **Markdow
 ## Conseils & limites
 
 - **La langue de sortie** est forcée sur `DICTEE_LANG_SOURCE` (ta langue native). Si tu transcris du contenu anglais mais veux une synthèse française, ça marche tel quel.
-- **LLM local (Ollama Gemma 3 4B)** consomme ~3 GB VRAM. Sur une GPU 8 GB, lance **la diarisation d'abord, puis le LLM** — Parakeet libère sa VRAM avant l'appel LLM.
+- **LLM local + diarisation sur la même GPU** : lance **la diarisation d'abord, puis le LLM** — le pipeline diarisation/transcription libère sa VRAM avant l'appel LLM, ils ne se disputent donc pas la mémoire.
 - **Endpoints derrière Groq / Cloudflare** : dictée envoie `User-Agent: dictee/1.3 …` pour éviter les 403.
 
 ## Et après
