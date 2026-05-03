@@ -110,12 +110,38 @@ Les noms personnalisés via l'accordéon de renommage sont propagés à tous les
 
 ## Aller plus loin avec un LLM
 
-Une fois la diarisation prête, le bouton **LLM analysis…** ouvre un dialog où tu choisis :
+Une fois la diarisation prête (ou la transcription brute si tu n'as pas coché Diarisation), le bouton **LLM analysis…** s'active sous l'onglet actif. Clique dessus pour ouvrir le dialog :
 
-- **un profil** : Synthèse / Chapitrage / Correction ASR (built-ins) ou un de tes profils personnalisés ;
-- **un backend** : Ollama (local), OpenAI, Anthropic, Groq, Gemini, LM Studio, Jan, vLLM (presets prêts à l'emploi).
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/llm-analysis.png" alt="Dialog LLM analysis : choix du profil, du provider et du modèle" width="720">
+</p>
 
-Le résultat tombe dans un nouvel onglet `LLM: <profil>` à côté de la transcription, dans **ta langue native** (peu importe la langue du fichier audio). Détails complets sur la page [Analyse LLM de la diarisation](fr-LLM-Diarization).
+Tu y choisis trois choses :
+
+- **Profile** — Synthèse / compte-rendu, Chapitrage, Correction ASR contextuelle (built-ins) ou un de tes profils. La liste est filtrée selon le tab : un onglet diarisé ne propose que les profils diarisés ; un onglet brut, que les profils plain text. Édite tes profils via *dictee-setup → LLM Diarization → Manage profiles…*
+- **Provider** — le serveur LLM à interroger (Ollama, OpenAI, Claude, Gemini, Mistral, DeepSeek, Cerebras, OpenRouter, LM Studio, Jan, vLLM…). Configurés via *Manage providers…*
+- **Model** — pré-rempli avec le `default_model` du profil ; tu peux le surcharger pour ce run uniquement (ex. tester `gpt-oss:120b-cloud` à la place de `gemma3:4b`).
+
+Le résultat tombe dans un **nouvel onglet** `LLM: <profil> · <model>` à côté de la transcription, **en streaming** (tu vois le texte apparaître au fur et à mesure). Le tab original n'est jamais modifié. La sortie est dans **ta langue native** (`DICTEE_LANG_SOURCE`), peu importe la langue de l'audio.
+
+> **Annuler en cours de génération** : ferme simplement l'onglet `LLM: …` — la requête HTTP est abortée immédiatement (utile pour libérer la VRAM ou stopper un Ollama qui réfléchit trop longtemps).
+
+### Exporter le résultat LLM
+
+Sur un onglet LLM, le bouton **Export…** ouvre un dialog dédié (différent de l'export texte/SRT/JSON de la transcription) :
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/export-llm.png" alt="Dialog d'export LLM : Markdown ou PDF" width="520">
+</p>
+
+Deux formats :
+
+- **Markdown** (`.md`) — le LLM produit déjà du Markdown, le fichier est écrit tel quel (idéal pour Obsidian, Joplin, Logseq, GitHub…) ;
+- **PDF** (`.pdf`) — rendu via Qt à partir du Markdown : titres, listes, gras, tableaux propres pour partager ou archiver.
+
+Tu peux cocher les deux pour générer les deux fichiers en un clic. Nom de fichier et dossier éditables.
+
+Détails complets (édition des prompts, options par profil, tableau context-window par backend, désactivation du thinking) sur la page [Analyse LLM de la diarisation](fr-LLM-Diarization).
 
 ## Limites pratiques
 

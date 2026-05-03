@@ -110,12 +110,38 @@ Custom names from the rename accordion propagate to every export format.
 
 ## Going further with an LLM
 
-Once the diarization is ready, the **LLM analysis…** button opens a dialog where you pick:
+Once the diarization is ready (or the raw transcription if you didn't tick Diarize), the **LLM analysis…** button activates under the current tab. Click it to open the dialog:
 
-- **a profile**: Synthèse / Chapitrage / Correction ASR (built-ins) or one of your custom profiles;
-- **a backend**: Ollama (local), OpenAI, Anthropic, Groq, Gemini, LM Studio, Jan, vLLM (ready-made presets).
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/llm-analysis.png" alt="LLM analysis dialog: profile, provider and model selection" width="720">
+</p>
 
-The result lands in a new `LLM: <profile>` tab next to the transcription, in **your native language** (regardless of the audio's language). Full details on the [LLM Diarization analysis](LLM-Diarization) page.
+You pick three things:
+
+- **Profile** — Summary / report, Chapters, Contextual ASR correction (built-ins) or one of your custom profiles. The list is filtered by tab type: a diarized tab only shows diarized profiles; a plain tab only shows plain-text ones. Edit profiles via *dictee-setup → LLM Diarization → Manage profiles…*
+- **Provider** — the LLM endpoint to call (Ollama, OpenAI, Claude, Gemini, Mistral, DeepSeek, Cerebras, OpenRouter, LM Studio, Jan, vLLM…). Configured via *Manage providers…*
+- **Model** — pre-filled with the profile's `default_model`; you can override it for this run only (e.g. try `gpt-oss:120b-cloud` instead of `gemma3:4b`).
+
+The result lands in a **new tab** `LLM: <profile> · <model>` next to the transcription, **streamed live** (you see text appear as it generates). The original tab is never modified. Output is in **your native language** (`DICTEE_LANG_SOURCE`), regardless of the audio's language.
+
+> **Cancel mid-generation**: just close the `LLM: …` tab — the HTTP request is aborted immediately (handy to free VRAM or stop an Ollama model that's reasoning forever).
+
+### Export the LLM result
+
+On an LLM tab, the **Export…** button opens a dedicated dialog (different from the text/SRT/JSON export of the transcription):
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/export-llm.png" alt="LLM export dialog: Markdown or PDF" width="520">
+</p>
+
+Two formats:
+
+- **Markdown** (`.md`) — the LLM already produces Markdown, the file is written as-is (great for Obsidian, Joplin, Logseq, GitHub…);
+- **PDF** (`.pdf`) — rendered via Qt from the Markdown: clean headings, lists, bold, tables for sharing or archiving.
+
+You can tick both to generate both files in one click. Filename and directory are editable.
+
+Full details (prompt editing, per-profile options, context-window table per backend, disable thinking) on the [LLM Diarization analysis](LLM-Diarization) page.
 
 ## Practical limits
 
