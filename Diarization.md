@@ -35,8 +35,22 @@ CLI equivalent: `dictee --meeting`.
 
 1. Open `dictee-transcribe` (*File → Open*, or **drag-and-drop** an audio file onto the window).
 2. Tick **Diarization (speaker identification)**.
-3. *(Optional)* tweak the **Threshold** slider — lower = more sensitive (may split one person into two), higher = stricter (may merge two close-sounding people).
+3. *(Optional)* tweak the **Threshold** slider — see the box below to understand it.
 4. Click the big **violet "Transcribe"** button on the right.
+
+> **💡 Understanding the Threshold slider**
+>
+> The threshold controls two internal probabilities:
+> - **`onset`** — how *confident* the model must be that a speaker is **starting** to talk before marking a new boundary.
+> - **`offset`** — how confident it must be that they're **stopping**.
+>
+> | Position | Behaviour | When to use |
+> |---|---|---|
+> | **Low** (0-40 %) | Looser thresholds → the model switches speakers easily. **More transitions** detected. | Audio with rapid back-and-forth, lively dialogue, very distinct voices. Trade-off: a single person can sometimes get split in two if their voice shifts slightly. |
+> | **50 %** (default) | *CallHome* preset — balanced, calibrated on phone conversations. | **Most cases.** Normal meetings, podcasts, interviews. |
+> | **High** (60-100 %) | Stricter thresholds → the model only switches when very confident. **Fewer transitions**. | Noisy audio, similar voices (siblings, colleagues of the same age), or when you see several "Speaker N"s that are really one person. Inverse risk: two close-sounding people may get merged. |
+>
+> If the result isn't great, change the slider and **re-run** — a new tab is created for each attempt (title shows the value, e.g. `#2 Diarize 70%`), so you can compare side by side.
 
 While work is running, the **tab title spins a braille spinner** (`⠋⠙⠹⠸…`) — you're free to switch tabs or windows, dictee will hand control back when it's done. Changed your mind? **Close the running tab**: diarization aborts cleanly and releases the GPU.
 

@@ -35,8 +35,22 @@ En mode Meeting, la popup reste épinglée et le post-traitement / la traduction
 
 1. Ouvre `dictee-transcribe` (menu *Fichier → Ouvrir*, ou **glisse-dépose** un audio sur la fenêtre).
 2. Coche **Diarisation (identification des locuteurs)**.
-3. *(Optionnel)* ajuste le slider **Seuil** : bas = plus sensible (peut découper une personne en deux), haut = plus strict (peut fusionner deux personnes proches).
+3. *(Optionnel)* ajuste le slider **Seuil** — voir l'encart ci-dessous pour comprendre.
 4. Clique sur le gros bouton **violet « Transcrire »** à droite.
+
+> **💡 Comprendre le slider Seuil**
+>
+> Le seuil contrôle deux probabilités internes :
+> - **`onset`** — à quel point le modèle doit être *certain* qu'un locuteur **commence** à parler avant de marquer une nouvelle frontière.
+> - **`offset`** — à quel point il doit être certain qu'il **s'arrête**.
+>
+> | Position | Comportement | Quand l'utiliser |
+> |---|---|---|
+> | **Bas** (0-40 %) | Seuils plus permissifs → le modèle change de locuteur facilement. **Plus de transitions** détectées. | Audio avec beaucoup de tours rapides, dialogues vifs, voix très distinctes. Au prix : une seule personne peut parfois être découpée en deux locuteurs si sa voix change un peu. |
+> | **50 %** (défaut) | Preset *CallHome* — équilibré, calibré sur conversations téléphoniques. | **La plupart des cas.** Réunions normales, podcasts, interviews. |
+> | **Haut** (60-100 %) | Seuils plus stricts → le modèle ne change de locuteur que s'il est très sûr. **Moins de transitions**. | Audio bruité, voix similaires (frères, collègues du même âge), ou si tu vois trop de Speaker N qui sont en réalité une seule personne. Risque inverse : deux personnes proches peuvent être fusionnées. |
+>
+> Si le résultat ne te plaît pas, change le slider et **relance** — un nouvel onglet est créé pour chaque essai (le titre indique la valeur, ex. `#2 Diarize 70%`), tu peux comparer côte à côte.
 
 Pendant le travail, le **titre de l'onglet anime un spinner braille** (`⠋⠙⠹⠸…`) — tu peux ouvrir d'autres onglets ou changer de fenêtre, dictée te rendra la main toute seule. Si tu changes d'avis, **ferme l'onglet en cours** : la diarisation s'annule proprement et libère la GPU.
 
