@@ -100,10 +100,10 @@ The **Export…** button (bottom of the window) offers:
 - **SRT** (`.srt`) — subtitles with timestamps, ready for your video;
 - **JSON** (`.json`) — full segment list with `start`, `end`, `speaker`, `text` (great for scripts).
 
-You can also tick several tabs in the same window — for example the raw transcription **and** the LLM summary — and export them all at once into a directory of your choice.
+The dialog exports the **currently active tab** — its name is shown at the top (`Tab: …`). Tick one or more formats, edit the filename prefix if you want, pick the output directory and click **Export**. To export another tab (raw transcription, an LLM summary, etc.), switch to it in the main window and reopen **Export…**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-export_1.3.png" alt="Export dialog: tab selection, format(s), output directory" width="520">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/export-tab.png" alt="Export dialog: active tab, format(s), filename prefix, output directory" width="520">
 </p>
 
 Custom names from the rename accordion propagate to every export format.

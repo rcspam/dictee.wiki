@@ -100,10 +100,10 @@ Le bouton **Export…** (en bas) propose :
 - **SRT** (`.srt`) — sous-titres avec timestamps, prêts pour ta vidéo ;
 - **JSON** (`.json`) — segments complets avec `start`, `end`, `speaker`, `text` (idéal pour scripts).
 
-Tu peux aussi cocher plusieurs onglets dans la même fenêtre — par exemple la transcription brute **et** la synthèse LLM — et les exporter d'un coup vers un dossier de ton choix.
+Le dialog exporte **l'onglet actif** — son nom est affiché en haut (`Tab : …`). Coche un ou plusieurs formats, modifie le préfixe de nom de fichier si tu veux, choisis le dossier de sortie et clique sur **Export**. Pour exporter un autre onglet (transcription brute, synthèse LLM, etc.), bascule dessus dans la fenêtre principale puis ré-ouvre **Export…**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-export_1.3.png" alt="Dialog Export : sélection des onglets, format(s), dossier" width="520">
+  <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/export-tab.png" alt="Dialog Export : onglet actif, format(s), préfixe de nom, dossier" width="520">
 </p>
 
 Les noms personnalisés via l'accordéon de renommage sont propagés à tous les formats d'export.
