@@ -19,7 +19,7 @@ Pour les artefacts de release bruts (`.deb`, `.rpm`, `.plasmoid`, tarballs), uti
 
 ## v1.3.1 (stable)
 
-Sortie **2026-05-04**. Release de correction qui adresse quatre bugs visibles côté utilisateur de v1.3.0, tous rencontrés le premier jour sur des configs réelles (VM Fedora fresh, machines headless sans driver NVIDIA fonctionnel, sessions transcribe + diarize en parallèle).
+Sortie **2026-05-04**. Release de correction qui adresse quatre bugs visibles côté utilisateur de v1.3.0, tous rencontrés le premier jour sur des configs réelles (VM Fedora fresh, machines headless sans driver NVIDIA fonctionnel, deux transcriptions enchaînées rapidement).
 
 🔗 [Page de release](https://github.com/rcspam/dictee/releases/tag/v1.3.1) · 9 assets (mêmes que v1.3.0).
 

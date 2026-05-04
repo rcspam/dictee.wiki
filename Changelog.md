@@ -19,7 +19,7 @@ For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always us
 
 ## v1.3.1 (stable)
 
-Released **2026-05-04**. Patch release fixing four user-visible bugs from v1.3.0, all hit on the first day on real-world setups (fresh Fedora VM, headless boxes without a working NVIDIA driver, side-by-side transcribe + diarize sessions).
+Released **2026-05-04**. Patch release fixing four user-visible bugs from v1.3.0, all hit on the first day on real-world setups (fresh Fedora VM, headless boxes without a working NVIDIA driver, two transcriptions kicked off in quick succession).
 
 🔗 [Release page](https://github.com/rcspam/dictee/releases/tag/v1.3.1) · 9 assets (same shape as v1.3.0).
 
