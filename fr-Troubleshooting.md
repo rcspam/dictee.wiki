@@ -21,14 +21,14 @@ Pour chaque problème : **symptôme** (ce que vous voyez), **cause** (pourquoi �
 
 ### Conflits de paquets entre variantes CPU et CUDA
 
-**Symptôme :** `apt install ./dictee-cuda_1.3.0_amd64.deb` échoue avec "paquet en conflit `dictee-cpu`".
+**Symptôme :** `apt install ./dictee-cuda_1.3.1_amd64.deb` échoue avec "paquet en conflit `dictee-cpu`".
 
 **Cause :** Les deux variantes sont mutuellement exclusives — toutes deux fournissent `dictee`.
 
 **Fix :**
 ```bash
 sudo apt remove dictee-cpu
-sudo apt install ./dictee-cuda_1.3.0_amd64.deb
+sudo apt install ./dictee-cuda_1.3.1_amd64.deb
 ```
 
 ### Dépendances manquantes sur vieilles distros
@@ -53,6 +53,26 @@ pip install --user 'PyQt6>=6.5'
 ---
 
 ## Problèmes GPU
+
+### Paquet CUDA sur une machine sans driver NVIDIA fonctionnel
+
+**Depuis v1.3.1.** Si vous installez `dictee-cuda` sur une machine où le driver NVIDIA est absent, cassé ou simplement non exposé (typique sur VM virtio ou conteneurs headless), le daemon affiche désormais ceci dans les logs et bascule en CPU au lieu de crasher en boucle :
+
+```
+[dictee] No NVIDIA GPU detected (or DICTEE_FORCE_CPU set) — using CPU provider.
+```
+
+La détection regarde `/proc/driver/nvidia/gpus/` et `/dev/nvidia0`. Si vous voulez **forcer** le mode CPU même quand un GPU est présent (par ex. pour partager la VRAM avec un autre process), exportez `DICTEE_FORCE_CPU=1` avant de démarrer le service :
+
+```bash
+systemctl --user edit dictee
+# ajoutez :
+# [Service]
+# Environment=DICTEE_FORCE_CPU=1
+systemctl --user restart dictee
+```
+
+Avec v1.3.0 et avant, le daemon `dictee-cuda` crashait avec `cudaSetDevice failed: driver insufficient` et `dictee-ptt` ne se connectait jamais à sa socket. Mettez à jour vers v1.3.1 pour corriger sans toucher au driver.
 
 ### GPU non détecté — fallback CPU silencieux
 
@@ -166,6 +186,28 @@ dictee --reset
 ---
 
 ## Problèmes daemon
+
+### F8 mort sur Fedora / RHEL / openSUSE fraîchement installé
+
+**Symptôme :** Le push-to-talk ne fait rien. `journalctl --user -u dictee-ptt` montre :
+
+```
+evdev.uinput.UInputError: "/dev/uinput" does not exist or is not a
+character device file - verify that the uinput module is loaded
+```
+
+**Cause :** Fedora, RHEL et openSUSE ne chargent **pas** automatiquement le module kernel `uinput` par défaut (Arch et Ubuntu si). Sans ce module, `/dev/uinput` n'existe pas et `dictee-ptt` / `dotool` ne peuvent pas injecter de touches.
+
+**Correction en v1.3.1 :** le paquet shippe désormais `/etc/modules-load.d/dictee-uinput.conf` et lance `modprobe uinput` depuis son hook post-install. Réinstallez ou mettez à jour vers v1.3.1 pour récupérer le fix automatiquement.
+
+**Workaround manuel sur les anciennes versions :**
+```bash
+sudo modprobe uinput                                       # charger maintenant
+echo uinput | sudo tee /etc/modules-load.d/uinput.conf     # auto-load au boot
+sudo udevadm control --reload-rules
+sudo udevadm trigger /dev/uinput
+systemctl --user restart dictee-ptt
+```
 
 ### Permission refusée sur socket `transcribe-daemon`
 

@@ -86,7 +86,7 @@ sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt update
 
 # Install dictee CUDA package
-sudo apt install ./dictee-cuda_1.3.0_amd64.deb
+sudo apt install ./dictee-cuda_1.3.1_amd64.deb
 ```
 
 ### Ubuntu 22.04
@@ -108,7 +108,7 @@ wget https://developer.download.nvidia.com/compute/cuda/repos/debian12/x86_64/cu
 sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt update
 
-sudo apt install ./dictee-cuda_1.3.0_amd64.deb
+sudo apt install ./dictee-cuda_1.3.1_amd64.deb
 ```
 
 ### Fedora 40+
@@ -121,7 +121,7 @@ sudo dnf install akmod-nvidia xorg-x11-drv-nvidia-cuda
 sudo dnf config-manager addrepo --from-repofile=\
   https://developer.download.nvidia.com/compute/cuda/repos/fedora41/x86_64/cuda-fedora41.repo
 
-sudo dnf install ./dictee-cuda-1.3.0-1.x86_64.rpm
+sudo dnf install ./dictee-cuda-1.3.1-1.x86_64.rpm
 ```
 
 > On Fedora, wait ~5 minutes after akmod installation for the kernel module to build, then reboot before running `nvidia-smi`.

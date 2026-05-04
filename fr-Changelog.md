@@ -7,7 +7,8 @@ Cette page est un miroir des [notes de release GitHub](https://github.com/rcspam
 Pour les artefacts de release bruts (`.deb`, `.rpm`, `.plasmoid`, tarballs), utilisez toujours la [page Releases](https://github.com/rcspam/dictee/releases). Pour les versions à venir, voir la section [Roadmap v1.4+](#roadmap-v14) au fond.
 
 ## Table des matières
-- [v1.3.0 (stable)](#v130-stable)
+- [v1.3.1 (stable)](#v131-stable)
+- [v1.3.0](#v130)
   - [Historique des pré-releases](#historique-des-pré-releases)
 - [v1.2.0](#v120)
 - [v1.1.0](#v110)
@@ -16,7 +17,38 @@ Pour les artefacts de release bruts (`.deb`, `.rpm`, `.plasmoid`, tarballs), uti
 
 ---
 
-## v1.3.0 (stable)
+## v1.3.1 (stable)
+
+Sortie **2026-05-04**. Release de correction qui adresse quatre bugs visibles côté utilisateur de v1.3.0, tous rencontrés le premier jour sur des configs réelles (VM Fedora fresh, machines headless sans driver NVIDIA fonctionnel, sessions transcribe + diarize en parallèle).
+
+🔗 [Page de release](https://github.com/rcspam/dictee/releases/tag/v1.3.1) · 9 assets (mêmes que v1.3.0).
+
+### Ce qui est corrigé
+
+- **Fallback automatique CUDA → CPU au runtime.** Le paquet CUDA sonde désormais `/proc/driver/nvidia/gpus/` au démarrage et bascule en CPU sans bruit sur n'importe quelle machine sans driver NVIDIA fonctionnel — VM virtio, conteneurs headless, postes où le driver a été retiré. Avant, le daemon crashait en boucle de redémarrage avec `cudaSetDevice failed: driver insufficient`. Nouvelle variable d'environnement `DICTEE_FORCE_CPU=1` pour forcer CPU même quand un GPU est présent.
+- **`uinput` chargé automatiquement sur Fedora / RHEL / openSUSE.** Ajout de `/etc/modules-load.d/dictee-uinput.conf` et `modprobe uinput` dans le post-install pour que `dictee-ptt` et `dotool` puissent ouvrir `/dev/uinput`. Sans cela, le raccourci F8 push-to-talk était mort sur une Fedora fraîchement installée — le module kernel n'est pas auto-chargé par défaut comme sur Arch / Ubuntu.
+- **Le check « Service ASR » de l'assistant de configuration est maintenant strict.** La dernière page du wizard interroge `systemctl is-active` pendant jusqu'à 6 s **et** vérifie que la socket Unix du daemon existe ; elle ne peut plus annoncer « Tout est prêt ! » alors que le service est bloqué en `activating (auto-restart)`.
+- **L'onglet d'analyse LLM hérite du bon compteur `#N`.** Si vous cliquez *Analyse LLM* depuis un onglet diarisé après avoir lancé une seconde transcription simple, l'onglet de résultat affiche maintenant `#1 LLM: Synthèse` (correspondant à la source), plus `#2`.
+- **Le bouton Transcribe + le toggle diarize + l'auto-traduction restent désactivés pendant tout le run**, y compris la brève transition phase 1 → phase 2 de la diarisation deux phases, donc impossible de lancer un second job en plein milieu.
+
+### Mise à jour
+
+```bash
+# Debian / Ubuntu
+sudo apt install ./dictee-{cpu,cuda}_1.3.1_amd64.deb
+
+# Fedora / openSUSE
+sudo dnf install ./dictee-{cpu,cuda}-1.3.1-1.x86_64.rpm
+
+# Arch (AUR)
+yay -S dictee   # ou dictee-cuda
+```
+
+Mise à jour in-place ; pas de migration de config. Si vous aviez installé v1.3.0 et touché le bug F8 mort sur Fedora, le post-install de v1.3.1 charge `uinput` immédiatement — pas besoin de redémarrer.
+
+---
+
+## v1.3.0
 
 Sortie **2026-05-03**. Cumulatif depuis v1.2.0 — 629 commits, 9 mois de développement.
 

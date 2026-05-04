@@ -33,14 +33,14 @@ The plasmoid is bundled with the main dictee package — if you've already insta
 
 ```bash
 # Debian / Ubuntu — CUDA
-sudo apt install ./dictee-cuda_1.3.0_amd64.deb
+sudo apt install ./dictee-cuda_1.3.1_amd64.deb
 # Debian / Ubuntu — CPU
-sudo apt install ./dictee-cpu_1.3.0_amd64.deb
+sudo apt install ./dictee-cpu_1.3.1_amd64.deb
 
 # Fedora — CUDA
-sudo dnf install ./dictee-cuda-1.3.0-1.x86_64.rpm
+sudo dnf install ./dictee-cuda-1.3.1-1.x86_64.rpm
 # Fedora — CPU
-sudo dnf install ./dictee-cpu-1.3.0-1.x86_64.rpm
+sudo dnf install ./dictee-cpu-1.3.1-1.x86_64.rpm
 
 # Arch (CPU or CUDA depending on your setup)
 makepkg -si
@@ -50,10 +50,10 @@ Plasmoid only, without the rest of dictee:
 
 ```bash
 # Debian / Ubuntu
-sudo apt install ./dictee-plasmoid_1.3.0_all.deb
+sudo apt install ./dictee-plasmoid_1.3.1_all.deb
 
 # Fedora
-sudo dnf install ./dictee-plasmoid-1.3.0-1.noarch.rpm
+sudo dnf install ./dictee-plasmoid-1.3.1-1.noarch.rpm
 ```
 
 To uninstall:

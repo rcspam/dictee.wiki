@@ -7,7 +7,8 @@ This page mirrors the [GitHub release notes](https://github.com/rcspam/dictee/re
 For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always use the [Releases page](https://github.com/rcspam/dictee/releases). For upcoming versions, see the [Roadmap v1.4+](#roadmap-v14) section at the bottom.
 
 ## Table of Contents
-- [v1.3.0 (stable)](#v130-stable)
+- [v1.3.1 (stable)](#v131-stable)
+- [v1.3.0](#v130)
   - [Pre-release history](#pre-release-history)
 - [v1.2.0](#v120)
 - [v1.1.0](#v110)
@@ -16,7 +17,38 @@ For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always us
 
 ---
 
-## v1.3.0 (stable)
+## v1.3.1 (stable)
+
+Released **2026-05-04**. Patch release fixing four user-visible bugs from v1.3.0, all hit on the first day on real-world setups (fresh Fedora VM, headless boxes without a working NVIDIA driver, side-by-side transcribe + diarize sessions).
+
+🔗 [Release page](https://github.com/rcspam/dictee/releases/tag/v1.3.1) · 9 assets (same shape as v1.3.0).
+
+### What's fixed
+
+- **CUDA → CPU fallback at runtime.** The CUDA `.deb` / `.rpm` now probes `/proc/driver/nvidia/gpus/` at startup and silently falls back to CPU on any host without a usable NVIDIA driver — virtio VMs, headless containers, machines where the driver was removed. Before, the daemon crashed in a restart loop with `cudaSetDevice failed: driver insufficient`. New `DICTEE_FORCE_CPU=1` environment variable forces CPU even when a GPU is present.
+- **`uinput` auto-load on Fedora / RHEL / openSUSE.** Adds `/etc/modules-load.d/dictee-uinput.conf` and runs `modprobe uinput` in the post-install hook so `dictee-ptt` and `dotool` can open `/dev/uinput`. Without this, the F8 push-to-talk shortcut was dead on a fresh Fedora install — the kernel module is not auto-loaded by default like on Arch / Ubuntu.
+- **Setup wizard "ASR service" check is now strict.** The final wizard page polls `systemctl is-active` for up to 6 s **and** checks the daemon's Unix socket exists; it can no longer report "Everything is ready!" while the service is stuck in `activating (auto-restart)`.
+- **LLM analysis tab inherits the right `#N` counter.** When you click *LLM analysis* from a diarized tab after starting a second plain transcription, the result tab now reads `#1 LLM: Synthèse` (matching the source), not `#2`.
+- **Transcribe button + diarize toggle + auto-translate stay disabled for the entire run**, including the brief phase 1 → phase 2 transition of two-phase diarization, so a second job can no longer be kicked off mid-flight.
+
+### Upgrading
+
+```bash
+# Debian / Ubuntu
+sudo apt install ./dictee-{cpu,cuda}_1.3.1_amd64.deb
+
+# Fedora / openSUSE
+sudo dnf install ./dictee-{cpu,cuda}-1.3.1-1.x86_64.rpm
+
+# Arch (AUR)
+yay -S dictee   # or dictee-cuda
+```
+
+The upgrade is in-place; no config migration. If you previously installed v1.3.0 and hit the dead-F8 issue on Fedora, the v1.3.1 post-install loads `uinput` immediately — no reboot required.
+
+---
+
+## v1.3.0
 
 Released **2026-05-03**. Cumulative since v1.2.0 — 629 commits, 9 months of development.
 

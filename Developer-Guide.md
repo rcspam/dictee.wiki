@@ -163,10 +163,10 @@ killall -15 plasmashell && kstart plasmashell &
 ```
 
 Produces:
-- `dictee-cpu_1.3.0_amd64.deb`
-- `dictee-cuda_1.3.0_amd64.deb`
-- `dictee-plasmoid_1.3.0_all.deb`
-- `dictee-1.3.0_amd64.tar.gz` (portable tarball)
+- `dictee-cpu_1.3.1_amd64.deb`
+- `dictee-cuda_1.3.1_amd64.deb`
+- `dictee-plasmoid_1.3.1_all.deb`
+- `dictee-1.3.1_amd64.tar.gz` (portable tarball)
 
 Key steps:
 1. `cargo build --release` (for CPU variant) + `cargo build --release --features cuda,sortformer` (for CUDA)
