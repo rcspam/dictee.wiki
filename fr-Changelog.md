@@ -7,7 +7,8 @@ Cette page est un miroir des [notes de release GitHub](https://github.com/rcspam
 Pour les artefacts de release bruts (`.deb`, `.rpm`, `.plasmoid`, tarballs), utilisez toujours la [page Releases](https://github.com/rcspam/dictee/releases). Pour les versions à venir, voir la section [Roadmap v1.4+](#roadmap-v14) au fond.
 
 ## Table des matières
-- [v1.3.1 (stable)](#v131-stable)
+- [v1.3.2 (stable)](#v132-stable)
+- [v1.3.1](#v131)
 - [v1.3.0](#v130)
   - [Historique des pré-releases](#historique-des-pré-releases)
 - [v1.2.0](#v120)
@@ -17,7 +18,54 @@ Pour les artefacts de release bruts (`.deb`, `.rpm`, `.plasmoid`, tarballs), uti
 
 ---
 
-## v1.3.1 (stable)
+## v1.3.2 (stable)
+
+Sortie **2026-05-05**. Release de correction qui adresse 8 bugs visibles côté utilisateur accumulés depuis v1.3.1, tous remontés pendant une session unique de tests sur VMs Fedora et Ubuntu.
+
+🔗 [Page de release](https://github.com/rcspam/dictee/releases/tag/v1.3.2) · 9 assets (même format que v1.3.1).
+
+### Ce qui est corrigé
+
+#### Réinstallation / installation
+- **`uninstall.sh`** prompte avant de supprimer les configs personnelles (nouveau flag `--keep-configs` pour la symétrie avec `--keep-models`). Supprime aussi enfin `~/.config/dictee.conf` — le fichier passait à travers `--purge` qui ne supprimait que le répertoire `~/.config/dictee/`, laissant le `.conf` orphelin. Conséquence : à la réinstallation, le wizard était à tort skippé parce que `DICTEE_SETUP_DONE=true` survivait.
+- **`install.sh`** auto-restart `dictee-ptt` à la réinstallation quand `dictee.conf` est préservé, pour que la touche PTT marche immédiatement. Robuste à `curl | sudo bash` (auto-détecte `SUDO_USER`).
+- **`dictee-reset`** restart maintenant `dictee-ptt`. Le bouton « Reset » du plasmoïde / tray est enfin un vrai reset, plus juste un kick du daemon ASR.
+
+#### Plasmoïde
+- **Régression du focus du bouton Dictation corrigée** (revert de l'auto-pin introduit en v1.3.0). L'auto-pin supposait que `animation-speech-ctl` rendait l'activation à l'éditeur — vérifié dans le code source qu'il ne le fait pas (`set_accept_focus(False)` + `KeyboardMode.NONE`). Le texte tapé par `dotool` arrive de nouveau dans la fenêtre éditeur précédente.
+
+#### Raccourci cheatsheet — refactor complet
+- Les modes `Mod+<touche PTT>` sont désormais gérés directement par `dictee-ptt` (même chemin que `Alt+<touche PTT>` pour la traduction). **Plus de dépendance à `kglobalaccel` ou `gsettings`** — fonctionne identiquement sur KDE *et* GNOME.
+- Le raccourci par défaut passe de `Same key + Ctrl + Alt` (qui collisionnait avec la bascule de TTY virtuels via `Ctrl+Alt+Fn` sur Linux) à `Disabled` — l'utilisateur active explicitement.
+- Nouvelle option : **`Super + same key`** (remplace l'option `Ctrl+Alt+key` non sécurisée).
+- La bannière first-run est maintenant i18n en 7 langues (était hardcodée en français) et affiche le vrai raccourci configuré (était hardcodé `Ctrl+Alt+H`).
+
+#### Tray
+- Le spawn de `dictee-setup` depuis le menu tray / dialog first-run est maintenant détaché du scope systemd transient (`systemd-run --user --scope --collect`) pour qu'il survive au `sys.exit()` du tray sur GNOME (`app-gnome-*.scope` avec `KillMode=control-group` tuait le child immédiatement).
+
+#### Packaging
+- **Le postinst CUDA skippe le téléchargement pip de ~1,5 Go sur les machines sans GPU NVIDIA**. Le paquet `dictee-cuda` détecte la présence d'un GPU NVIDIA (`/proc/driver/nvidia/` ou `/dev/nvidia0`). Sinon, il imprime une note courte et le fallback runtime (introduit en v1.3.1) prend le relais. Installation sur machine CPU-only désormais quasi-instantanée.
+- **`python3-evdev` passe en dépendance dure** (`Depends:` / `Requires:`). Sur Fedora c'était un `Recommends`, installé *après* le `%post` du paquet — donc quand le post-install restartait `dictee-ptt`, evdev n'était pas dispo et le daemon retombait en mode raw `/dev/input` où la touche PTT fuyait vers les apps focusées. Avec `evdev` en dur, le service démarre en mode `evdev (grab + uinput)` directement.
+
+### Mise à jour
+
+```bash
+# Debian / Ubuntu
+sudo apt install ./dictee-{cpu,cuda}_1.3.2_amd64.deb
+
+# Fedora / openSUSE
+sudo dnf install ./dictee-{cpu,cuda}-1.3.2-1.x86_64.rpm
+
+# Arch (AUR)
+yay -S dictee   # ou dictee-cuda
+```
+
+Mise à jour in-place. Pas de migration de config.
+
+---
+
+## v1.3.1
+*(supersédée par v1.3.2 — gardée pour l'historique)*
 
 Sortie **2026-05-04**. Release de correction qui adresse quatre bugs visibles côté utilisateur de v1.3.0, tous rencontrés le premier jour sur des configs réelles (VM Fedora fresh, machines headless sans driver NVIDIA fonctionnel, deux transcriptions enchaînées rapidement).
 

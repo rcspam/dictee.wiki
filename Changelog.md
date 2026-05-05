@@ -7,7 +7,8 @@ This page mirrors the [GitHub release notes](https://github.com/rcspam/dictee/re
 For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always use the [Releases page](https://github.com/rcspam/dictee/releases). For upcoming versions, see the [Roadmap v1.4+](#roadmap-v14) section at the bottom.
 
 ## Table of Contents
-- [v1.3.1 (stable)](#v131-stable)
+- [v1.3.2 (stable)](#v132-stable)
+- [v1.3.1](#v131)
 - [v1.3.0](#v130)
   - [Pre-release history](#pre-release-history)
 - [v1.2.0](#v120)
@@ -17,7 +18,54 @@ For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always us
 
 ---
 
-## v1.3.1 (stable)
+## v1.3.2 (stable)
+
+Released **2026-05-05**. Patch release fixing 8 user-facing bugs accumulated since v1.3.1, all surfaced during a single VM-test session on Fedora and Ubuntu.
+
+🔗 [Release page](https://github.com/rcspam/dictee/releases/tag/v1.3.2) · 9 assets (same shape as v1.3.1).
+
+### What's fixed
+
+#### Reinstall / install
+- **`uninstall.sh`** now prompts before deleting personal configs (new `--keep-configs` flag for symmetry with `--keep-models`). Also actually removes `~/.config/dictee.conf` — the file used to slip through `--purge` because only the directory `~/.config/dictee/` was deleted, leaving the `.conf` orphaned. Result: the next install correctly skipped the wizard because `DICTEE_SETUP_DONE=true` survived.
+- **`install.sh`** auto-restarts `dictee-ptt` on reinstall when `dictee.conf` is preserved, so the PTT key works immediately. Robust to `curl | sudo bash` (auto-detects `SUDO_USER`).
+- **`dictee-reset`** now restarts `dictee-ptt`. The "Reset" button in the plasmoid / tray is finally a true reset, not just an ASR daemon kick.
+
+#### Plasmoid
+- **Dictation button focus regression fixed** (revert of the auto-pin introduced in v1.3.0). The auto-pin assumed `animation-speech-ctl` would steal back the window activation — verified in source that it does not (`set_accept_focus(False)` + `KeyboardMode.NONE`). Text typed by `dotool` now lands in the previously focused editor again.
+
+#### Cheatsheet shortcut — full refactor
+- The `Mod+<PTT key>` modes are now handled directly by `dictee-ptt` (same path as `Alt+<PTT key>` for translate). **No more dependency on `kglobalaccel` or `gsettings`** — works on KDE *and* GNOME identically.
+- Default shortcut changed from the unsafe `Same key + Ctrl + Alt` (collided with `Ctrl+Alt+Fn` TTY switching on Linux) to `Disabled` — users opt in explicitly.
+- New option: **`Super + same key`** (replaces the unsafe `Ctrl+Alt+key`).
+- First-run banner is now i18n in 7 languages (was hardcoded French) and shows the actual configured shortcut (was hardcoded `Ctrl+Alt+H`).
+
+#### Tray
+- `dictee-setup` spawn from the tray menu / first-run dialog is now detached from the systemd transient scope (`systemd-run --user --scope --collect`) so it survives the tray's `sys.exit()` on GNOME (`app-gnome-*.scope` with `KillMode=control-group` was killing the child immediately).
+
+#### Packaging
+- **CUDA postinst skips ~1.5 GB pip download on CPU-only machines**. The `dictee-cuda` package now detects whether an NVIDIA GPU is present (`/proc/driver/nvidia/` or `/dev/nvidia0`). If not, it prints a short note and the runtime fallback (introduced in v1.3.1) takes over. Install on a CPU-only machine is now near-instant.
+- **`python3-evdev` is now a hard dependency** (`Depends:` / `Requires:`). On Fedora it was a `Recommends`, installed *after* the package's `%post` ran — so when the post-install script restarted `dictee-ptt`, evdev wasn't yet available and the daemon fell back to raw `/dev/input` mode where the PTT key leaked to focused applications. With `evdev` enforced as a hard dep, the service starts in `evdev (grab + uinput)` mode out of the box.
+
+### Upgrading
+
+```bash
+# Debian / Ubuntu
+sudo apt install ./dictee-{cpu,cuda}_1.3.2_amd64.deb
+
+# Fedora / openSUSE
+sudo dnf install ./dictee-{cpu,cuda}-1.3.2-1.x86_64.rpm
+
+# Arch (AUR)
+yay -S dictee   # or dictee-cuda
+```
+
+In-place upgrade. No config migration.
+
+---
+
+## v1.3.1
+*(superseded by v1.3.2 — kept for history)*
 
 Released **2026-05-04**. Patch release fixing four user-visible bugs from v1.3.0, all hit on the first day on real-world setups (fresh Fedora VM, headless boxes without a working NVIDIA driver, two transcriptions kicked off in quick succession).
 
