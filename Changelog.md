@@ -7,7 +7,8 @@ This page mirrors the [GitHub release notes](https://github.com/rcspam/dictee/re
 For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always use the [Releases page](https://github.com/rcspam/dictee/releases). For upcoming versions, see the [Roadmap v1.4+](#roadmap-v14) section at the bottom.
 
 ## Table of Contents
-- [v1.3.2 (stable)](#v132-stable)
+- [v1.3.3 (stable)](#v133-stable)
+- [v1.3.2](#v132)
 - [v1.3.1](#v131)
 - [v1.3.0](#v130)
   - [Pre-release history](#pre-release-history)
@@ -18,7 +19,51 @@ For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always us
 
 ---
 
-## v1.3.2 (stable)
+## v1.3.3 (stable)
+
+Released **2026-05-07**. Patch release fixing silent breakage on fresh installs across distros — particularly Arch where `.install` hooks were missing `usermod` and `python-evdev` was an `optdepends`. Also closes [#5](https://github.com/rcspam/dictee/issues/5) (NVIDIA false positive on AMD) and [#6](https://github.com/rcspam/dictee/issues/6) (PP-translate toggle persistence + LibreTranslate language combo).
+
+🔗 [Release page](https://github.com/rcspam/dictee/releases/tag/v1.3.3) · 9 assets.
+
+### What's fixed
+
+#### Cross-distro packaging consistency
+
+- **Arch `.install` hooks now add `input` / `docker` groups** at install time (postinst .deb / %post .rpm already did). Without this, fresh Arch installs silently broke PTT and LibreTranslate even after a successful wizard run.
+- **`python-evdev` promoted to hard depends on Arch** (was `optdepends` → pacman never installed it → dictee-ptt fell back to broken raw mode that leaked the PTT key to focused apps).
+- **`build-rpm.sh` no longer ships a stale `dictee.plasmoid`** — plasmoid generation now factored into `dict_prepare_pkg_dir` (build-common.sh). Every builder regenerates from source on every run; no more skew between deb / rpm / tarball.
+- **udev rule shipped in mode `0660` directly** — was `0620` (write-only group) which breaks `python-evdev` `O_RDWR` open. Drop-in `81-dictee-uinput.rules` added on Arch where the AUR `dotool` package's `0620` rule kept being restored on its upgrades.
+- **Postprocess venv (`text2num`) created in tarball install too** — was missing.
+- **install.sh prompts to install Docker on Arch** when LibreTranslate is selected.
+
+#### Plasmoid
+
+- **`docker inspect` wrapped in `sg docker`** so the LT indicator stays accurate when plasmashell's group set hasn't refreshed yet (typical right after first install).
+- **LibreTranslate language combo populated even when `DICTEE_LIBRETRANSLATE_LANGS` is unset** — falls back to querying the running container's `/languages` API at `localhost:5000`.
+
+#### Setup wizard
+
+- **NVIDIA detection strict** — uses `nvidia-smi --query-gpu` directly (with `FileNotFoundError` caught), no longer fooled by `/sys/class/drm/card*/device/mem_info_vram_total` returning AMD VRAM > 0. Closes [#5](https://github.com/rcspam/dictee/issues/5).
+- **Toggle "Enable PP for translation" persists** across Apply / reload — was reading the wrong variable at startup. Closes [#6](https://github.com/rcspam/dictee/issues/6) (part 1).
+- **`_docker_use_sg` auto-detected** at startup, not only after Setup Docker click.
+
+#### dictee binary
+
+- **`dotool` wrapped in `sg input`** when invoked from a stale-group parent shell (plasmoid Dictate button, tray click, manual CLI). `dictee-ptt.service` already had the wrapper; standalone invocations didn't.
+
+#### Cleanup
+
+- **`dictee-debug` orphan package on Arch** — `options=('!debug')` in PKGBUILDs prevents the empty sibling.
+- **`restart_daemons` dead-code warning** during `cargo build` — function cfg aligned with caller cfg.
+
+### Notes for upgraders
+
+- **Plasmoid widget on KDE**: the running widget instance keeps the old QML in memory after a package upgrade. Run `kquitapp6 plasmashell && kstart plasmashell` (or log out / back in) for the LT-status fix to take effect on already-pinned widgets.
+- **Group runtime**: any session opened *before* the install will keep its old supplementary groups until next login. dictee handles this internally (sg wrappers), but the change won't show up in `groups` runtime until logout/login.
+
+---
+
+## v1.3.2
 
 Released **2026-05-05**. Patch release fixing 8 user-facing bugs accumulated since v1.3.1, all surfaced during a single VM-test session on Fedora and Ubuntu.
 

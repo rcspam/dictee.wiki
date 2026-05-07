@@ -51,7 +51,7 @@ curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | b
 curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --gpu
 
 # Pin a specific version
-curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --version 1.3.2
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --version 1.3.3
 
 # Non-interactive (no prompts, auto-detect everything)
 curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --non-interactive
@@ -106,7 +106,7 @@ Download packages from the [Releases page](https://github.com/rcspam/dictee/rele
 **CPU variant:**
 
 ```bash
-sudo apt install ./dictee-cpu_1.3.2_amd64.deb
+sudo apt install ./dictee-cpu_1.3.3_amd64.deb
 ```
 
 **CUDA variant** — requires the NVIDIA CUDA APT repository first:
@@ -118,7 +118,7 @@ sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt update
 
 # 2) Install dictee (all dependencies resolved automatically)
-sudo apt install ./dictee-cuda_1.3.2_amd64.deb
+sudo apt install ./dictee-cuda_1.3.3_amd64.deb
 ```
 
 > Replace `ubuntu2404` with your distribution version (`ubuntu2204`, `ubuntu2410`…). Full matrix at [developer.download.nvidia.com/compute/cuda/repos](https://developer.download.nvidia.com/compute/cuda/repos/).
@@ -128,7 +128,7 @@ sudo apt install ./dictee-cuda_1.3.2_amd64.deb
 **CPU variant:**
 
 ```bash
-sudo dnf install ./dictee-cpu-1.3.2-1.x86_64.rpm
+sudo dnf install ./dictee-cpu-1.3.3-1.x86_64.rpm
 ```
 
 **CUDA variant** — add the NVIDIA CUDA DNF repository first:
@@ -138,7 +138,7 @@ sudo dnf install ./dictee-cpu-1.3.2-1.x86_64.rpm
 sudo dnf config-manager addrepo --from-repofile=\
   https://developer.download.nvidia.com/compute/cuda/repos/fedora41/x86_64/cuda-fedora41.repo
 
-sudo dnf install ./dictee-cuda-1.3.2-1.x86_64.rpm
+sudo dnf install ./dictee-cuda-1.3.3-1.x86_64.rpm
 ```
 
 ### Arch Linux (AUR)
@@ -170,8 +170,8 @@ The CUDA `PKGBUILD-cuda` declares the ONNX Runtime tarball in `source=()` (downl
 Works on any glibc-based Linux (Slackware, Void, Gentoo, NixOS via nix-ld, etc.):
 
 ```bash
-tar xzf dictee-1.3.2_amd64.tar.gz
-cd dictee-1.3.2
+tar xzf dictee-1.3.3_amd64.tar.gz
+cd dictee-1.3.3
 sudo ./install.sh
 ```
 

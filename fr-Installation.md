@@ -51,7 +51,7 @@ curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | b
 curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --gpu
 
 # Épingler une version précise
-curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --version 1.3.2
+curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --version 1.3.3
 
 # Non interactif (aucun prompt, détection automatique)
 curl -fsSL https://raw.githubusercontent.com/rcspam/dictee/master/install.sh | bash -s -- --non-interactive
@@ -106,7 +106,7 @@ Téléchargez les paquets depuis la [page des releases](https://github.com/rcspa
 **Variante CPU :**
 
 ```bash
-sudo apt install ./dictee-cpu_1.3.2_amd64.deb
+sudo apt install ./dictee-cpu_1.3.3_amd64.deb
 ```
 
 **Variante CUDA** — nécessite d'ajouter d'abord le dépôt APT CUDA NVIDIA :
@@ -118,7 +118,7 @@ sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt update
 
 # 2) Installer dictée (toutes les dépendances résolues automatiquement)
-sudo apt install ./dictee-cuda_1.3.2_amd64.deb
+sudo apt install ./dictee-cuda_1.3.3_amd64.deb
 ```
 
 > Remplacez `ubuntu2404` par la version de votre distribution (`ubuntu2204`, `ubuntu2410`…). Matrice complète sur [developer.download.nvidia.com/compute/cuda/repos](https://developer.download.nvidia.com/compute/cuda/repos/).
@@ -128,7 +128,7 @@ sudo apt install ./dictee-cuda_1.3.2_amd64.deb
 **Variante CPU :**
 
 ```bash
-sudo dnf install ./dictee-cpu-1.3.2-1.x86_64.rpm
+sudo dnf install ./dictee-cpu-1.3.3-1.x86_64.rpm
 ```
 
 **Variante CUDA** — ajoutez d'abord le dépôt DNF CUDA NVIDIA :
@@ -138,7 +138,7 @@ sudo dnf install ./dictee-cpu-1.3.2-1.x86_64.rpm
 sudo dnf config-manager addrepo --from-repofile=\
   https://developer.download.nvidia.com/compute/cuda/repos/fedora41/x86_64/cuda-fedora41.repo
 
-sudo dnf install ./dictee-cuda-1.3.2-1.x86_64.rpm
+sudo dnf install ./dictee-cuda-1.3.3-1.x86_64.rpm
 ```
 
 ### Arch Linux (AUR)
@@ -170,8 +170,8 @@ Le `PKGBUILD-cuda` déclare le tarball ONNX Runtime dans `source=()` (téléchar
 Fonctionne sur tout Linux basé sur glibc (Slackware, Void, Gentoo, NixOS via nix-ld, etc.) :
 
 ```bash
-tar xzf dictee-1.3.2_amd64.tar.gz
-cd dictee-1.3.2
+tar xzf dictee-1.3.3_amd64.tar.gz
+cd dictee-1.3.3
 sudo ./install.sh
 ```
 
