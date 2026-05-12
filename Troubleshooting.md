@@ -104,12 +104,13 @@ Failed to allocate memory for requested buffer of size 1073741824
  on /pre_encode/conv/conv.0/Conv
 ```
 
-**Cause:** Parakeet-TDT loads the full mel-spectrogram in one pass. On 8 GB VRAM, practical cap is ~15 minutes.
+**Cause:** A known bug in the Parakeet-TDT v3 model causes the raw command-line `transcribe` tool to fail on audio longer than **~5:20 min on any GPU**. The exact error in the logs is `right operand cannot broadcast on dim 3`. On low-end GPUs with ≤ 4 GB of video memory, you may hit a memory error (`Failed to allocate memory` on `/pre_encode/conv/conv.0/Conv`) on a slightly shorter file. Either way, the workaround is the same — use the chunked pipeline. See [Parakeet-TDT-Deep-Dive#vram-usage--duration-limits](Parakeet-TDT-Deep-Dive#vram-usage--duration-limits) for the engineering detail.
 
 **Fix:**
-- **Short term:** split the file into ≤ 10-min chunks with `sox` or `ffmpeg`
-- **Alternative:** use CPU backend: `DICTEE_FORCE_CPU=1 dictee-switch-backend asr parakeet`
-- **For meetings:** wait for v1.3 final chunked pipeline (`transcribe-diarize-batch`)
+- **Easiest (since v1.3.4):** open the file in `dictee-transcribe` (the graphical app). It automatically splits long files into smaller chunks (180 s each, well under the bug) and reassembles them. No manual splitting, no duration cap.
+- **Command-line alternative:** use `transcribe-diarize-batch <file>` instead of the raw `transcribe` (see [CLI-Reference#transcribe-diarize-batch](CLI-Reference#transcribe-diarize-batch)).
+- **If neither is available:** split the file manually into pieces of 5 minutes or less (e.g. `ffmpeg -i input.wav -f segment -segment_time 300 chunks-%03d.wav`) and transcribe each one separately.
+- **Note:** the CPU backend doesn't help — the bug is in the model itself, not in the GPU driver.
 
 See [Parakeet-TDT-Deep-Dive#vram-usage--duration-limits](Parakeet-TDT-Deep-Dive#vram-usage--duration-limits) for the full matrix.
 

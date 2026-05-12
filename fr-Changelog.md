@@ -7,7 +7,8 @@ Cette page est un miroir des [notes de release GitHub](https://github.com/rcspam
 Pour les artefacts de release bruts (`.deb`, `.rpm`, `.plasmoid`, tarballs), utilisez toujours la [page Releases](https://github.com/rcspam/dictee/releases). Pour les versions à venir, voir la section [Roadmap v1.4+](#roadmap-v14) au fond.
 
 ## Table des matières
-- [v1.3.3 (stable)](#v133-stable)
+- [v1.3.4 (stable)](#v134-stable)
+- [v1.3.3](#v133)
 - [v1.3.2](#v132)
 - [v1.3.1](#v131)
 - [v1.3.0](#v130)
@@ -19,7 +20,43 @@ Pour les artefacts de release bruts (`.deb`, `.rpm`, `.plasmoid`, tarballs), uti
 
 ---
 
-## v1.3.3 (stable)
+## v1.3.4 (stable)
+
+Sortie **2026-05-12**. Release de correction : les fichiers longs se transcrivent correctement sur toute machine (CPU **et** GPU), `dictee-transcribe` ne mélange plus vos onglets, et plusieurs échecs silencieux affichent désormais des messages clairs.
+
+🔗 [Page de release](https://github.com/rcspam/dictee/releases/tag/v1.3.4) · 11 assets.
+
+### Nouveautés
+
+- **La transcription de fichiers longs fonctionne pour tout le monde.** Avant la v1.3.4, seuls les utilisateurs CUDA pouvaient transcrire des fichiers de plus de 5 min — les utilisateurs CPU heurtaient un bug du modèle sans récupération. Désormais, tout fichier de plus de 3 minutes est automatiquement découpé en chunks et réassemblé, sur toute machine. Testé sur des keynotes jusqu'à 54 min.
+- **Dictée live : une limite claire par backend ASR, plus de crash silencieux.** Certains backends ne peuvent pas gérer des enregistrements très longs (Canary manque de mémoire GPU vers 3 min, Parakeet heurte un bug du modèle à 5:20 min). Si vous enregistrez au-delà de la limite sûre (Canary 2:30, Parakeet 4:30), `dictee` arrête proprement avec une notification claire et sauvegarde votre audio dans `/tmp/dictee-long-<timestamp>.wav` pour que vous puissiez l'ouvrir dans `dictee-transcribe`. Whisper et Vosk streament nativement et restent sans cap.
+- **`dictee-transcribe` : les onglets restent indépendants.** Auparavant, lancer une transcription dans un onglet pouvait écraser l'éditeur, le lecteur audio, les labels de locuteurs ou les markers timeline d'un autre onglet que vous étiez en train de relire. Chaque transcription reste désormais dans son propre onglet, même pendant que vous naviguez dans les autres.
+- **Skips de traduction visibles.** Quand une traduction ne peut pas se lancer (aucune langue cible choisie, langue source identique à la cible), `dictee-transcribe` affiche désormais un message de statut rouge dans votre langue (fr / de / es / it / pt / uk) — auparavant il ne se passait rien.
+- **La diarisation fonctionne avec les fichiers multilingues même quand Canary est votre backend de dictée live.** Avant, diariser un fichier dont la langue était différente de votre langue de dictée produisait du gibberish silencieusement. La diarisation utilise désormais Parakeet (détection auto multilingue) pour ces fichiers. Coût ~5–10 s de chargement modèle supplémentaire, bien mieux que du texte faux.
+
+### Autres corrections
+
+- **Récupération après un daemon arrêté.** Si `dictee-transcribe` arrête le daemon ASR pour libérer de la mémoire GPU et rencontre ensuite un problème, la dictée push-to-talk reprend désormais automatiquement au lieu de rester cassée jusqu'au redémarrage manuel du service.
+- **Récupération après un état push-to-talk bloqué.** Si une transcription précédente a été tuée (mémoire pleine, crash, signal), appuyer à nouveau sur F9 reset désormais correctement au lieu de bloquer silencieusement toute dictée ultérieure.
+- **Raccourci par défaut du cheatsheet `Maj+F9` dès l'installation.** Les nouveaux utilisateurs ont immédiatement un raccourci fonctionnel pour le cheatsheet des commandes vocales — auparavant il était shippé en « Désactivé » et nécessitait un choix manuel dans l'assistant.
+- **Le warning « No GPU detected » ne fuit plus dans votre texte** quand vous tournez le paquet CUDA sur une machine sans driver NVIDIA (VM, serveur headless). La transcription, la traduction et le post-traitement restent propres.
+- **Les transcriptions Whisper de fichiers de plus de ~25 min** ne timeoutent plus avant que le daemon ait fini (le timeout interne était calibré pour Parakeet, qui est ~10× plus rapide). Le changement est invisible pour les utilisateurs Parakeet / Canary.
+
+### Installation & packaging
+
+- **`dictee-cuda` et `dictee-plasmoid` s'installent désormais ensemble sur Debian/Ubuntu.** Auparavant `dpkg` refusait les deux à la fois car ils revendiquaient tous deux le même fichier plasmoid. Le fichier widget est désormais shippé uniquement avec les variantes cpu/cuda — `dictee-plasmoid` garde le dossier d'auto-découverte pour les installs system-wide (même structure que le rpm, qui marchait déjà).
+- **L'install CUDA Arch ne télécharge plus 1,5 Go de libs NVIDIA sur une machine CPU-only.** Les autres formats (deb / rpm / tarball) sautaient déjà cette étape depuis v1.3.2 ; Arch était le dernier à rattraper.
+- **Cinq paquets système manquants déclarés** (`ffmpeg`, `python3-gi`, `pkexec`, `libkf6config-bin`, `wireplumber`). L'application les utilise mais les descriptions de paquet ne les listaient pas — les fresh installs sur certaines distros manquaient des morceaux (conversion de fichiers audio, tray GNOME, prompts de privilèges, raccourcis KDE, contrôle volume micro).
+- Un nouveau script d'audit interne bloque le build avant release si un paquet système manque des metadata — même classe de régression désormais attrapée au build.
+
+### Mise à jour
+
+- **Aucune migration de config nécessaire.** v1.3.4 lit vos réglages et modèles v1.3.3 tels quels.
+- **Aucun réglage à changer pour les fichiers longs.** `dictee-transcribe` choisit automatiquement le pipeline découpé.
+
+---
+
+## v1.3.3
 
 Sortie **2026-05-07**. Release de correction qui adresse les bugs silencieux sur fresh install cross-distro — particulièrement Arch où les hooks `.install` n'avaient pas le `usermod` et `python-evdev` était `optdepends`. Clôture aussi [#5](https://github.com/rcspam/dictee/issues/5) (faux positif NVIDIA sur AMD) et [#6](https://github.com/rcspam/dictee/issues/6) (persistance du toggle PP-traduction + combo de langue LibreTranslate).
 

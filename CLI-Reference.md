@@ -252,7 +252,7 @@ transcribe-diarize <audio.wav> \
   [--lang <xx>] [--format=plain|rttm|json|srt]
 ```
 
-**Caveats:** bound by Parakeet VRAM cap (~10–15 min on 8 GB). See [Diarization#combined-transcription-mode](Diarization#combined-transcription-mode).
+**Caveats:** the single-shot binary hits a ~5:20 min hard cap on every GPU due to a known bug in the Parakeet-TDT v3 model. For long files, use `transcribe-diarize-batch` (see below) or `dictee-transcribe` (the GUI), which auto-routes through the chunked binary since v1.3.4. More context: [Diarization#combined-transcription-mode](Diarization#combined-transcription-mode).
 
 ---
 
@@ -271,9 +271,9 @@ transcribe-stream-diarize <audio.wav> \
 
 ---
 
-### `transcribe-diarize-batch` (v1.3 final)
+### `transcribe-diarize-batch`
 
-Chunked pipeline for long audio with diarization. Runs Sortformer once globally, chunks the audio, transcribes each chunk with Parakeet, merges speaker labels via timestamps.
+Chunked pipeline for long audio with diarization. Runs Sortformer once globally, splits the audio, transcribes each chunk with Parakeet, then merges speaker labels via timestamps. Each chunk stays under the ~5:20 min Parakeet bug, so audio of any length works (54-min keynote diarized in 122 s on 8 GB).
 
 **Synopsis:**
 
@@ -285,7 +285,7 @@ transcribe-diarize-batch <audio.wav> \
   [--lang <xx>] [--format=plain|rttm|json|srt]
 ```
 
-Target: v1.3 final. Binary is compiled in RC1 but not wired into the UI yet.
+Since v1.3.4, `dictee-transcribe` (the GUI) wires this binary automatically for any file long enough to benefit from chunking — no manual invocation needed.
 
 ---
 

@@ -184,7 +184,7 @@ dictee-test-rules [--loop] [--wav <fichier>] [--rules <chemin>] [--lang <xx>]
 | `transcribe-client` | Client daemon + enregistrement micro |
 | `transcribe-diarize` | Sortformer + Parakeet-TDT en un appel |
 | `transcribe-stream-diarize` | Sortformer + Nemotron (EN seul) en streaming |
-| `transcribe-diarize-batch` | Pipeline chunked pour audio long (v1.3 finale) |
+| `transcribe-diarize-batch` | Pipeline chunked pour audio long (auto-utilisé par `dictee-transcribe` depuis v1.3.4) |
 
 Socket path : `$XDG_RUNTIME_DIR/transcribe.sock` (défaut `/run/user/$UID/transcribe.sock`).
 

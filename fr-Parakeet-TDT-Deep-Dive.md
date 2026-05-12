@@ -131,7 +131,7 @@ Le prétraitement est implémenté dans `src/audio.rs` et matche la recette de r
 
 ## Utilisation VRAM & limites durée
 
-Parakeet-TDT charge le **mel-spectrogramme entier en une passe** (pas de chunking) — cela rend l'inférence sur utterances courtes très rapide mais crée un plafond VRAM strict sur audio long.
+Parakeet-TDT charge le **mel-spectrogramme entier en une passe** (pas de chunking). La consommation VRAM théorique croît linéairement avec la durée audio :
 
 | Durée audio | Taille tenseur mel | VRAM pendant encodeur | VRAM totale (modèle + mel + activations) |
 |-------------|---------------------|------------------------|-------------------------------------------|
@@ -142,25 +142,37 @@ Parakeet-TDT charge le **mel-spectrogramme entier en une passe** (pas de chunkin
 | 15 min | 128 × 90 000 | ~2,7 Go | ~4,0 Go |
 | 30 min | 128 × 180 000 | ~5,5 Go | ~6,8 Go |
 
-**Plafonds pratiques** (en tenant compte du contexte CUDA + autres apps utilisant le GPU) :
+### Le vrai plafond : bug d'attention-mask ONNX ~5:20 min (tout GPU)
 
-| VRAM disponible | Durée audio max pratique |
-|-----------------|----------------------------|
-| 4 Go | ~5 min |
+En pratique, **la CLI brute `transcribe` n'atteint jamais la limite VRAM** — elle heurte d'abord un bug upstream : l'export ONNX du Parakeet-TDT v3 a un **attention-mask à shape fixe** qui plante à **~320 s (5:20 min)** avec :
+
+```
+right operand cannot broadcast on dim 3
+```
+
+**Indépendant de la VRAM** — 8 Go ou 24 Go, l'erreur est la même à la même durée. C'est un bug d'export modèle, pas un problème de pression mémoire. Le CPU est aussi touché (niveau modèle, pas runtime).
+
+Depuis v1.3.4, `dictee-transcribe` route tout fichier plus long que la taille de chunk (180 s) via le pipeline chunked, peu importe le paquet. Chaque chunk reste bien sous le bug 320 s. Le script PTT `dictee` applique aussi un cap `4:30` sur la durée d'enregistrement live pour que le binaire `transcribe` simple qu'il invoque pour les utterances courtes ne heurte jamais le bug — voir le [Changelog](fr-Changelog#v134-stable) pour les détails.
+
+### Plafonds VRAM théoriques (seulement pertinents sur GPU ≤ 4 Go)
+
+Ces plafonds s'appliqueraient *si* le bug ONNX était fixé en upstream. Aujourd'hui ils ne comptent que pour les GPU à faible VRAM qui peuvent OOM sur `/pre_encode/conv/conv.0/Conv` avant d'atteindre le bug 320 s :
+
+| VRAM disponible | Durée audio max pratique (théorique) |
+|-----------------|--------------------------------------|
+| 4 Go | ~5 min (proche du bug ONNX de toute façon) |
 | 6 Go | ~8 min |
-| **8 Go (RTX 4060/4070 laptop typique)** | **~10–15 min** |
+| 8 Go | ~10–15 min |
 | 12 Go | ~20–25 min |
 | 16 Go | ~35 min |
-| 24 Go (RTX 3090/4090/5090) | ~50 min |
+| 24 Go | ~50 min |
 
-**Au-delà du plafond**, vous obtenez une erreur OOM ONNX sur `/pre_encode/conv/conv.0/Conv` pendant la première couche convolutive. Pas d'échec silencieux — le daemon remonte l'erreur à l'utilisateur.
+### Contournements
 
-**Contournements :**
-
-1. **Découper le fichier** en chunks ≤ 10 min (manuellement via `sox` ou `ffmpeg`)
-2. **Utiliser le backend CPU** — lent mais pas de limite VRAM (empreinte RAM ~8 Go pour un fichier d'1 h)
-3. **Basculer sur Whisper** pour audio long (Whisper est chunké nativement)
-4. **Attendre la v1.3 finale** — le chunking automatique avec fusion par overlap est dans la roadmap (prototype validé : keynote de 54 min transcrit en 122 s avec diarisation)
+1. **`dictee-transcribe` (interface) — recommandé depuis v1.3.4.** Route automatiquement tout fichier de plus de 180 s via `transcribe-diarize-batch` (pipeline chunked, chaque chunk reste sous le bug 320 s). Pas de découpage manuel, fonctionne sur tout GPU + CPU.
+2. **`transcribe-diarize-batch` directement** — même pipeline, appelable depuis la CLI avec `--chunk-sec=180`.
+3. **Découper le fichier** en chunks ≤ 5 min (`sox` / `ffmpeg`) et les passer un à un à la CLI brute `transcribe`.
+4. **Basculer sur Whisper** pour audio long (Whisper est chunké nativement et n'est pas affecté par le bug Parakeet).
 
 Voir [Diarization](fr-Diarization#vram--limites-durée) pour le cas spécifique diarisation + Parakeet.
 

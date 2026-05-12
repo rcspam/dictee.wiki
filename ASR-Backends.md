@@ -70,7 +70,7 @@ Switching between backends is instant at runtime via `dictee-switch-backend` or 
 - Runs on CPU (~0.8 s) or GPU (~0.16 s)
 
 **Trade-offs:**
-- Loads the full mel-spectrogram in one pass → VRAM cap ~10–15 min audio on 8 GB GPU
+- The raw command-line `transcribe` tool can't process audio longer than **~5:20 min on any GPU** (a known bug in the Parakeet-TDT v3 model). **`dictee-transcribe` (the graphical app) works around this since v1.3.4 by automatically splitting any longer file into smaller chunks — no manual action needed.**
 - Cannot stream — needs the complete utterance before transcription starts
 - No built-in translation
 

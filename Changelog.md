@@ -7,7 +7,8 @@ This page mirrors the [GitHub release notes](https://github.com/rcspam/dictee/re
 For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always use the [Releases page](https://github.com/rcspam/dictee/releases). For upcoming versions, see the [Roadmap v1.4+](#roadmap-v14) section at the bottom.
 
 ## Table of Contents
-- [v1.3.3 (stable)](#v133-stable)
+- [v1.3.4 (stable)](#v134-stable)
+- [v1.3.3](#v133)
 - [v1.3.2](#v132)
 - [v1.3.1](#v131)
 - [v1.3.0](#v130)
@@ -19,7 +20,43 @@ For the raw release artifacts (`.deb`, `.rpm`, `.plasmoid`, tarballs), always us
 
 ---
 
-## v1.3.3 (stable)
+## v1.3.4 (stable)
+
+Released **2026-05-12**. Hotfix release: long files transcribe correctly on every machine (CPU **and** GPU), `dictee-transcribe` no longer mixes up your tabs, and several silent failures now show clear messages.
+
+🔗 [Release page](https://github.com/rcspam/dictee/releases/tag/v1.3.4) · 11 assets.
+
+### What's new
+
+- **Long-file transcription works for everyone.** Before v1.3.4, only CUDA users could transcribe files longer than 5 min — CPU users hit a model bug with no recovery. Now any file longer than 3 minutes is automatically split into chunks and reassembled, on every machine. Tested up to 54 min keynotes.
+- **Live dictation: a clear limit per ASR backend, no more silent crashes.** Some backends can't safely handle very long recordings (Canary runs out of GPU memory around 3 min, Parakeet hits a model bug at 5:20 min). If you record beyond the safe limit (Canary 2:30, Parakeet 4:30), `dictee` now stops cleanly with a clear notification and saves your audio to `/tmp/dictee-long-<timestamp>.wav` so you can open it in `dictee-transcribe` instead. Whisper and Vosk stream natively and stay uncapped.
+- **`dictee-transcribe`: tabs stay independent.** Previously, starting a transcription in one tab could overwrite the editor, audio player, speaker labels or timeline markers of another tab you were reviewing. Each transcription now stays in its own tab, even while you browse the others.
+- **Translation skips now visible.** When a translation can't run (no target language picked, source language matches the target), `dictee-transcribe` shows a red status message in your language (fr / de / es / it / pt / uk) — previously it just silently did nothing.
+- **Diarization works with multilingual files even when Canary is your live-dictation backend.** Before, diarizing a file whose language was different from your dictation language produced gibberish silently. Diarization now uses Parakeet (multilingual auto-detect) for these files. Costs ~5–10 s extra to load the model, much better than wrong text.
+
+### Other fixes
+
+- **Recovery after a stopped daemon.** If `dictee-transcribe` stops the speech daemon to free GPU memory and then runs into an issue, push-to-talk dictation now resumes automatically instead of staying broken until you restart the service manually.
+- **Recovery after a stuck push-to-talk state.** If a previous transcription was killed (out of memory, crash, signal), pressing F9 again now resets properly instead of silently blocking all further dictation.
+- **Default cheatsheet shortcut is `Shift+F9` out of the box.** New users immediately get the voice-commands cheatsheet hotkey — previously it shipped as "Disabled" and required a manual choice in the setup wizard.
+- **"No GPU detected" warning no longer leaks into your text** when running the CUDA build on a machine without an NVIDIA driver (VM, headless server). The transcription, translation and post-processing stay clean.
+- **Whisper transcriptions of files longer than ~25 min** no longer time out before the daemon finishes (the internal timeout was tuned for Parakeet, which is ~10× faster). The change is invisible for Parakeet / Canary users.
+
+### Installation & packaging
+
+- **`dictee-cuda` and `dictee-plasmoid` now install together on Debian/Ubuntu.** Previously `dpkg` refused both at the same time because they both claimed the same plasmoid file. The widget file now ships only with the cpu/cuda variants — `dictee-plasmoid` keeps the auto-discovery directory for system-wide installs (same structure as the rpm, which always worked).
+- **Arch CUDA install no longer downloads 1.5 GB of NVIDIA libraries on a CPU-only machine.** The other formats (deb / rpm / tarball) already skipped this since v1.3.2; Arch was the last one to catch up.
+- **Five missing system packages declared** (`ffmpeg`, `python3-gi`, `pkexec`, `libkf6config-bin`, `wireplumber`). The app uses them but the package descriptions didn't list them — fresh installs on some distros were missing pieces (audio file conversion, GNOME tray, privilege prompts, KDE shortcuts, mic volume control).
+- A new internal audit script blocks the build before release if a system package is missing from the metadata — same class of regression caught at build time from now on.
+
+### Upgrading
+
+- **No configuration migration needed.** v1.3.4 reads your v1.3.3 settings and models as-is.
+- **No setting to change for long files.** `dictee-transcribe` picks the chunked pipeline automatically.
+
+---
+
+## v1.3.3
 
 Released **2026-05-07**. Patch release fixing silent breakage on fresh installs across distros — particularly Arch where `.install` hooks were missing `usermod` and `python-evdev` was an `optdepends`. Also closes [#5](https://github.com/rcspam/dictee/issues/5) (NVIDIA false positive on AMD) and [#6](https://github.com/rcspam/dictee/issues/6) (PP-translate toggle persistence + LibreTranslate language combo).
 

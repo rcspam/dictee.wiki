@@ -104,12 +104,13 @@ Failed to allocate memory for requested buffer of size 1073741824
  on /pre_encode/conv/conv.0/Conv
 ```
 
-**Cause :** Parakeet-TDT charge le mel-spectrogramme complet en une passe. Sur 8 Go VRAM, plafond pratique ~15 minutes.
+**Cause :** Un bug connu dans le modèle Parakeet-TDT v3 fait planter l'outil en ligne de commande brut `transcribe` sur tout audio de plus de **~5:20 min sur tout GPU**. L'erreur exacte dans les logs est `right operand cannot broadcast on dim 3`. Sur les GPU bas de gamme avec ≤ 4 Go de mémoire vidéo, vous pouvez heurter une erreur de mémoire (`Failed to allocate memory` sur `/pre_encode/conv/conv.0/Conv`) sur un fichier légèrement plus court. Dans les deux cas, le contournement est le même — utiliser le pipeline découpé. Voir [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](fr-Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée) pour les détails techniques.
 
 **Fix :**
-- **Court terme :** découper le fichier en chunks ≤ 10 min avec `sox` ou `ffmpeg`
-- **Alternative :** utiliser backend CPU : `DICTEE_FORCE_CPU=1 dictee-switch-backend asr parakeet`
-- **Pour les meetings :** attendre le pipeline chunked v1.3 finale (`transcribe-diarize-batch`)
+- **Le plus simple (depuis v1.3.4) :** ouvrir le fichier dans `dictee-transcribe` (l'interface graphique). Elle découpe automatiquement les fichiers longs en morceaux plus petits (180 s chacun, bien sous le bug) et les réassemble. Aucun découpage manuel, aucun plafond.
+- **Alternative ligne de commande :** utiliser `transcribe-diarize-batch <fichier>` au lieu du `transcribe` brut (voir [CLI-Reference#transcribe-diarize-batch](fr-CLI-Reference#transcribe-diarize-batch)).
+- **Si aucune des deux n'est disponible :** découper le fichier manuellement en morceaux de 5 minutes ou moins (par ex. `ffmpeg -i input.wav -f segment -segment_time 300 chunks-%03d.wav`) et transcrire chacun séparément.
+- **Note :** le backend CPU n'aide pas — le bug est dans le modèle lui-même, pas dans le driver GPU.
 
 Voir [Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée](fr-Parakeet-TDT-Deep-Dive#utilisation-vram--limites-durée) pour la matrice complète.
 

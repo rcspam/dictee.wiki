@@ -28,7 +28,7 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 
 ### Speech recognition (ASR)
 - [ASR-Backends](ASR-Backends) — comparison table, when to choose each backend
-- [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive) — main model, 25 languages, VRAM limits, 10–15 min caps
+- [Parakeet-TDT-Deep-Dive](Parakeet-TDT-Deep-Dive) — main model, 25 languages, ~5:20 min cap when called from the command line (worked around in `dictee-transcribe` since v1.3.4)
 - [Canary-1B-Deep-Dive](Canary-1B-Deep-Dive) — encoder-decoder with built-in translation, 7 languages, best accuracy
 
 ### Translation
@@ -42,7 +42,7 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 - [Numbers-Dates-Continuation](Numbers-Dates-Continuation) — cardinal/ordinal/versions/decimals/times + continuation buffer
 
 ### Diarization & CLI
-- [Diarization](Diarization) — Sortformer, up to 4 speakers, VRAM limits, batch chunked (v1.4)
+- [Diarization](Diarization) — Sortformer, up to 4 speakers, universal chunked pipeline (no VRAM cap on long files since v1.3.4)
 - [CLI-Reference](CLI-Reference) — every command: `dictee`, `dictee-switch-backend`, Rust binaries
 
 ### Reference

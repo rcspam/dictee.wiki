@@ -70,7 +70,7 @@ Le changement de backend est instantané à l'exécution via `dictee-switch-back
 - Tourne sur CPU (~0,8 s) ou GPU (~0,16 s)
 
 **Compromis :**
-- Charge le mel-spectrogramme complet en une passe → plafond VRAM ~10–15 min audio sur GPU 8 Go
+- L'outil en ligne de commande brut `transcribe` ne peut pas traiter d'audio de plus de **~5:20 min sur tout GPU** (un bug connu dans le modèle Parakeet-TDT v3). **`dictee-transcribe` (l'interface graphique) contourne ce bug depuis v1.3.4 en découpant automatiquement tout fichier plus long en morceaux plus petits — aucune action manuelle nécessaire.**
 - Impossible de streamer — nécessite l'utterance complète avant de démarrer la transcription
 - Pas de traduction intégrée
 

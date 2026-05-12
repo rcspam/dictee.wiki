@@ -131,7 +131,7 @@ Pre-processing is implemented in `src/audio.rs` and matches the reference NeMo r
 
 ## VRAM usage & duration limits
 
-Parakeet-TDT loads the **entire mel-spectrogram at once** (no chunking) — this makes short-utterance inference very fast but creates a hard VRAM ceiling on long audio.
+Parakeet-TDT loads the **entire mel-spectrogram at once** (no chunking). The theoretical VRAM consumption grows linearly with audio duration:
 
 | Audio duration | Mel tensor size | VRAM during encoder | Total VRAM (model + mel + activations) |
 |----------------|-----------------|---------------------|-----------------------------------------|
@@ -142,24 +142,37 @@ Parakeet-TDT loads the **entire mel-spectrogram at once** (no chunking) — this
 | 15 min | 128 × 90 000 | ~2.7 GB | ~4.0 GB |
 | 30 min | 128 × 180 000 | ~5.5 GB | ~6.8 GB |
 
-**Practical caps** (accounting for CUDA context + other apps using the GPU):
+### The real cap: ~5:20 min ONNX attention-mask bug (every GPU)
 
-| VRAM available | Max practical audio duration |
-|----------------|------------------------------|
-| 4 GB | ~5 min |
+In practice, **the raw `transcribe` CLI never reaches the VRAM limit** — it hits an upstream bug first: the Parakeet-TDT v3 ONNX export has a **fixed-shape attention mask** that crashes at **~320 s (5:20 min)** with:
+
+```
+right operand cannot broadcast on dim 3
+```
+
+**This is independent of VRAM** — 8 GB or 24 GB, the error is the same at the same duration. It's a model-export bug, not a memory pressure issue. CPU is affected too (model-level, not runtime-level).
+
+Since v1.3.4, `dictee-transcribe` routes any file longer than the chunk size (180 s) through the chunked pipeline, regardless of build flavor. Each chunk stays well under the 320 s bug. The `dictee` PTT script also enforces a `4:30` cap on live recording duration so the simple `transcribe` binary it invokes for short utterances never hits the bug — see the [Changelog](Changelog#v134-stable) for details.
+
+### Theoretical VRAM caps (only relevant on ≤ 4 GB GPUs)
+
+These caps would apply *if* the ONNX bug were fixed upstream. Today they only matter for low-VRAM GPUs that may OOM on `/pre_encode/conv/conv.0/Conv` before reaching the 320 s bug:
+
+| VRAM available | Max practical audio duration (theoretical) |
+|----------------|--------------------------------------------|
+| 4 GB | ~5 min (close to the ONNX bug anyway) |
 | 6 GB | ~8 min |
-| **8 GB (typical laptop RTX 4060/4070)** | **~10–15 min** |
+| 8 GB | ~10–15 min |
 | 12 GB | ~20–25 min |
 | 16 GB | ~35 min |
-| 24 GB (RTX 3090/4090/5090) | ~50 min |
+| 24 GB | ~50 min |
 
-**Past the cap**, you get an ONNX OOM error on `/pre_encode/conv/conv.0/Conv` during the first convolution layer. There is no silent failure — the daemon returns an error to the user.
+### Workarounds
 
-**Workarounds:**
-
-1. **Split the file** into ≤ 10-min chunks (manually via `sox` or `ffmpeg`)
-2. **Use CPU backend** — slow but no VRAM limit (RAM footprint ~8 GB for a 1-hour file)
-3. **Switch to Whisper** for long audio (Whisper is chunked natively)
+1. **`dictee-transcribe` (GUI) — recommended since v1.3.4.** Auto-routes any file longer than 180 s through `transcribe-diarize-batch` (chunked pipeline, each chunk stays under the 320 s bug). No manual split, works on every GPU + CPU.
+2. **`transcribe-diarize-batch` directly** — same pipeline, callable from CLI with `--chunk-sec=180`.
+3. **Split the file** into ≤ 5-min chunks (`sox` / `ffmpeg`) and feed them one by one to the raw `transcribe` CLI.
+4. **Switch to Whisper** for long audio (Whisper is chunked natively and unaffected by the Parakeet bug).
 4. **Wait for v1.3 final** — automatic chunking with overlap merging is in the roadmap (prototype validated: 54-min keynote transcribed in 122 s with diarization)
 
 See [Diarization](Diarization#vram-duration-limits) for the specific diarization + Parakeet case.

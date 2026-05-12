@@ -20,7 +20,7 @@ No effective duration limit; memory is bounded by the chunk size.
 
 ### Batch chunked mode (`transcribe-diarize-batch`, default for the UI)
 
-The single-shot `transcribe-diarize` loads the full mel into VRAM at once → Parakeet alone tops out around **~10–15 min on 8 GB**. The chunked pipeline (v1.3+) lifts that ceiling and is what the Transcribe UI launches automatically when audio > 10 min + diarize ON + CUDA build is detected.
+The single-shot `transcribe-diarize` runs Parakeet against the full mel in one pass → Parakeet alone hits a **~5:20 min hard cap on every GPU** due to a fixed-shape attention mask in the Parakeet-TDT v3 ONNX export (independent of VRAM — see [project-parakeet-tdt-attention-mask-bug](https://github.com/rcspam/dictee/issues) tracking). The chunked pipeline `transcribe-diarize-batch` keeps each chunk under 320 s and lifts the ceiling. Since v1.3.4, the `dictee-transcribe` UI auto-routes any file longer than one chunk through it, regardless of GPU build or diarize toggle.
 
 Pipeline:
 1. Run Sortformer **once** on full audio (streaming, no cap)
@@ -40,7 +40,7 @@ Edge cases:
 
 | Binary | Purpose | ASR backend | Streaming | Max duration |
 |---|---|---|---|---|
-| `transcribe-diarize` | File mode, single-shot | Parakeet-TDT | ❌ | ~15 min on 8 GB |
+| `transcribe-diarize` | File mode, single-shot | Parakeet-TDT | ❌ | ~5:20 min (ONNX attention-mask bug, any GPU) |
 | `transcribe-stream-diarize` | File mode, streaming | Nemotron (EN) | ✅ | unlimited |
 | `transcribe-diarize-batch` | File mode, chunked | Parakeet-TDT | ⚠ chunked | unlimited |
 

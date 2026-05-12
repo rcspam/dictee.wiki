@@ -20,7 +20,7 @@ Pas de limite de durée effective ; la mémoire est bornée par la taille du chu
 
 ### Mode batch chunked (`transcribe-diarize-batch`, défaut UI)
 
-Le `transcribe-diarize` mono-coup charge le mel complet en VRAM d'un coup → Parakeet seul plafonne ~10–15 min sur 8 GB. Le pipeline chunked (v1.3+) lève ce plafond, et c'est ce que la fenêtre Transcribe lance auto si audio > 10 min + diarize coché + paquet CUDA détecté.
+Le `transcribe-diarize` mono-coup fait tourner Parakeet sur le mel complet en une passe → Parakeet seul heurte un **plafond dur ~5:20 min sur tout GPU** à cause d'un attention-mask à shape fixe dans l'export ONNX du Parakeet-TDT v3 (indépendant de la VRAM). Le pipeline chunked `transcribe-diarize-batch` garde chaque chunk sous 320 s et lève le plafond. Depuis v1.3.4, l'interface `dictee-transcribe` route automatiquement tout fichier plus long qu'un chunk par lui, quel que soit le paquet GPU ou l'état du toggle diarize.
 
 Pipeline :
 1. Sortformer **une fois** sur l'audio complet (streaming, sans cap)
@@ -40,7 +40,7 @@ Edge cases :
 
 | Binaire | Usage | Backend ASR | Streaming | Durée max |
 |---|---|---|---|---|
-| `transcribe-diarize` | Fichier, mono-coup | Parakeet-TDT | ❌ | ~15 min sur 8 GB |
+| `transcribe-diarize` | Fichier, mono-coup | Parakeet-TDT | ❌ | ~5:20 min (bug attention-mask ONNX, tout GPU) |
 | `transcribe-stream-diarize` | Fichier, streaming | Nemotron (EN) | ✅ | illimité |
 | `transcribe-diarize-batch` | Fichier, chunked | Parakeet-TDT | ⚠ chunked | illimité |
 
