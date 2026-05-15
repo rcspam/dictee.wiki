@@ -241,6 +241,7 @@ Configuration runtime. Définir via `dictee.conf` ou exporter dans votre shell :
 |-----|--------|-------------|
 | `DICTEE_FORCE_CPU` | `0` | Forcer CPU même si GPU disponible |
 | `DICTEE_INTRA_THREADS` | *(auto)* | Nombre de threads intra-op ONNX Runtime (défaut : `min(8, nproc)`). Diminuer (2-4) pour économiser la batterie ou partager le CPU avec d'autres tâches. Ne pas dépasser le nombre de threads CPU. |
+| `DICTEE_PARAKEET_QUANT` | *(auto)* | Variante du modèle Parakeet : `int8` (~670 Mo, ~34 % plus rapide sur CPU avec AVX-VNNI) ou `fp32` (~2,4 Go, plus rapide sur GPU). Les deux variantes peuvent cohabiter sur disque ; cette variable choisit laquelle charger. Défaut : auto-détecté selon VRAM (int8 si &lt; 4 Go ou CPU uniquement, sinon fp32). |
 | `DICTEE_DEBUG` | `0` | Logging verbeux |
 | `DICTEE_STATE_DIR` | `/dev/shm` | Override emplacement fichiers d'état |
 

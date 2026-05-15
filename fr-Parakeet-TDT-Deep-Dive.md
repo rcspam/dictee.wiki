@@ -277,6 +277,46 @@ Des symlinks vers ces chemins peuvent aussi vivre à `~/.config/dictee/models/td
 
 ---
 
+## Choix de quantization — FP32 vs int8
+
+dictee supporte deux variantes de Parakeet-TDT 0.6B v3, téléchargeables indépendamment. Les deux peuvent cohabiter sur disque ; la variante active est sélectionnée par la variable d'environnement `DICTEE_PARAKEET_QUANT` (ou la combobox « Active Parakeet variant » dans `dictee-setup`).
+
+### Comparaison (mesurée sur i7-13700H + RTX 4070 Laptop, audio 16 s, daemon préchargé, médiane 7 runs)
+
+| Aspect | FP32 (défaut GPU) | int8 (recommandé CPU / low-VRAM) |
+|---|---|---|
+| Empreinte disque | 2,4 Go (`encoder-model.onnx` + `.data` + `decoder_joint-model.onnx`) | **670 Mo** (`encoder-model.int8.onnx` + `decoder_joint-model.int8.onnx`) |
+| Latence GPU (RTX 4070) | **0,18 s** ⚡ | 1,12 s (l'EP CUDA d'ONNX Runtime n'optimise pas bien les ops int8) |
+| Pic VRAM GPU | 3,5 Go | **442 Mo** (–87 %) |
+| Latence CPU (8 threads, AVX-VNNI) | 1,17 s | **0,77 s** (–34 %) |
+| Perte WER vs FP32 | référence | **~0–1 %** (généralement identique ou simple différence d'accord pluriel) |
+
+### Quelle variante installer
+
+| Votre matériel | Recommandation |
+|---|---|
+| Système CPU uniquement | **int8** — ~34 % plus rapide grâce à AVX-VNNI ; pas de fallback CUDA possible pour FP32 |
+| GPU avec < 4 Go VRAM | **int8** — risque OOM au chargement avec FP32 |
+| GPU avec ≥ 4 Go VRAM | **FP32** — plus rapide sur CUDA ; int8 est 6× plus lent sur GPU (limitation actuelle de l'ONNX Runtime) |
+| GPU 6-8 Go partagé avec Ollama / autres apps ML | int8 si budget VRAM serré, FP32 sinon |
+
+`dictee-setup` détecte automatiquement votre matériel et pré-sélectionne la variante recommandée. Vous pouvez installer les deux et basculer à l'exécution via la combobox.
+
+### Basculement à l'exécution
+
+```bash
+# Éditer ~/.config/dictee.conf
+DICTEE_PARAKEET_QUANT=int8
+
+# Ou temporairement pour une session daemon
+DICTEE_PARAKEET_QUANT=int8 transcribe audio.wav
+
+# Redémarrer le daemon pour appliquer
+systemctl --user restart dictee.service
+```
+
+---
+
 ## Benchmarks
 
 Mesurés sur TUXEDO InfinityBook Pro Gen8 (MK2) — Intel Core i7-13700H, RTX 4070 Laptop 8 Go, TUXEDO OS (kernel 6.17, NVIDIA 590.48.01) :

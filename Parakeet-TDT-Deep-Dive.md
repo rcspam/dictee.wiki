@@ -278,6 +278,46 @@ Symlinks to these paths can also live at `~/.config/dictee/models/tdt/` for debu
 
 ---
 
+## Quantization choice — FP32 vs int8
+
+dictee supports two variants of Parakeet-TDT 0.6B v3, downloaded independently. Both can coexist on disk; select the active one via the `DICTEE_PARAKEET_QUANT` env var (or the "Active Parakeet variant" combobox in `dictee-setup`).
+
+### Comparison (measured on i7-13700H + RTX 4070 Laptop, audio 16 s, daemon preloaded, 7 runs median)
+
+| Aspect | FP32 (default GPU) | int8 (recommended CPU / low-VRAM) |
+|---|---|---|
+| Disk footprint | 2.4 GB (`encoder-model.onnx` + `.data` + `decoder_joint-model.onnx`) | **670 MB** (`encoder-model.int8.onnx` + `decoder_joint-model.int8.onnx`) |
+| GPU latency (RTX 4070) | **0.18 s** ⚡ | 1.12 s (CUDA EP doesn't optimize int8 ops well) |
+| GPU VRAM peak | 3.5 GB | **442 MB** (–87 %) |
+| CPU latency (8 threads, AVX-VNNI) | 1.17 s | **0.77 s** (–34 %) |
+| WER loss vs FP32 | reference | **~0–1 %** (typically identical or single accord-pluriel difference) |
+
+### Which one to install
+
+| Your hardware | Recommendation |
+|---|---|
+| CPU-only system | **int8** — faster (~34 %) thanks to AVX-VNNI; FP32 has no CUDA acceleration to fall back on |
+| GPU with < 4 GB VRAM | **int8** — FP32 risks OOM at load time |
+| GPU with ≥ 4 GB VRAM | **FP32** — fastest on CUDA; int8 is 6× slower on GPU (current ONNX Runtime limitation) |
+| GPU 6-8 GB VRAM shared with Ollama / other ML apps | int8 if VRAM budget is tight, FP32 otherwise |
+
+`dictee-setup` auto-detects your hardware and pre-selects the recommended variant. You can install both and switch at runtime via the combobox.
+
+### Switching at runtime
+
+```bash
+# Edit ~/.config/dictee.conf
+DICTEE_PARAKEET_QUANT=int8
+
+# Or temporarily for one daemon session
+DICTEE_PARAKEET_QUANT=int8 transcribe audio.wav
+
+# Restart daemon to apply
+systemctl --user restart dictee.service
+```
+
+---
+
 ## Benchmarks
 
 Measured on a TUXEDO InfinityBook Pro Gen8 (MK2) — Intel Core i7-13700H, RTX 4070 Laptop 8 GB, TUXEDO OS (kernel 6.17, NVIDIA 590.48.01):
