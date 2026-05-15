@@ -10,7 +10,7 @@ Ce wiki est le compagnon technique du [README](https://github.com/rcspam/dictee/
 
 **Je veux l'installer** → [Installation](fr-Installation) · [Setup-Wizard](fr-Setup-Wizard) · [GPU-Setup](fr-GPU-Setup)
 
-**Je veux comprendre son fonctionnement** → [ASR-Backends](fr-ASR-Backends) · [Post-Processing-Overview](fr-Post-Processing-Overview) · [Translation](fr-Translation) · [Configuration](fr-Configuration)
+**Je veux comprendre son fonctionnement** → [How-It-Works](fr-How-It-Works) (vue d'ensemble, accessible aux non-développeurs) · [ASR-Backends](fr-ASR-Backends) · [Post-Processing-Overview](fr-Post-Processing-Overview) · [Translation](fr-Translation) · [Configuration](fr-Configuration)
 
 **Je veux contribuer ou compiler depuis les sources** → [Developer-Guide](fr-Developer-Guide) · [Building from source](fr-Developer-Guide#compiler-depuis-les-sources) · [Testing](fr-Developer-Guide#tests)
 

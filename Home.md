@@ -10,7 +10,7 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 
 **I want to install it** → [Installation](Installation) · [Setup-Wizard](Setup-Wizard) · [GPU-Setup](GPU-Setup)
 
-**I want to understand how it works** → [ASR-Backends](ASR-Backends) · [Post-Processing-Overview](Post-Processing-Overview) · [Translation](Translation) · [Configuration](Configuration)
+**I want to understand how it works** → [How-It-Works](How-It-Works) (overview for non-developers) · [ASR-Backends](ASR-Backends) · [Post-Processing-Overview](Post-Processing-Overview) · [Translation](Translation) · [Configuration](Configuration)
 
 **I want to contribute or build from source** → [Developer-Guide](Developer-Guide) · [Building from source](Developer-Guide#building-from-source) · [Testing](Developer-Guide#testing)
 
