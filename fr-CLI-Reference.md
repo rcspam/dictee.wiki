@@ -240,6 +240,7 @@ Configuration runtime. Définir via `dictee.conf` ou exporter dans votre shell :
 | Var | Défaut | Description |
 |-----|--------|-------------|
 | `DICTEE_FORCE_CPU` | `0` | Forcer CPU même si GPU disponible |
+| `DICTEE_INTRA_THREADS` | *(auto)* | Nombre de threads intra-op ONNX Runtime (défaut : `min(8, nproc)`). Diminuer (2-4) pour économiser la batterie ou partager le CPU avec d'autres tâches. Ne pas dépasser le nombre de threads CPU. |
 | `DICTEE_DEBUG` | `0` | Logging verbeux |
 | `DICTEE_STATE_DIR` | `/dev/shm` | Override emplacement fichiers d'état |
 

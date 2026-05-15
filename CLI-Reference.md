@@ -326,6 +326,7 @@ Runtime configuration. Set via `dictee.conf` or exported in your shell:
 | Var | Default | Description |
 |-----|---------|-------------|
 | `DICTEE_FORCE_CPU` | `0` | Force CPU even if GPU is available |
+| `DICTEE_INTRA_THREADS` | *(auto)* | ONNX Runtime intra-op thread count (default: `min(8, nproc)`). Lower (2-4) to save battery on laptops or share CPU with other workloads. Do not exceed your CPU thread count. |
 | `DICTEE_DEBUG` | `0` | Verbose logging |
 | `DICTEE_STATE_DIR` | `/dev/shm` | Override state file location |
 
