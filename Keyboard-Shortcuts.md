@@ -208,6 +208,64 @@ ESC=1   SPACE=57
 
 Use `evtest` to find custom keys (e.g. media keys on laptops).
 
+### Triggering dictation with a mouse button or a custom key
+
+If you want to start dictation with something other than a real keyboard key — a spare mouse button, a USB foot pedal, a programmable mini-keyboard — you're probably using a tool like **logiops** (for Logitech mice), **keyd**, **kanata**, **xremap**, **input-remapper**, or similar.
+
+These tools work by creating a small "fake keyboard" that sends the key of your choice (F9, for example). The catch: dictee **ignores these fake keyboards by default**, because it uses one itself internally and doesn't want to listen to its own output.
+
+**The easy way: from the setup UI**
+
+Open `dictee-setup` → tab **Shortcuts** → field **Extra input devices** → click **Detect…**. A dialog lists the virtual keyboards present on your system; check the one(s) you want dictee to listen to, click OK, then Apply. The daemon restarts on its own.
+
+**The manual way: editing the config file**
+
+1. List the input devices on your system:
+
+   ```bash
+   cat /proc/bus/input/devices | grep -E "^N:|^H:.*kbd"
+   ```
+
+2. Find the line matching your remapping tool. Common names:
+
+   | Tool | Typical name |
+   |---|---|
+   | logiops | `LogiOps Virtual Input` |
+   | keyd | `keyd virtual keyboard` |
+   | kanata | `Kanata Virtual KB` |
+   | xremap | `xremap` |
+   | input-remapper | `<your source device name> mapped` |
+
+3. Open `~/.config/dictee.conf` and add this line (replace with your own name):
+
+   ```ini
+   DICTEE_PTT_EXTRA_DEVICES="LogiOps Virtual Input"
+   ```
+
+   Several devices, comma-separated:
+
+   ```ini
+   DICTEE_PTT_EXTRA_DEVICES="LogiOps Virtual Input,keyd virtual keyboard"
+   ```
+
+   You don't need the full name — a fragment is enough, and capitals don't matter:
+
+   ```ini
+   DICTEE_PTT_EXTRA_DEVICES="logiops,keyd"
+   ```
+
+4. Restart dictee:
+
+   ```bash
+   systemctl --user restart dictee-ptt.service
+   ```
+
+That's it — your mouse button (or foot pedal, or programmable key) now triggers dictation just like a real keyboard key would.
+
+**A safety net stays on:** dictee always ignores its own internal injection devices (`dotool`, `dictee-ptt-passthrough`) no matter what you write in this option. You can't break anything by adding too many names.
+
+*Available since version 1.3.5.*
+
 ---
 
 ## Double-tap mode

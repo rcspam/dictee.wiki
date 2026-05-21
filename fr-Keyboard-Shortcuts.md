@@ -208,6 +208,64 @@ ESC=1   SPACE=57
 
 Utilisez `evtest` pour trouver des touches personnalisées (p. ex. touches média sur portables).
 
+### Déclencher la dictée avec un bouton de souris ou une touche personnalisée
+
+Si vous voulez démarrer la dictée avec autre chose qu'une vraie touche de clavier — un bouton de souris en plus, un pédalier USB, un mini-clavier programmable — vous utilisez probablement un outil comme **logiops** (souris Logitech), **keyd**, **kanata**, **xremap**, **input-remapper**, ou similaire.
+
+Ces outils fonctionnent en créant un petit « faux clavier » qui envoie la touche de votre choix (F9 par exemple). Souci : dictée **ignore ces faux claviers par défaut**, parce qu'elle s'en sert elle-même en interne et veut éviter d'écouter sa propre sortie.
+
+**La méthode facile : depuis l'interface de configuration**
+
+Ouvrez `dictee-setup` → onglet **Raccourcis** → champ **Périphériques d'entrée supplémentaires** → cliquez sur **Détecter…**. Une fenêtre liste les claviers virtuels présents sur votre système ; cochez ceux que dictée doit écouter, validez par OK, puis Appliquer. Le daemon redémarre tout seul.
+
+**La méthode manuelle : éditer le fichier de configuration**
+
+1. Listez les périphériques d'entrée de votre système :
+
+   ```bash
+   cat /proc/bus/input/devices | grep -E "^N:|^H:.*kbd"
+   ```
+
+2. Trouvez la ligne qui correspond à votre outil. Noms courants :
+
+   | Outil | Nom typique |
+   |---|---|
+   | logiops | `LogiOps Virtual Input` |
+   | keyd | `keyd virtual keyboard` |
+   | kanata | `Kanata Virtual KB` |
+   | xremap | `xremap` |
+   | input-remapper | `<nom de votre périphérique source> mapped` |
+
+3. Ouvrez `~/.config/dictee.conf` et ajoutez cette ligne (en remplaçant par votre nom) :
+
+   ```ini
+   DICTEE_PTT_EXTRA_DEVICES="LogiOps Virtual Input"
+   ```
+
+   Plusieurs périphériques, séparés par des virgules :
+
+   ```ini
+   DICTEE_PTT_EXTRA_DEVICES="LogiOps Virtual Input,keyd virtual keyboard"
+   ```
+
+   Pas besoin du nom complet — un fragment suffit, et les majuscules ne comptent pas :
+
+   ```ini
+   DICTEE_PTT_EXTRA_DEVICES="logiops,keyd"
+   ```
+
+4. Redémarrez dictée :
+
+   ```bash
+   systemctl --user restart dictee-ptt.service
+   ```
+
+C'est tout — votre bouton de souris (ou pédalier, ou touche programmable) déclenche maintenant la dictée comme s'il s'agissait d'une vraie touche du clavier.
+
+**Une sécurité reste active :** dictée continue d'ignorer ses propres outils internes (`dotool`, `dictee-ptt-passthrough`) peu importe ce que vous mettez dans cette option. Vous ne pouvez rien casser en ajoutant trop de noms.
+
+*Disponible depuis la version 1.3.5.*
+
 ---
 
 ## Mode double-tap
