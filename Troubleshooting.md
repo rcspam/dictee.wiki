@@ -389,6 +389,29 @@ Then file at [github.com/rcspam/dictee/issues](https://github.com/rcspam/dictee/
 
 ---
 
+## Wayland clipboard breaks Electron typing
+
+**Symptom**: with "Copy transcription to clipboard" enabled in `dictee-setup` (or `DICTEE_CLIPBOARD=true` in `~/.config/dictee.conf`), F9 dictation runs and the daemon logs a successful transcription, but the transcript does **not** appear in some target apps — typically Claude Desktop, certain terminals, and other Electron apps. The text-input caret stops blinking; clicking back into the field re-enables typing.
+
+**Cause**: `wl-clipboard < 2.3.0` (the default on Ubuntu LTS and other older distros) doesn't speak the `ext-data-control-v1` Wayland protocol that KDE/Plasma 6.x exposes. To set the clipboard, `wl-copy` falls back to a workaround that briefly grabs keyboard focus via a transparent surface, then releases it. Electron apps blur their internal text input on **any** focus-out and don't auto-refocus on the rapid return → the keystrokes `dotool` injects right after the clipboard set go to a blurred input and are lost. Affects Electron in both `--ozone-platform=x11` and `=wayland`; Qt/Wayland-native apps (Kate, etc.) handle it fine.
+
+**Fix**: dictee disables the clipboard copy **by default since v1.3.5**. If you had enabled it, open `dictee-setup` and uncheck "Copy transcription to clipboard" (or set `DICTEE_CLIPBOARD=false` in `~/.config/dictee.conf`).
+
+To enable the clipboard option safely, upgrade `wl-clipboard` to **≥ 2.3.0**:
+- **Arch** — already current via pacman.
+- **Ubuntu 24.04 / Debian stable** — backport, or build from source:
+  ```bash
+  git clone -b v2.3.0 https://github.com/bugaevc/wl-clipboard
+  cd wl-clipboard && meson setup build && ninja -C build && sudo ninja -C build install
+  ```
+- **Fedora Rawhide** — usually current.
+
+Once `wl-clipboard ≥ 2.3.0` is installed, `wl-copy` uses the focus-neutral `ext-data-control-v1` path on KDE and the clipboard set no longer steals focus.
+
+**GNOME caveat**: Mutter doesn't yet expose `ext-data-control-v1` in stable releases ([mutter#524](https://gitlab.gnome.org/GNOME/mutter/-/issues/524) still open). Even with `wl-clipboard ≥ 2.3.0`, the focus-stealing fallback still triggers there → keep the clipboard option **off** on GNOME until Mutter ships ext-data-control support.
+
+---
+
 ## Next steps
 
 - [FAQ](FAQ) — design questions, comparisons

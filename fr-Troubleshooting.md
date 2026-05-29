@@ -389,6 +389,29 @@ Puis ouvrir sur [github.com/rcspam/dictee/issues](https://github.com/rcspam/dict
 
 ---
 
+## Le presse-papier Wayland casse la dictée Electron
+
+**Symptôme** : avec « Copier la transcription dans le presse-papier » activé dans `dictee-setup` (ou `DICTEE_CLIPBOARD=true` dans `~/.config/dictee.conf`), la dictée F9 tourne et le daemon journalise une transcription réussie, mais le texte **n'apparaît pas** dans certaines apps cibles — typiquement Claude Desktop, certains terminaux, et autres apps Electron. Le curseur du champ de saisie arrête de clignoter ; cliquer à nouveau dans le champ ré-active la saisie.
+
+**Cause** : `wl-clipboard < 2.3.0` (le défaut sur Ubuntu LTS et d'autres distros plus anciennes) ne parle pas le protocole Wayland `ext-data-control-v1` que KDE/Plasma 6.x expose. Pour poser le presse-papier, `wl-copy` retombe sur un contournement qui prend brièvement le focus clavier via une surface transparente, puis le relâche. Les apps Electron blurent leur champ de saisie interne sur **tout** focus-out et ne le re-focusent pas au retour rapide → les touches que `dotool` injecte juste après partent dans un champ bluré et sont perdues. Affecte Electron en `--ozone-platform=x11` ET `=wayland` ; les apps Qt/Wayland natives (Kate, etc.) encaissent sans problème.
+
+**Fix** : dictee désactive la copie presse-papier **par défaut depuis v1.3.5**. Si vous l'aviez activée, ouvrez `dictee-setup` et décochez « Copier la transcription dans le presse-papier » (ou mettez `DICTEE_CLIPBOARD=false` dans `~/.config/dictee.conf`).
+
+Pour activer la copie en toute sécurité, upgradez `wl-clipboard` vers **≥ 2.3.0** :
+- **Arch** — déjà à jour via pacman.
+- **Ubuntu 24.04 / Debian stable** — backport, ou build depuis source :
+  ```bash
+  git clone -b v2.3.0 https://github.com/bugaevc/wl-clipboard
+  cd wl-clipboard && meson setup build && ninja -C build && sudo ninja -C build install
+  ```
+- **Fedora Rawhide** — généralement à jour.
+
+Une fois `wl-clipboard ≥ 2.3.0` installé, `wl-copy` utilise la voie focus-neutre `ext-data-control-v1` sur KDE et la pose du presse-papier ne vole plus le focus.
+
+**Limitation GNOME** : Mutter n'expose pas encore `ext-data-control-v1` en stable ([mutter#524](https://gitlab.gnome.org/GNOME/mutter/-/issues/524) toujours ouverte). Même avec `wl-clipboard ≥ 2.3.0`, le contournement focus-volant continue à se déclencher → laissez l'option presse-papier **désactivée** sur GNOME jusqu'à ce que Mutter intègre ext-data-control.
+
+---
+
 ## Étapes suivantes
 
 - [FAQ](fr-FAQ) — questions de design, comparaisons
