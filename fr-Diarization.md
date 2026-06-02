@@ -145,7 +145,7 @@ Détails complets (édition des prompts, options par profil, tableau context-win
 
 ## Limites pratiques
 
-- **4 locuteurs max.** Au-delà, le modèle en fusionne certains.
+- **4 locuteurs max.** Au-delà, le modèle en fusionne certains. *(Cette limite devrait être levée en v1.4.)*
 - **La qualité audio compte.** Bruit de fond fort, voix proches (même âge/genre/accent), tours < ~2 s, ou parole superposée dégradent le résultat.
 - **Les labels sont anonymes.** dictée ne devine pas les vrais noms — utilise l'accordéon de renommage.
 

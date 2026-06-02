@@ -145,7 +145,7 @@ Full details (prompt editing, per-profile options, context-window table per back
 
 ## Practical limits
 
-- **4 speakers max.** With 5+ real speakers, the model will merge some.
+- **4 speakers max.** With 5+ real speakers, the model will merge some. *(This limit should be lifted in v1.4.)*
 - **Audio quality matters.** Heavy noise, similar voices (same age/gender/accent), turns shorter than ~2 s, or cross-talk all degrade the result.
 - **Speaker labels are anonymous.** dictee can't infer real names — use the rename accordion above.
 
