@@ -2,7 +2,7 @@
 
 # Diarization
 
-**Diarization** answers *"who spoke when?"* in a multi-speaker recording. dictee labels each speaker turn with `Speaker 0`, `Speaker 1`, … (up to 4 speakers) — and you can rename them (Alice, Bob, …) in two clicks.
+**Diarization** answers *"who spoke when?"* in a multi-speaker recording. dictee labels each speaker turn with `Speaker 0`, `Speaker 1`, … — and you can rename them (Alice, Bob, …) in two clicks. Since v1.4, file transcription has **no speaker-count limit** (see [the box below](#more-than-4-speakers)); live Meeting mode identifies up to 4 speakers.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-demo_1.3.gif" alt="Demo: diarizing a file in dictee-transcribe" width="960">
@@ -38,19 +38,29 @@ CLI equivalent: `dictee --meeting`.
 3. *(Optional)* tweak the **Threshold** slider — see the box below to understand it.
 4. Click the big **violet "Transcribe"** button on the right.
 
+<a id="more-than-4-speakers"></a>
+> **💡 More than 4 speakers? (v1.4)**
+>
+> Out of the box, dictee identifies up to 4 speakers. To go beyond, open
+> **dictee-setup**, pick the *Parakeet* backend section and install the
+> **Multi-speaker diarization** model (a ~60 MB download). That's it:
+> from then on, file transcription uses it automatically — no switch to
+> flip — and there is **no limit on the number of speakers** anymore.
+> It is also noticeably more accurate at telling voices apart, even with
+> 2 or 3 speakers, so it's worth installing in any case.
+
 > **💡 Understanding the Threshold slider**
 >
 > <p align="center"><img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-threshold_1.3.png" alt="Threshold slider at 50%" width="313"></p>
 >
-> The threshold controls two internal probabilities:
-> - **`onset`** — how *confident* the model must be that a speaker is **starting** to talk before marking a new boundary.
-> - **`offset`** — how confident it must be that they're **stopping**.
+> The threshold sets how easily dictee decides that two voices are two
+> *different* people:
 >
 > | Position | Behaviour | When to use |
 > |---|---|---|
-> | **Low** (0-40 %) | Looser thresholds → the model switches speakers easily. **More transitions** detected. | Audio with rapid back-and-forth, lively dialogue, very distinct voices. Trade-off: a single person can sometimes get split in two if their voice shifts slightly. |
-> | **50 %** (default) | *CallHome* preset — balanced, calibrated on phone conversations. | **Most cases.** Normal meetings, podcasts, interviews. |
-> | **High** (60-100 %) | Stricter thresholds → the model only switches when very confident. **Fewer transitions**. | Noisy audio, similar voices (siblings, colleagues of the same age), or when you see several "Speaker N"s that are really one person. Inverse risk: two close-sounding people may get merged. |
+> | **Low** (0-40 %) | Splits easily → **more speakers** detected. | Lively dialogue, very distinct voices. Trade-off: a single person can sometimes get split in two if their voice shifts slightly. |
+> | **50 %** (default) | Balanced. | **Most cases.** Normal meetings, podcasts, interviews. |
+> | **High** (60-100 %) | Stricter → **fewer speakers** detected. | Noisy audio, similar voices (siblings, colleagues of the same age), or when you see several "Speaker N"s that are really one person. Inverse risk: two close-sounding people may get merged. |
 >
 > If the result isn't great, change the slider and **re-run** — a new tab is created for each attempt (title shows the value, e.g. `#2 Diarize 70%`), so you can compare side by side.
 
@@ -145,7 +155,8 @@ Full details (prompt editing, per-profile options, context-window table per back
 
 ## Practical limits
 
-- **4 speakers max.** With 5+ real speakers, the model will merge some. *(This limit should be lifted in v1.4.)*
+- **Live Meeting mode: 4 speakers max.** The live preview relies on the streaming model, which tops out at 4. With 5+ real speakers, it will merge some.
+- **File transcription: no speaker limit** once the [Multi-speaker diarization model](#more-than-4-speakers) is installed (v1.4). Without it, the 4-speaker limit applies there too.
 - **Audio quality matters.** Heavy noise, similar voices (same age/gender/accent), turns shorter than ~2 s, or cross-talk all degrade the result.
 - **Speaker labels are anonymous.** dictee can't infer real names — use the rename accordion above.
 

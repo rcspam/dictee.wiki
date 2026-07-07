@@ -184,7 +184,7 @@ Rien d'autre.
 | Traduction | 5 backends | Aucune |
 | GUI | Setup wizard + plasmoid + tray | Aucune |
 | Correction LLM | Oui (Ollama) | Non |
-| Diarisation | Oui (Sortformer) | Non |
+| Diarisation | Oui (sans limite de locuteurs depuis la v1.4) | Non |
 
 **Prendre nerd-dictation si :** vous voulez un setup Python-only minimal sans intégration bureau.
 **Prendre dictée si :** vous voulez une suite de dictée complète avec GUI et modèles modernes.

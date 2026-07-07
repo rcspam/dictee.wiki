@@ -30,7 +30,8 @@ dictee/                         # racine du dépôt git
 │   ├── parakeet_tdt.rs         # Modèle TDT (25 langues)
 │   ├── canary.rs               # Modèle Canary AED
 │   ├── nemotron.rs             # Streaming Nemotron (EN seul)
-│   ├── sortformer.rs           # Diarisation (4 locuteurs)
+│   ├── sortformer.rs           # Diarisation, streaming (4 locuteurs)
+│   ├── diar/                   # Moteur de diarisation multi-locuteurs (sans plafond, v1.4)
 │   ├── model*.rs, decoder*.rs  # Wrappers ONNX
 │   ├── timestamps.rs           # Alignement token→mot→phrase
 │   └── bin/                    # Exécutables

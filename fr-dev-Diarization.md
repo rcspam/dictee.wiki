@@ -8,6 +8,16 @@ Intro utilisateur : [fr-Diarization](fr-Diarization).
 
 **Sortformer** de NVIDIA (ONNX), diarisation neuronale end-to-end mono-transformer. Streame nativement par chunks de 10 s avec overlap. Plafonné dur à 4 locuteurs (propriété du modèle, pas un paramètre). Agnostique à la langue. Implémentation Rust dans `src/sortformer.rs` via ONNX Runtime ; backend CUDA avec fallback CPU silencieux (`diarize_only.rs:122-128`) — 5–10× plus lent en CPU.
 
+## Moteur multi-locuteurs (v1.4, `src/diar/`)
+
+Pipeline maison **sans plafond de nombre de locuteurs**, inspiré de [speakrs](https://github.com/avencera/speakrs) (Apache-2.0, crédité dans `NOTICE`) : pyannote *segmentation-3.0* (ONNX) → décodage powerset → embeddings WeSpeaker ResNet34 (ONNX) → clustering AHC + PLDA + VBx → tours de parole. Algèbre linéaire en Rust pur (`src/diar/linalg.rs`, nalgebra) — délibérément **aucun BLAS/LAPACK** dans l'arbre de dépendances. Benché à parité DER exacte avec le pipeline Python pyannote *community-1* (7,9 / 13,2 DIHARD sur les sous-ensembles AISHELL-4 / VoxConverse, contre 27,4 / 26,5 pour Sortformer).
+
+- **Binaire** : `diarize-multi [--num-speakers N] [--threshold 0.0-2.0] [--models-dir DIR] [--rttm ID] <audio>` — même contrat stdout que `diarize-only` (`start end speaker_id` par ligne), donc remplaçant direct dans les pipelines two-phase. Nécessite la feature cargo `diar`.
+- **Modèles** : ~57 Mo, téléchargés depuis `dictee-setup` (« Diarisation multi-locuteurs »), installés dans `~/.local/share/dictee/diar` ou `/usr/share/dictee/diar` (sentinelle : `segmentation-3.0.onnx`).
+- **Routage** : quand binaire + modèles sont présents, `dictee-transcribe` préfère `diarize-multi` à `diarize-only` pour la diarisation de fichiers (phase 2 du chunked et two-phase). Le mode Meeting en direct garde Sortformer (streaming ; ce moteur est offline par nature). Le slider Seuil de l'UI correspond au seuil de distance AHC (`slider/100 × 1,2`, 50 % → 0,6).
+- **Performances** : RTF GPU ~0,075 (262 s diarisées en ~20 s sur une RTX 4070 laptop) ; RTF CPU ~0,9. Sur les fichiers longs, c'est le clustering (CPU) qui domine.
+- `--num-speakers` impose le nombre exact de locuteurs (coupe du dendrogramme AHC par comptage). Le mode auto est le défaut et fait généralement mieux qu'un nombre imposé.
+
 ## VRAM & limites de durée
 
 ### Mode streaming (`transcribe-stream-diarize`, EN seul via Nemotron)

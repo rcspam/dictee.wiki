@@ -42,7 +42,7 @@ Ce wiki est le compagnon technique du [README](https://github.com/rcspam/dictee/
 - [Numbers-Dates-Continuation](fr-Numbers-Dates-Continuation) — cardinaux/ordinaux/versions/décimales/heures + tampon de continuation
 
 ### Diarisation & CLI
-- [Diarization](fr-Diarization) — Sortformer, jusqu'à 4 locuteurs, pipeline chunked universel (plus de plafond VRAM sur les fichiers longs depuis v1.3.4)
+- [Diarization](fr-Diarization) — plus de limite de nombre de locuteurs sur fichiers depuis la v1.4 (réunions en direct : jusqu'à 4), pipeline chunked universel (plus de plafond VRAM sur les fichiers longs depuis v1.3.4)
 - [CLI-Reference](fr-CLI-Reference) — toutes les commandes : `dictee`, `dictee-switch-backend`, binaires Rust
 
 ### Référence

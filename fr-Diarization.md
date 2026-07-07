@@ -2,7 +2,7 @@
 
 # Diarisation
 
-La **diarisation** répond à *« qui a parlé et quand ? »* dans un enregistrement multi-locuteurs. dictée étiquette chaque tour de parole avec `Speaker 0`, `Speaker 1`, … (jusqu'à 4 locuteurs) que tu peux ensuite renommer (Alice, Bob, …) en deux clics.
+La **diarisation** répond à *« qui a parlé et quand ? »* dans un enregistrement multi-locuteurs. dictée étiquette chaque tour de parole avec `Speaker 0`, `Speaker 1`, … que tu peux ensuite renommer (Alice, Bob, …) en deux clics. Depuis la v1.4, la transcription de fichiers n'a **plus de limite de nombre de locuteurs** (voir [l'encart plus bas](#plus-de-4-locuteurs)) ; le mode Meeting en direct identifie jusqu'à 4 locuteurs.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-demo_1.3.gif" alt="Démo : diarisation d'un fichier audio dans dictee-transcribe" width="960">
@@ -38,19 +38,30 @@ En mode Meeting, la popup reste épinglée et le post-traitement / la traduction
 3. *(Optionnel)* ajuste le slider **Seuil** — voir l'encart ci-dessous pour comprendre.
 4. Clique sur le gros bouton **violet « Transcrire »** à droite.
 
+<a id="plus-de-4-locuteurs"></a>
+> **💡 Plus de 4 locuteurs ? (v1.4)**
+>
+> Par défaut, dictée identifie jusqu'à 4 locuteurs. Pour aller au-delà,
+> ouvre **dictee-setup**, va dans la section du backend *Parakeet* et
+> installe le modèle **Diarisation multi-locuteurs** (un téléchargement
+> d'environ 60 Mo). C'est tout : la transcription de fichiers l'utilise
+> ensuite automatiquement — aucun réglage à changer — et il n'y a **plus
+> aucune limite de nombre de locuteurs**. Il distingue aussi nettement
+> mieux les voix, même à 2 ou 3 locuteurs : ça vaut le coup de
+> l'installer dans tous les cas.
+
 > **💡 Comprendre le slider Seuil**
 >
 > <p align="center"><img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/diarization-threshold_1.3.png" alt="Slider Threshold à 50%" width="313"></p>
 >
-> Le seuil contrôle deux probabilités internes :
-> - **`onset`** — à quel point le modèle doit être *certain* qu'un locuteur **commence** à parler avant de marquer une nouvelle frontière.
-> - **`offset`** — à quel point il doit être certain qu'il **s'arrête**.
+> Le seuil règle la facilité avec laquelle dictée décide que deux voix
+> sont deux personnes *différentes* :
 >
 > | Position | Comportement | Quand l'utiliser |
 > |---|---|---|
-> | **Bas** (0-40 %) | Seuils plus permissifs → le modèle change de locuteur facilement. **Plus de transitions** détectées. | Audio avec beaucoup de tours rapides, dialogues vifs, voix très distinctes. Au prix : une seule personne peut parfois être découpée en deux locuteurs si sa voix change un peu. |
-> | **50 %** (défaut) | Preset *CallHome* — équilibré, calibré sur conversations téléphoniques. | **La plupart des cas.** Réunions normales, podcasts, interviews. |
-> | **Haut** (60-100 %) | Seuils plus stricts → le modèle ne change de locuteur que s'il est très sûr. **Moins de transitions**. | Audio bruité, voix similaires (frères, collègues du même âge), ou si tu vois trop de Speaker N qui sont en réalité une seule personne. Risque inverse : deux personnes proches peuvent être fusionnées. |
+> | **Bas** (0-40 %) | Sépare facilement → **plus de locuteurs** détectés. | Dialogues vifs, voix très distinctes. Au prix : une seule personne peut parfois être découpée en deux locuteurs si sa voix change un peu. |
+> | **50 %** (défaut) | Équilibré. | **La plupart des cas.** Réunions normales, podcasts, interviews. |
+> | **Haut** (60-100 %) | Plus strict → **moins de locuteurs** détectés. | Audio bruité, voix similaires (frères, collègues du même âge), ou si tu vois trop de Speaker N qui sont en réalité une seule personne. Risque inverse : deux personnes proches peuvent être fusionnées. |
 >
 > Si le résultat ne te plaît pas, change le slider et **relance** — un nouvel onglet est créé pour chaque essai (le titre indique la valeur, ex. `#2 Diarize 70%`), tu peux comparer côte à côte.
 
@@ -145,7 +156,8 @@ Détails complets (édition des prompts, options par profil, tableau context-win
 
 ## Limites pratiques
 
-- **4 locuteurs max.** Au-delà, le modèle en fusionne certains. *(Cette limite devrait être levée en v1.4.)*
+- **Mode Meeting en direct : 4 locuteurs max.** L'aperçu en direct repose sur le modèle streaming, plafonné à 4. Au-delà, il en fusionne certains.
+- **Transcription de fichiers : aucune limite de locuteurs** une fois le [modèle Diarisation multi-locuteurs](#plus-de-4-locuteurs) installé (v1.4). Sans lui, la limite de 4 s'applique là aussi.
 - **La qualité audio compte.** Bruit de fond fort, voix proches (même âge/genre/accent), tours < ~2 s, ou parole superposée dégradent le résultat.
 - **Les labels sont anonymes.** dictée ne devine pas les vrais noms — utilise l'accordéon de renommage.
 

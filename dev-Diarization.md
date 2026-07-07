@@ -8,6 +8,16 @@ User-facing intro: [Diarization](Diarization).
 
 NVIDIA's **Sortformer** (ONNX), single-transformer end-to-end diarization. Streams natively in 10-second chunks with overlap. Hard-capped at 4 speakers (model property, not a config). Language-agnostic. Rust impl in `src/sortformer.rs` via ONNX Runtime; CUDA backend with silent CPU fallback (`diarize_only.rs:122-128`) — 5–10× slower on CPU.
 
+## Multi-speaker engine (v1.4, `src/diar/`)
+
+In-house pipeline with **no speaker-count cap**, inspired by [speakrs](https://github.com/avencera/speakrs) (Apache-2.0, credited in `NOTICE`): pyannote *segmentation-3.0* (ONNX) → powerset decoding → WeSpeaker ResNet34 embeddings (ONNX) → AHC + PLDA + VBx clustering → speaker turns. Pure-Rust linear algebra (`src/diar/linalg.rs`, nalgebra) — deliberately **no BLAS/LAPACK** in the dependency tree. Benchmarked at exact DER parity with the pyannote *community-1* Python pipeline (7.9 / 13.2 DIHARD on the AISHELL-4 / VoxConverse subsets vs 27.4 / 26.5 for Sortformer).
+
+- **Binary**: `diarize-multi [--num-speakers N] [--threshold 0.0-2.0] [--models-dir DIR] [--rttm ID] <audio>` — same stdout contract as `diarize-only` (`start end speaker_id` per line), so it is a drop-in replacement in the two-phase pipelines. Requires the `diar` cargo feature.
+- **Models**: ~57 MB, downloaded from `dictee-setup` ("Multi-speaker diarization"), installed into `~/.local/share/dictee/diar` or `/usr/share/dictee/diar` (sentinel: `segmentation-3.0.onnx`).
+- **Routing**: when binary + models are present, `dictee-transcribe` prefers `diarize-multi` over `diarize-only` for file diarization (chunked phase 2 and two-phase). Live Meeting mode keeps Sortformer (streaming; this engine is offline by nature). The UI threshold slider maps to the AHC distance threshold (`slider/100 × 1.2`, 50 % → 0.6).
+- **Performance**: GPU RTF ~0.075 (262 s diarized in ~20 s on an RTX 4070 laptop); CPU RTF ~0.9. On long files the CPU-side clustering dominates.
+- `--num-speakers` forces the exact speaker count (AHC dendrogram count cut). Auto mode is the default and usually beats a forced count.
+
 ## VRAM & duration limits
 
 ### Streaming mode (`transcribe-stream-diarize`, EN-only via Nemotron)

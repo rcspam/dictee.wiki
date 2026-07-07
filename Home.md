@@ -42,7 +42,7 @@ This wiki is the technical companion to the [README](https://github.com/rcspam/d
 - [Numbers-Dates-Continuation](Numbers-Dates-Continuation) — cardinal/ordinal/versions/decimals/times + continuation buffer
 
 ### Diarization & CLI
-- [Diarization](Diarization) — Sortformer, up to 4 speakers, universal chunked pipeline (no VRAM cap on long files since v1.3.4)
+- [Diarization](Diarization) — no speaker-count limit on files since v1.4 (live meetings: up to 4), universal chunked pipeline (no VRAM cap on long files since v1.3.4)
 - [CLI-Reference](CLI-Reference) — every command: `dictee`, `dictee-switch-backend`, Rust binaries
 
 ### Reference

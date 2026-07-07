@@ -34,7 +34,8 @@ dictee/                         # git repo root
 │   ├── parakeet_tdt.rs         # TDT model (25 languages)
 │   ├── canary.rs               # Canary AED model
 │   ├── nemotron.rs             # Nemotron streaming (EN only)
-│   ├── sortformer.rs           # Diarization (4 speakers)
+│   ├── sortformer.rs           # Diarization, streaming (4 speakers)
+│   ├── diar/                   # Multi-speaker diarization engine (no cap, v1.4)
 │   ├── model*.rs, decoder*.rs  # ONNX wrappers
 │   ├── timestamps.rs           # Token→word→sentence alignment
 │   └── bin/                    # Executables

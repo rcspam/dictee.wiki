@@ -184,7 +184,7 @@ Nothing else.
 | Translation | 5 backends | None |
 | GUI | Setup wizard + plasmoid + tray | None |
 | LLM correction | Yes (Ollama) | No |
-| Diarization | Yes (Sortformer) | No |
+| Diarization | Yes (no speaker limit since v1.4) | No |
 
 **Pick nerd-dictation if:** you want a minimal Python-only setup with no desktop integration.
 **Pick dictee if:** you want a full dictation suite with GUI and modern models.
