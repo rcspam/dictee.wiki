@@ -412,6 +412,30 @@ Une fois `wl-clipboard ≥ 2.3.0` installé, `wl-copy` utilise la voie focus-neu
 
 ---
 
+## Mauvais caractères tapés sur une disposition clavier non-US
+
+**Symptôme** : la dictée fonctionne et la notification affiche le bon texte, mais le résultat tapé contient de mauvais caractères. La ponctuation ou les accents sont substitués : par exemple, les virgules et les points d'interrogation sortent en d'autres caractères sur la disposition **Neo**, ou les accents sont perdus sur US, Dvorak ou AZERTY.
+
+**Cause** : dictee tape via `dotool`, qui envoie des codes de touches bruts que votre compositeur décode avec sa disposition clavier **active**. Si `dotool` suppose une disposition différente de celle sous laquelle vous tapez réellement, les codes de touches tombent sur les mauvais caractères. Depuis la **v1.3.6**, dictee détecte automatiquement votre disposition active et sa variante sur **KDE et GNOME** ; sur d'autres compositeurs (sway, Hyprland, ...), ou si la détection rate votre variante, `dotool` retombe sur une disposition de base et les caractères sortent faux.
+
+**Solution** :
+
+1. Assurez-vous d'être sur **dictee 1.3.6 ou plus récent**. La détection automatique de disposition y a été ajoutée.
+2. Si les caractères restent faux, épinglez votre disposition dans `~/.config/dictee.conf` et redémarrez dictee. Utilisez la disposition réellement utilisée par votre compositeur. Pour la disposition Neo :
+
+   ```
+   DOTOOL_XKB_LAYOUT=de
+   DOTOOL_XKB_VARIANT=neo
+   ```
+
+   Les deux lignes sont nécessaires quand une variante est utilisée. Autres exemples : US-International → `us` + `altgr-intl` ; français → `fr` ; allemand simple → `de`.
+
+Remarques :
+- La valeur épinglée doit **correspondre à votre disposition active**. Définir `DOTOOL_XKB_LAYOUT` **désactive** la détection automatique : la valeur est alors figée et ne suit plus les changements de disposition, mettez-la donc à jour si vous changez de disposition.
+- Vérifiez votre disposition active avec `localectl status` (ou `setxkbmap -query`).
+
+---
+
 ## Étapes suivantes
 
 - [FAQ](fr-FAQ) — questions de design, comparaisons

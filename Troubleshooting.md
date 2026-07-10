@@ -412,6 +412,30 @@ Once `wl-clipboard ≥ 2.3.0` is installed, `wl-copy` uses the focus-neutral `ex
 
 ---
 
+## Wrong characters typed on a non-US keyboard layout
+
+**Symptom**: dictation runs and the notification shows the correct text, but the typed result has wrong characters. Punctuation or accents are swapped: for example, commas and question marks come out as other characters on the **Neo** layout, or accents are dropped on US, Dvorak or AZERTY.
+
+**Cause**: dictee types via `dotool`, which sends raw key codes that your compositor decodes with its **active** keyboard layout. If `dotool` assumes a different layout than the one you actually type under, the key codes land on the wrong characters. Since **v1.3.6** dictee auto-detects your active layout and variant on **KDE and GNOME**; on other compositors (sway, Hyprland, ...), or if detection misses your variant, `dotool` falls back to a plain layout and the characters come out wrong.
+
+**Fix**:
+
+1. Make sure you are on **dictee 1.3.6 or newer**. Automatic layout detection was added there.
+2. If characters are still wrong, pin your layout in `~/.config/dictee.conf` and restart dictee. Use the layout your compositor is actually using. For the Neo layout:
+
+   ```
+   DOTOOL_XKB_LAYOUT=de
+   DOTOOL_XKB_VARIANT=neo
+   ```
+
+   Both lines are needed when a variant is used. Other examples: US-International → `us` + `altgr-intl`; French → `fr`; plain German → `de`.
+
+Notes:
+- The pinned value must **match your active layout**. Setting `DOTOOL_XKB_LAYOUT` turns auto-detection **off**, so the value is fixed and no longer follows layout switches, so update it if you change layouts.
+- Check your active layout with `localectl status` (or `setxkbmap -query`).
+
+---
+
 ## Next steps
 
 - [FAQ](FAQ) — design questions, comparisons
