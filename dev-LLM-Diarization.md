@@ -33,6 +33,21 @@ Default `User-Agent: dictee/1.3 …` header on every HTTP call so Cloudflare-fro
 | `{PREVIOUS_SEGMENT}` | Previous segment text (per-segment mode only) |
 | `{DICTIONARY}` | User dictionary, when supplied via CLI |
 
+`_render_prompt()` is a plain three-way `str.replace()`. There is no template engine, no date, no other variable: a prompt asking the model for "today's date" gets an invented one. Empty `{PREVIOUS_SEGMENT}` and `{DICTIONARY}` render as `(none)`.
+
+## Transcript type (`format`)
+
+A profile carries an optional `format` key. `"plain"` is the only value; absent means diarized.
+
+It drives two things:
+
+1. **What fills `{TRANSCRIPT}`**, in `analyze_global()`. Diarized profiles get `format_segments_for_prompt()`, which builds `[Speaker N] (HH:MM:SS → HH:MM:SS): text` blocks. Plain profiles get the segment texts joined by blank lines, no labels, no timestamps.
+2. **Which profiles the UI offers.** `dictee-transcribe` filters the profile combo on the source tab's diarized state, and the filter is exclusive both ways: `format == "plain"` on a plain tab, `format != "plain"` otherwise.
+
+The setup dialog only persists the key when it is `"plain"`, so profiles written before the field existed keep working as diarized.
+
+`dictee-transcribe.py` wraps a non-diarized transcript into a single synthetic segment, which is why plain profiles still go through the segment pipeline. `Correction ASR (texte brut)` is therefore `global`, not `per-segment`: there is only ever one segment to send.
+
 ## Output language enforcement
 
 The output is forced to `DICTEE_LANG_SOURCE` (read from `dictee.conf`) via two layers:
@@ -40,9 +55,11 @@ The output is forced to `DICTEE_LANG_SOURCE` (read from `dictee.conf`) via two l
 1. **System prompt** sent through the API's `system` field (Ollama `system`, OpenAI `role: system` message, Anthropic `system`):
    > "You MUST write the entire response in {LANG}. Never reply in another language…"
 2. **Suffix appended to the user prompt**, last thing the model reads before generating:
-   > "IMPORTANT: Write your entire response in {LANG}, regardless of the language of the transcript above…"
+   > `[Reply in {LANG} only.]`
 
 Empirically, the system prompt alone was insufficient on small/constrained models (Gemma 4B, Groq gpt-oss) which followed the transcript's language. The user-prompt suffix fixes it reliably.
+
+The suffix used to be longer, with a `---` separator and an `IMPORTANT:` prefix. On Gemma 3 4B those decorations triggered a token glitch (`<unused1630>`) and the model echoed the directive back instead of following it. The terse bracket form is invisible to the model's structure parser and behaves as a pure instruction.
 
 Code: `_lang_system_prompt()` and `_lang_user_suffix()` in `dictee-diarize-llm.py`.
 
@@ -110,6 +127,7 @@ On 8 GB: Gemma 3 4B alone consumes ~4.3 GB. **Run diarization first, then LLM** 
 | **Provider switch lost the model list** | Pre-1.3 silent fail. Now an orange hint appears + click 🔄 to retry. |
 | **Model list empty when dialog opens** | Pre-rc3 needed manual Refresh. Since rc3, auto-populated via `QTimer.singleShot(0, …)` in `LLMProcessDialog.__init__` and `LLMProfileEditDialog.__init__`. |
 | **Profile/Provider not found after edit** | Save & Close discarded. Cancel doesn't persist in-memory edits. |
+| **Profile missing from the combo** | Transcript type mismatch. The combo only lists profiles matching the tab: plain profiles on a non-diarized tab, diarized ones otherwise. Edit the profile's *Transcript type*, or duplicate it into the other family. |
 
 ## See also
 

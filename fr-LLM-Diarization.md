@@ -70,19 +70,51 @@ La case **Disable thinking** (visible **pour Ollama uniquement**, juste en desso
 
 ## Gérer les profils
 
-Un profil bundle un **prompt** + **mode** + **provider/modèle par défaut**. Trois sont fournis :
+Un profil bundle un **prompt** + **mode** + **type de transcription** + **provider/modèle par défaut**. Six sont fournis, les mêmes trois analyses en deux versions :
 
-| Profil | Mode | Ce qu'il fait |
-|---|---|---|
-| **Synthèse** | global | Markdown : Résumé / Décisions / Actions / Questions ouvertes |
-| **Chapitrage** | global | Liste `[HH:MM:SS] Titre`, ~1 toutes les 2-5 min |
-| **Correction ASR** | per-segment | Transcription diarisée nettoyée (un appel LLM par tour de parole) |
+| Profil | Type de transcription | Mode | Ce qu'il fait |
+|---|---|---|---|
+| **Synthèse / compte-rendu** | diarisé | global | Markdown : Résumé / Décisions / Actions / Questions ouvertes |
+| **Chapitrage** | diarisé | global | Liste `[HH:MM:SS] Titre`, ~1 toutes les 2-5 min |
+| **Correction ASR contextuelle** | diarisé | per-segment | Transcription diarisée nettoyée (un appel LLM par tour de parole) |
+| **Synthèse / compte-rendu (texte brut)** | texte brut | global | Même synthèse, pour une transcription sans locuteurs |
+| **Chapitrage (texte brut)** | texte brut | global | Mêmes chapitres, sans timestamps pour les ancrer |
+| **Correction ASR (texte brut)** | texte brut | global | Nettoie tout le texte en un seul appel |
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-llm-diarize-edit_profile.png" alt="Dialog d'édition de profil" width="780">
 </p>
 
-La liste des modèles est **auto-peuplée** à l'ouverture du dialog (plus besoin de cliquer Refresh). Les profils built-in sont en lecture seule ; clique sur **Duplicate** pour partir d'un built-in.
+La liste des modèles est **auto-peuplée** à l'ouverture du dialog (plus besoin de cliquer Refresh).
+
+Les profils built-in sont **partiellement** figés : le nom, le mode et le prompt ne sont pas éditables, mais tu peux changer leur **provider et modèle par défaut**. Ces deux réglages sont enregistrés en `builtin_overrides` dans `llm-profiles.json` et survivent à une réinstallation. Pour changer autre chose, clique sur **Duplicate** et édite la copie.
+
+### Diarisé ou texte brut
+
+Chaque profil déclare un **type de transcription**, et `dictee-transcribe` ne propose que les profils correspondant à l'onglet où tu te trouves :
+
+| Type de transcription | Visible sur | Ce que reçoit le prompt dans `{TRANSCRIPT}` |
+|---|---|---|
+| **Diarisé** | onglets produits avec diarisation | `[Speaker 1] (00:01:23 → 00:01:25): texte`, un bloc par tour de parole |
+| **Texte brut** | onglets produits sans diarisation | le texte brut, sans labels ni timestamps |
+
+Le filtre marche dans les deux sens : un profil diarisé n'apparaît jamais sur un onglet en texte brut, et inversement. Si un profil que tu viens de créer manque dans la liste déroulante, c'est presque toujours ça.
+
+Deux conséquences pratiques :
+
+- Un prompt écrit pour du diarisé devrait préciser que les préfixes `[Speaker N]` sont de la mise en forme, sinon certains modèles les recopient dans leur réponse.
+- Une analyse que tu veux sur les deux types de transcription demande **deux profils**, un de chaque type. C'est pour ça que les built-in vont par paires.
+
+À noter, **Correction ASR (texte brut)** est en mode `global` et non `per-segment` : sans tours de parole, il n'y a rien sur quoi découper, donc tout le texte part en un seul appel.
+
+### Import et export
+
+Le dialog des profils a des boutons **Import** et **Export**, pour déplacer un profil d'une machine à l'autre ou le partager.
+
+- **Export** écrit le profil sélectionné dans un `.json`. Le flag `builtin` est retiré, donc un built-in exporté revient sous forme de copie éditable. Un profil ne contient jamais de clé API, elles vivent dans `llm-providers.json`.
+- **Import** accepte un objet unique, une liste, ou un wrapper `{"profiles": [...]}`. Tout ce qui n'a pas de clé `prompt` est ignoré. Un `id` en collision est suffixé (`-2`, `-3`), un import n'écrase donc jamais un profil existant. Clique sur **Save** pour enregistrer.
+
+Le dépôt dictee fournit des exemples importables dans [`docs/llm-profiles/`](https://github.com/rcspam/dictee/tree/master/docs/llm-profiles), avec un README qui décrit le format JSON. Ce sont des exemples, rien n'est installé automatiquement.
 
 ### Écrire ton propre prompt
 

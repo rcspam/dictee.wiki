@@ -70,19 +70,51 @@ The **Disable thinking** checkbox (shown **only for Ollama**, just below Context
 
 ## Manage profiles
 
-Profiles bundle a **prompt** + **mode** + **default provider/model**. Three are shipped:
+Profiles bundle a **prompt** + **mode** + **transcript type** + **default provider/model**. Six are shipped, the same three analyses in two flavours:
 
-| Profile | Mode | What it does |
-|---|---|---|
-| **Synthèse** | global | Markdown summary: Summary / Decisions / Action items / Open questions |
-| **Chapitrage** | global | List of `[HH:MM:SS] Title` chapters, ~1 every 2-5 min |
-| **Correction ASR** | per-segment | Cleaned-up diarized transcript (one LLM call per speaker turn) |
+| Profile | Transcript type | Mode | What it does |
+|---|---|---|---|
+| **Synthèse / compte-rendu** | diarized | global | Markdown summary: Summary / Decisions / Action items / Open questions |
+| **Chapitrage** | diarized | global | List of `[HH:MM:SS] Title` chapters, ~1 every 2-5 min |
+| **Correction ASR contextuelle** | diarized | per-segment | Cleaned-up diarized transcript (one LLM call per speaker turn) |
+| **Synthèse / compte-rendu (texte brut)** | plain | global | Same summary, for transcripts with no speaker labels |
+| **Chapitrage (texte brut)** | plain | global | Same chapters, without timestamps to anchor them |
+| **Correction ASR (texte brut)** | plain | global | Cleans up the whole text in one call |
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/rcspam/dictee/master/assets/screenshots-vm/setup-llm-diarize-edit_profile.png" alt="Edit profile dialog" width="780">
 </p>
 
-The model dropdown is **auto-populated** when the dialog opens (no need to click Refresh). Built-in profiles are read-only; click **Duplicate** to base a new profile on one of them.
+The model dropdown is **auto-populated** when the dialog opens (no need to click Refresh).
+
+Built-in profiles are **partly** frozen: name, mode and prompt cannot be edited, but you can still change their **provider and default model**. Those two are saved as `builtin_overrides` in `llm-profiles.json` and survive a reinstall. To change anything else, click **Duplicate** and edit the copy.
+
+### Diarized or plain
+
+Every profile declares a **Transcript type**, and `dictee-transcribe` only offers the profiles matching the tab you are on:
+
+| Transcript type | Shown on | What the prompt receives in `{TRANSCRIPT}` |
+|---|---|---|
+| **Diarized** | tabs produced with diarization | `[Speaker 1] (00:01:23 → 00:01:25): text`, one block per turn |
+| **Plain text** | tabs produced without diarization | the raw text, no labels, no timestamps |
+
+The filter works both ways: a diarized profile never shows up on a plain tab, and the reverse. If a profile you just created is missing from the combo, that is almost always why.
+
+Two practical consequences:
+
+- A prompt written for diarized input should mention that `[Speaker N]` prefixes are formatting, otherwise some models copy them into the output.
+- An analysis you want on both kinds of transcripts needs **two profiles**, one of each type. That is why the built-ins come in pairs.
+
+Note that **Correction ASR (texte brut)** is `global`, not `per-segment`: with no speaker turns there is nothing to split on, so the whole text goes in one call.
+
+### Import and export
+
+The profiles dialog has **Import** and **Export** buttons, for moving a profile between machines or sharing one.
+
+- **Export** writes the selected profile to a `.json` file. The `builtin` flag is stripped, so an exported built-in comes back as an editable copy. A profile never contains an API key, those live in `llm-providers.json`.
+- **Import** accepts a single profile object, a list, or a `{"profiles": [...]}` wrapper. Anything without a `prompt` key is skipped. A colliding `id` gets suffixed (`-2`, `-3`), so an import never overwrites an existing profile. Click **Save** to persist.
+
+The dictee repo ships importable examples under [`docs/llm-profiles/`](https://github.com/rcspam/dictee/tree/master/docs/llm-profiles), with a README covering the JSON shape. They are examples, nothing is installed automatically.
 
 ### Writing your own prompt
 
